@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leonzone — Tosh · Qaychi · Qog‘oz</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --card: #15151b;
+      --card-2: #1e1e27;
+      --gold: #f0c45d;
+      --gold-2: #b98324;
+      --text: #f6f4ee;
+      --muted: #a39e93;
+      --border: rgba(240, 196, 93, 0.28);
+      --win: #27c47a;
+      --lose: #e05252;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1b1922, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 { font-size: 18px; letter-spacing: 0.4px; }
+    .header p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    .balance {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+    }
+
+    .bets, .moves {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 14px 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #111;
+      border-color: transparent;
+    }
+
+    .moves button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 18px 8px;
+    }
+
+    .moves span { font-size: 26px; }
+
+    .status {
+      min-height: 48px;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--card-2);
+      border-left: 4px solid var(--gold);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+    }
+
+    .status.win { border-left-color: var(--win); }
+    .status.lose { border-left-color: var(--lose); }
+
+    .send-btn {
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #111;
+      font-weight: 700;
+      border: none;
+    }
+
+    .send-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div>
+        <h1>LEONZONE</h1>
+        <p>Tosh · Qaychi · Qog‘oz</p>
+      </div>
+      <div class="balance" id="balance">550</div>
+    </div>
+
+    <div class="panel">
+      <div class="label">Tikish (15 / 50 / 70)</div>
+      <div class="bets">
+        <button class="bet-btn" data-bet="15">15</button>
+        <button class="bet-btn active" data-bet="50">50</button>
+        <button class="bet-btn" data-bet="70">70</button>
+      </div>
+
+      <div class="label">Yurishni tanlang</div>
+      <div class="moves">
+        <button class="move-btn" data-move="rock"><span>🪨</span>Tosh</button>
+        <button class="move-btn" data-move="scissors"><span>✂️</span>Qaychi</button>
+        <button class="move-btn" data-move="paper"><span>📄</span>Qog‘oz</button>
+      </div>
+
+      <div class="status" id="status">Tikishni tanlang va yurish qiling.</div>
+
+      <button class="send-btn" id="sendBtn" disabled>Natijani Botga yuborish</button>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const NAMES = { rock: "Tosh", scissors: "Qaychi", paper: "Qog‘oz" };
+    const BEATS = { rock: "scissors", scissors: "paper", paper: "rock" };
+
+    let balance = 550;
+    let bet = 50;
+    let lastResult = null;
+
+    const balanceEl = document.getElementById("balance");
+    const statusEl = document.getElementById("status");
+    const sendBtn = document.getElementById("sendBtn");
+
+    document.querySelectorAll(".bet-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".bet-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        bet = Number(btn.dataset.bet);
+      });
+    });
+
+    document.querySelectorAll(".move-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (balance < bet) {
+          statusEl.className = "status lose";
+          statusEl.textContent = "Balans yetarli emas.";
+          return;
+        }
+
+        const userMove = btn.dataset.move;
+        const moves = Object.keys(NAMES);
+        const botMove = moves[Math.floor(Math.random() * moves.length)];
+
+        let result = "draw";
+        let delta = 0;
+
+        if (userMove === botMove) {
+          result = "draw";
+          statusEl.className = "status";
+          statusEl.textContent = `Durang! Siz: ${NAMES[userMove]}, Raqib: ${NAMES[botMove]} (0)`;
+        } else if (BEATS[userMove] === botMove) {
+          result = "win";
+          delta = bet;
+          balance += delta;
+          statusEl.className = "status win";
+          statusEl.textContent = `Yutdingiz! Siz: ${NAMES[userMove]}, Raqib: ${NAMES[botMove]} (+${bet})`;
+        } else {
+          result = "lose";
+          delta = -bet;
+          balance = Math.max(0, balance + delta);
+          statusEl.className = "status lose";
+          statusEl.textContent = `Yutqazdingiz! Siz: ${NAMES[userMove]}, Raqib: ${NAMES[botMove]} (-${bet})`;
+        }
+
+        balanceEl.textContent = balance;
+        lastResult = { bet, result, delta, user_move: userMove, bot_move: botMove };
+        sendBtn.disabled = false;
+      });
+    });
+
+    sendBtn.addEventListener("click", () => {
+      if (!lastResult) return;
+      const payload = JSON.stringify(lastResult);
+
+      if (tg && tg.sendData) {
+        tg.sendData(payload);
+      } else {
+        statusEl.textContent = "Test rejimi (Telegram SDK topilmadi): " + payload;
+      }
+    });
+  </script>
+</body>
+</html>
