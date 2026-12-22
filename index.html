@@ -45,7 +45,7 @@
       flex-direction: column;
       justify-content: space-between;
       padding: 12px 12px 16px;
-      background: linear-gradient(180deg, rgba(8,12,24,0.32) 0%, rgba(8,12,24,0.14) 45%, rgba(8,12,24,0.74) 100%);
+      background: linear-gradient(180deg, rgba(8,12,24,0.30) 0%, rgba(8,12,24,0.12) 45%, rgba(8,12,24,0.72) 100%);
     }
 
     .top-bar {
@@ -221,7 +221,7 @@
       left: 6px;
       z-index: 10;
       font-size: 10px;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.75);
       color: #ffd98a;
       padding: 3px 6px;
       border-radius: 6px;
@@ -274,16 +274,12 @@
       tg.expand();
     }
 
-    // Fon rasmini keshsiz va bir nechta nom bo‘yicha tekshirib yuklash
     const BG_CANDIDATES = [
       "./1797950343865.jpg",
-      "./bg.jpg",
-      "./background.jpg",
-      "./image.jpg",
-      "./assets/1797950343865.jpg",
-      "./images/1797950343865.jpg"
+      "https://eshpolatovtemur03-hash.github.io/Leonzone-/1797950343865.jpg",
+      "https://raw.githubusercontent.com/eshpolatovtemur03-hash/Leonzone-/main/1797950343865.jpg"
     ];
-    const cacheBust = `t=${Date.now()}`;
+    const cacheBust = `v=${Date.now()}`;
     const bgImg = document.getElementById("bgImg");
     const bgDebug = document.getElementById("bgDebug");
     let bgIndex = 0;
@@ -292,7 +288,7 @@
       if (bgIndex >= BG_CANDIDATES.length) {
         bgImg.style.display = "none";
         bgDebug.style.display = "block";
-        bgDebug.textContent = "BG topilmadi (fayl nomini tekshiring)";
+        bgDebug.textContent = "BG topilmadi (GitHub Pages yoqilganini tekshiring)";
         return;
       }
       const candidate = BG_CANDIDATES[bgIndex];
