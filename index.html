@@ -49,7 +49,11 @@
       z-index: 0;
       pointer-events: none;
     }
-    .app > *:not(.forest-bg) { position: relative; z-index: 1; }
+    .app > *:not(.forest-bg) { position: relative; z-index: 1; }.app {
+  background: linear-gradient(180deg, rgba(10, 20, 13, 0.35), rgba(10, 20, 13, 0.65)),
+    url("./1797919916935.jpg") center / cover no-repeat;
+}
+
 
     .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .profile { display: flex; flex-direction: column; gap: 3px; }
