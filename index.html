@@ -3,680 +3,355 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leonzone — Tosh, Qog‘oz, Qaychi</title>
+  <title>Leonzone</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0b0e15;
-      --card: #141a26;
-      --panel: #0e131d;
-      --gold: #f0c45d;
-      --gold-soft: rgba(240, 196, 93, 0.16);
-      --text: #f4f6fb;
-      --muted: #9aa4b8;
-      --win: #22c55e;
-      --lose: #ef4444;
-      --draw: #eab308;
-      --online: #38bdf8;
-      --border: rgba(255, 255, 255, 0.11);
+      --wood: #6e4726;
+      --wood-dark: #3f2713;
+      --gold: #f3c869;
+      --panel: rgba(20, 32, 22, 0.86);
+      --card: rgba(34, 24, 15, 0.92);
+      --text: #f7f3e8;
+      --muted: #c8c2b2;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 14px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #182236 0%, var(--bg) 60%);
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
       color: var(--text);
+      background:
+        radial-gradient(circle at 50% 15%, rgba(120, 190, 110, 0.25), transparent 55%),
+        linear-gradient(180deg, #27482d 0%, #152919 60%, #0d1810 100%);
       display: flex;
       justify-content: center;
-      min-height: 100vh;
+      padding: 12px;
     }
     .app {
       width: 100%;
-      max-width: 500px;
-      background: var(--card);
-      border: 1px solid rgba(240, 196, 93, 0.28);
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
-      align-self: flex-start;
+      max-width: 440px;
+      min-height: 94vh;
+      border-radius: 22px;
+      border: 2px solid rgba(243, 200, 105, 0.35);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(145, 215, 130, 0.16), transparent 60%),
+        linear-gradient(180deg, rgba(46, 86, 52, 0.72), rgba(16, 30, 19, 0.95));
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
+      align-items: flex-start;
+      gap: 10px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .profile { display: flex; flex-direction: column; gap: 4px; }
+    .avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #60a5fa, #1d4ed8);
+      border: 3px solid var(--gold);
+      display: grid; place-items: center;
+      font-size: 28px; font-weight: 800;
     }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 12px var(--gold);
+    .name { font-weight: 800; letter-spacing: 0.6px; }
+    .lvl { font-size: 12px; color: var(--muted); }
+    .wallet { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .coins {
+      font-size: 26px; font-weight: 900; color: var(--gold);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
     }
-    h1 {
-      margin: 0;
-      font-size: 20px;
-      letter-spacing: 0.3px;
+    .wood-btn {
+      background: linear-gradient(180deg, #8b5a2b, var(--wood-dark));
+      border: 2px solid #c9974c;
       color: var(--gold);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #241509;
     }
-    .badges {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .badge {
-      padding: 6px 10px;
+    .wood-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #241509; }
+    .online-pill {
+      align-self: center;
+      margin-top: 6px;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      color: #86efac;
+      padding: 4px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
     }
-    .online-badge {
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--online);
-    }
-    .bal-badge {
-      background: var(--gold-soft);
-      border: 1px solid rgba(240, 196, 93, 0.45);
-      color: var(--gold);
-    }
-    .sub {
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 12px;
+    .mid {
       display: flex;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      align-items: center;
+      margin: 14px 0;
     }
-    .label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-    .stakes {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .moves {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    button {
-      border: 1px solid var(--border);
-      background: #1d2536;
+    .side { display: flex; flex-direction: column; gap: 10px; }
+    .tile {
+      width: 66px;
+      background: linear-gradient(180deg, #87572c, #442912);
+      border: 2px solid #c7964b;
+      border-radius: 12px;
+      padding: 8px 4px;
       color: var(--text);
-      border-radius: 12px;
-      padding: 11px 6px;
-      font-weight: 700;
-      font-size: 13px;
+      font-size: 10px;
+      font-weight: 800;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      box-shadow: 0 4px 0 #231408;
     }
-    button:active:not(:disabled) { transform: scale(0.97); }
-    button.active {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-      color: var(--gold);
-    }
-    button:disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
-    }
-    .move-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      padding: 12px 6px;
-    }
-    .move-btn span { font-size: 22px; line-height: 1; }
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 8px;
-    }
-    .primary {
-      background: linear-gradient(135deg, #f6d378, var(--gold));
-      color: #11141c;
-      border: none;
-      padding: 13px;
-      font-size: 15px;
-    }
-    .danger {
-      padding: 13px 14px;
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-    }
-    .secondary {
-      padding: 13px 14px;
-      background: #253046;
-    }
-    .wait-banner {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--panel);
-      border: 1px dashed rgba(240, 196, 93, 0.35);
-      color: var(--gold);
-      font-size: 13px;
-      text-align: center;
-      min-height: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .tile span { display: block; font-size: 20px; margin-bottom: 3px; }
     .arena {
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 14px;
+      flex: 1;
+      margin: 0 8px;
       background: var(--panel);
-      border: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      text-align: center;
-    }
-    .slot {
-      background: #171f2f;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 10px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-    .slot.reveal {
-      transform: scale(1.03);
-      border-color: var(--gold);
-    }
-    .slot small {
-      color: var(--muted);
-      display: block;
-      margin-bottom: 6px;
-      font-size: 11px;
-    }
-    .slot b { font-size: 17px; }
-    .commit-line {
-      margin-top: 8px;
-      font-size: 11px;
-      color: var(--muted);
-      word-break: break-all;
-      text-align: center;
-    }
-    .status {
-      margin-top: 10px;
-      padding: 11px;
-      border-radius: 12px;
-      background: #171f2f;
-      border: 1px solid var(--border);
-      font-size: 14px;
-      text-align: center;
-      font-weight: 700;
-    }
-    .win { color: var(--win); }
-    .lose { color: var(--lose); }
-    .draw { color: var(--draw); }
-    .section {
-      margin-top: 12px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 13px;
-    }
-    .section h2 {
-      margin: 0 0 8px;
-      font-size: 13px;
-      color: var(--gold);
-      display: flex;
-      justify-content: space-between;
-    }
-    .lb-row, .tx-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 4px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 12px;
-    }
-    .lb-row:last-child, .tx-row:last-child { border-bottom: none; }
-    .lb-me { color: var(--gold); font-weight: 700; }
-    .history { max-height: 150px; overflow-y: auto; }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 360px;
-      background: var(--card);
-      border: 1px solid var(--gold);
+      border: 1px solid rgba(243, 200, 105, 0.25);
       border-radius: 16px;
-      padding: 18px;
+      padding: 12px;
       text-align: center;
     }
-    .modal p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.5;
-      margin: 0 0 14px;
+    .stakes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 10px; }
+    .moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .mini {
+      background: #233426; border: 1px solid rgba(255,255,255,0.16);
+      color: var(--text); border-radius: 10px; padding: 8px 4px; font-weight: 700; font-size: 12px; cursor: pointer;
     }
-    .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    .mini.active { border-color: var(--gold); color: var(--gold); background: rgba(243,200,105,0.18); }
+    .out { font-size: 12px; color: var(--muted); min-height: 36px; }
+    .play-wrap { display: flex; gap: 8px; align-items: center; }
+    .play-wood {
+      flex: 1;
+      background: linear-gradient(180deg, #9b6633, #4a2d14);
+      border: 3px solid #d4a456;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 24px;
+      font-weight: 900;
+      color: #f7d58b;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #231408;
+    }
+    .gift-btn {
+      width: 58px; height: 58px; border-radius: 14px;
+      border: 2px solid var(--gold); background: #2d1b18; font-size: 26px; cursor: pointer;
+    }
+    .screen {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(8, 16, 10, 0.92);
+      z-index: 30;
+      padding: 16px;
+      justify-content: center;
+      align-items: center;
+    }
+    .screen.open { display: flex; }
+    .box {
+      width: 100%; max-width: 420px;
+      background: var(--card);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .box-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .packs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .pack {
+      background: #2b1d12; border: 1px solid #b5843d; border-radius: 12px;
+      padding: 12px; text-align: center; color: var(--text); cursor: pointer;
+    }
+    input {
+      width: 100%; padding: 10px; border-radius: 10px;
+      border: 1px solid #6b5230; background: #17120c; color: #fff; margin-bottom: 8px;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <div class="top">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <h1>Leonzone</h1>
+    <div>
+      <div class="top">
+        <div class="profile">
+          <div class="avatar" id="av">T</div>
+          <div class="name" id="uname">TEMUR</div>
+          <div class="lvl">Lvl <span id="lvl">1</span> · <span id="rankName">Yangi</span></div>
+        </div>
+        <div class="wallet">
+          <div class="coins"><span id="bal">10</span> 🪙</div>
+          <button class="wood-btn" onclick="openScreen('dep')">DEPOZIT ›</button>
+        </div>
       </div>
-      <div class="badges">
-        <div class="badge online-badge" id="onlineText">Online: 14</div>
-        <div class="badge bal-badge" id="balText">10 tanga</div>
+      <div class="online-pill">● <span id="online">233</span> online</div>
+    </div>
+
+    <div class="mid">
+      <div class="side">
+        <button class="tile" onclick="openScreen('rank')"><span>🏆</span>REY-TING</button>
+        <button class="tile" onclick="openScreen('level')"><span>🎖️</span>DARAJA</button>
+        <button class="tile" onclick="openScreen('friend')"><span>👥</span>DO‘ST</button>
       </div>
-    </div>
 
-    <div class="sub">
-      <span id="ruleText">Tikish: 3 → G‘olib: 5</span>
-      <span id="limitText">Yirik limit: 0/3</span>
-    </div>
-
-    <div class="label">Tikishni tanlang</div>
-    <div class="stakes" id="stakesGrid"></div>
-
-    <div class="label">Yurishni tanlang</div>
-    <div class="moves">
-      <button type="button" class="move-btn" data-move="rock"><span>🪨</span>Tosh</button>
-      <button type="button" class="move-btn" data-move="paper"><span>📄</span>Qog‘oz</button>
-      <button type="button" class="move-btn" data-move="scissors"><span>✂️</span>Qaychi</button>
-    </div>
-
-    <div class="actions">
-      <button type="button" class="primary" id="playBtn">O‘ynash</button>
-      <button type="button" class="danger" id="cancelBtn" disabled>Bekor</button>
-      <button type="button" class="secondary" id="revengeBtn" disabled>Revanš</button>
-    </div>
-
-    <div class="wait-banner" id="waitBanner">Tayyor — raqib qidirish uchun “O‘ynash”ni bosing</div>
-
-    <div class="arena">
-      <div class="slot" id="mySlotBox">
-        <small>Sizning tanlovingiz</small>
-        <b id="mySlot">—</b>
+      <div class="arena">
+        <b style="color:var(--gold)">Tosh · Qaychi · Qog‘oz</b>
+        <div class="stakes" id="stakes"></div>
+        <div class="moves">
+          <button class="mini active" data-m="rock">🪨 Tosh</button>
+          <button class="mini" data-m="paper">📄 Qog‘oz</button>
+          <button class="mini" data-m="scissors">✂️ Qaychi</button>
+        </div>
+        <div class="out" id="out">Tikish: 3 → G‘olib: 5</div>
       </div>
-      <div class="slot" id="oppSlotBox">
-        <small>Raqib tanlovi</small>
-        <b id="oppSlot">???</b>
+
+      <div class="side">
+        <button class="tile" onclick="openScreen('dep')"><span>🪙</span>DO‘KON</button>
+        <button class="tile" onclick="openScreen('wd')"><span>💸</span>YECHISH</button>
+        <button class="tile" onclick="openScreen('pro')"><span>🎁</span>PRO</button>
       </div>
     </div>
-    <div class="commit-line" id="commitLine">Commit hash: —</div>
 
-    <div class="status" id="statusBox">Natija shu yerda chiqadi</div>
-
-    <div class="section">
-      <h2><span>Reyting (TOP)</span><span id="myRankText">O‘rningiz: —</span></h2>
-      <div id="lbList"></div>
-    </div>
-
-    <div class="section">
-      <h2><span>O‘yin tarixi</span><span id="txCount">0 ta</span></h2>
-      <div class="history" id="txList"></div>
+    <div class="play-wrap">
+      <button class="play-wood" id="play">PLAY</button>
+      <button class="gift-btn" onclick="openScreen('pro')">🎁</button>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="confirmModal">
-    <div class="modal">
-      <h3 style="margin:0 0 8px;color:var(--gold);">Yirik tikish tasdig‘i</h3>
-      <p id="confirmText"></p>
-      <div class="modal-actions">
-        <button type="button" class="primary" id="confirmYes">Tasdiqlash</button>
-        <button type="button" class="secondary" id="confirmNo">Qaytish</button>
+  <div class="screen" id="scr-dep">
+    <div class="box">
+      <div class="box-head"><b>DEPOZIT (Demo)</b><button class="mini" onclick="closeScreens()">✕</button></div>
+      <div class="packs">
+        <button class="pack" onclick="addCoins(2000)"><b>2 000</b><br><small>≈ 12 800 SO‘M</small></button>
+        <button class="pack" onclick="addCoins(4000)"><b>4 000</b><br><small>≈ 24 800 SO‘M</small></button>
+        <button class="pack" onclick="addCoins(10000)"><b>10 000</b><br><small>≈ 60 800 SO‘M</small></button>
+        <button class="pack" onclick="addCoins(20000)"><b>20 000</b><br><small>≈ 120 800 SO‘M</small></button>
       </div>
+    </div>
+  </div>
+
+  <div class="screen" id="scr-wd">
+    <div class="box">
+      <div class="box-head"><b>YECHISH (Demo)</b><button class="mini" onclick="closeScreens()">✕</button></div>
+      <input id="wdAmt" type="number" value="3000" min="3000" />
+      <input id="wdCard" type="text" placeholder="0000 0000 0000 0000" />
+      <button class="wood-btn" style="width:100%" onclick="requestWithdraw()">So‘rov yuborish</button>
+      <div class="out" id="wdMsg" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div class="screen" id="scr-level">
+    <div class="box">
+      <div class="box-head"><b>DARAJANGIZ</b><button class="mini" onclick="closeScreens()">✕</button></div>
+      <p>G‘alabalar: <b id="wins">0</b> ta</p>
+      <p style="color:var(--muted);font-size:13px">Har g‘alaba sizni keyingi darajaga yaqinlashtiradi.</p>
+    </div>
+  </div>
+
+  <div class="screen" id="scr-rank">
+    <div class="box">
+      <div class="box-head"><b>REYTING</b><button class="mini" onclick="closeScreens()">✕</button></div>
+      <p>1. Azizbek — 1850</p>
+      <p>2. Madina — 1520</p>
+      <p style="color:var(--gold)">3. Siz — <span id="rWins">0</span> g‘alaba</p>
+    </div>
+  </div>
+
+  <div class="screen" id="scr-friend">
+    <div class="box">
+      <div class="box-head"><b>DO‘ST BILAN O‘YNASH</b><button class="mini" onclick="closeScreens()">✕</button></div>
+      <p style="color:var(--muted);font-size:13px">Tikuv: 3 🪙, g‘olib ×1.8 (3→5) oladi.</p>
+      <button class="wood-btn" style="width:100%" onclick="shareFriend()">Telegram orqali do‘stga yuborish</button>
+    </div>
+  </div>
+
+  <div class="screen" id="scr-pro">
+    <div class="box" style="text-align:center">
+      <div class="box-head"><b>PRO TARIF</b><button class="mini" onclick="closeScreens()">✕</button></div>
+      <div style="font-size:46px">🎁</div>
+      <p>10 ta do‘stingizni taklif qiling — 200 tanga va maxsus nishon!</p>
+      <button class="wood-btn" style="width:100%" onclick="closeScreens()">Sovg‘alarni ko‘rish</button>
     </div>
   </div>
 
   <script>
     const tg = window.Telegram?.WebApp;
     tg?.ready();
-    tg?.expand();
-
-    const PAYOUTS = {
-      3: 5, 10: 18, 20: 36, 50: 90, 100: 180,
-      500: 900, 1000: 1800, 3000: 5400, 5000: 9000, 10000: 18000
-    };
-    const HIGH_STAKES = new Set([3000, 5000, 10000]);
-    const LABELS = { rock: "Tosh 🪨", paper: "Qog‘oz 📄", scissors: "Qaychi ✂️" };
-    const BEATS = { rock: "scissors", paper: "rock", scissors: "paper" };
-    const STORAGE_KEY = "leonzone_gh_v1";
-
-    const rivals = [
-      { name: "Azizbek", pts: 1850, streak: 0 },
-      { name: "Madina", pts: 1520, streak: 0 },
-      { name: "Sardor", pts: 1240, streak: 0 },
-      { name: "Jasur", pts: 860, streak: 0 },
-      { name: "Nilufar", pts: 610, streak: 0 }
-    ];
-
-    const urlBalance = Number(new URLSearchParams(location.search).get("bal"));
-    const initialBalance = Number.isFinite(urlBalance) && urlBalance >= 0 ? Math.floor(urlBalance) : 10;
-
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    let state = saved || {
-      balance: initialBalance,
-      locked: 0,
-      rating: 1000,
-      stake: 3,
-      move: "rock",
-      highStakeCount: 0,
-      lastRival: null,
-      txs: []
-    };
-
-    let onlineCount = 14;
-    let busy = false;
-    let waitInterval = null;
-    let matchTimeout = null;
-    let pendingMatch = null;
-
-    const $ = (id) => document.getElementById(id);
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const user = tg?.initDataUnsafe?.user;
+    if (user?.first_name) {
+      document.getElementById("uname").textContent = user.first_name.toUpperCase();
+      document.getElementById("av").textContent = user.first_name[0].toUpperCase();
     }
 
-    function haptic(type) {
-      try {
-        if (type === "win") tg?.HapticFeedback?.notificationOccurred("success");
-        else if (type === "lose") tg?.HapticFeedback?.notificationOccurred("error");
-        else tg?.HapticFeedback?.impactOccurred("light");
-      } catch (_) {}
-    }
+    const PAY = { 3:5, 10:18, 20:36, 50:90, 100:180, 500:900, 1000:1800, 3000:5400, 5000:9000, 10000:18000 };
+    const BEAT = { rock: "scissors", paper: "rock", scissors: "paper" };
+    const LABEL = { rock: "🪨 Tosh", paper: "📄 Qog‘oz", scissors: "✂️ Qaychi" };
 
-    function simpleHash(str) {
-      let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return (h >>> 0).toString(16).padStart(8, "0");
-    }
+    let bal = 10, stake = 3, move = "rock", wins = 0;
 
-    function addTx(label, delta) {
-      state.txs.unshift({
-        id: "tx_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5),
-        label,
-        delta,
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+    function renderStakes() {
+      const el = document.getElementById("stakes");
+      el.innerHTML = "";
+      [3, 10, 20, 50, 100, 500, 1000, 3000, 5000, 10000].forEach(s => {
+        const b = document.createElement("button");
+        b.className = "mini" + (s === stake ? " active" : "");
+        b.textContent = s;
+        b.onclick = () => { stake = s; renderStakes(); document.getElementById("out").textContent = `Tikish: ${s} → G‘olib: ${PAY[s]}`; };
+        el.appendChild(b);
       });
-      state.txs = state.txs.slice(0, 30);
     }
 
-    function renderLeaderboard() {
-      const all = [
-        ...rivals.map(r => ({ ...r, isMe: false })),
-        { name: "Siz", pts: state.rating, isMe: true }
-      ].sort((a, b) => b.pts - a.pts);
-
-      const rank = all.findIndex(x => x.isMe) + 1;
-      $("myRankText").textContent = `O‘rningiz: #${rank}`;
-      $("lbList").innerHTML = all.slice(0, 6).map((row, i) =>
-        `<div class="lb-row ${row.isMe ? "lb-me" : ""}">
-          <span>#${i + 1} ${row.name}</span>
-          <span>${row.pts} ball</span>
-        </div>`
-      ).join("");
+    function syncStats() {
+      document.getElementById("bal").textContent = bal;
+      document.getElementById("wins").textContent = wins;
+      document.getElementById("rWins").textContent = wins;
+      document.getElementById("lvl").textContent = 1 + Math.floor(wins / 5);
+      document.getElementById("rankName").textContent = wins >= 20 ? "Usta" : wins >= 5 ? "Faol" : "Yangi";
     }
 
-    function renderTxs() {
-      $("txCount").textContent = `${state.txs.length} ta`;
-      $("txList").innerHTML = state.txs.length
-        ? state.txs.map(t =>
-            `<div class="tx-row">
-              <span>${t.time} • ${t.label}</span>
-              <b class="${t.delta > 0 ? "win" : t.delta < 0 ? "lose" : "draw"}">${t.delta > 0 ? "+" : ""}${t.delta}</b>
-            </div>`
-          ).join("")
-        : `<div class="tx-row"><span style="color:var(--muted)">Hali o‘yin tarixi yo‘q</span></div>`;
-    }
-
-    function renderUI() {
-      $("onlineText").textContent = `Online: ${onlineCount}`;
-      $("balText").textContent = `${state.balance} tanga` + (state.locked ? ` (${state.locked} escrow)` : "");
-      $("ruleText").textContent = `Tikish: ${state.stake} → G‘olib: ${PAYOUTS[state.stake]}`;
-      $("limitText").textContent = `Yirik limit: ${state.highStakeCount}/3`;
-
-      $("stakesGrid").innerHTML = "";
-      Object.keys(PAYOUTS).map(Number).forEach((s) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = s;
-        if (s === state.stake) btn.classList.add("active");
-        btn.disabled = busy;
-        btn.onclick = () => { state.stake = s; saveState(); renderUI(); };
-        $("stakesGrid").appendChild(btn);
-      });
-
-      document.querySelectorAll("[data-move]").forEach((b) => {
-        b.classList.toggle("active", b.dataset.move === state.move);
-        b.disabled = busy;
-      });
-
-      $("playBtn").disabled = busy;
-      $("cancelBtn").disabled = !busy;
-      $("revengeBtn").disabled = busy || !state.lastRival;
-
-      renderLeaderboard();
-      renderTxs();
-    }
-
-    setInterval(() => {
-      onlineCount = Math.max(3, Math.min(99, onlineCount + (Math.floor(Math.random() * 5) - 2)));
-      $("onlineText").textContent = `Online: ${onlineCount}`;
-    }, 3000);
-
-    document.querySelectorAll("[data-move]").forEach((btn) => {
-      btn.onclick = () => {
-        if (busy) return;
-        state.move = btn.dataset.move;
-        saveState();
-        renderUI();
+    document.querySelectorAll("[data-m]").forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll("[data-m]").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        move = b.dataset.m;
       };
     });
 
-    function clearMatchTimers() {
-      clearInterval(waitInterval);
-      clearTimeout(matchTimeout);
-      waitInterval = null;
-      matchTimeout = null;
+    document.getElementById("play").onclick = () => {
+      if (bal < stake) { document.getElementById("out").textContent = "Balans yetarli emas."; return; }
+      const opp = ["rock", "paper", "scissors"][Math.floor(Math.random() * 3)];
+      bal -= stake;
+      let text = `Durang (${LABEL[opp]}) — qaytdi`;
+      bal += (move === opp) ? stake : (BEAT[move] === opp ? (wins++, PAY[stake]) : 0);
+      if (move !== opp) text = BEAT[move] === opp ? `G‘alaba! ${LABEL[opp]} (+${PAY[stake]})` : `Yutqazdingiz (${LABEL[opp]})`;
+      syncStats();
+      document.getElementById("out").textContent = text;
+      tg?.sendData?.(JSON.stringify({ stake, move, opp }));
+    };
+
+    function openScreen(id) { closeScreens(); document.getElementById("scr-" + id).classList.add("open"); }
+    function closeScreens() { document.querySelectorAll(".screen").forEach(s => s.classList.remove("open")); }
+    function addCoins(n) { bal += n; syncStats(); closeScreens(); }
+    function requestWithdraw() {
+      const amt = Number(document.getElementById("wdAmt").value || 0);
+      if (amt > bal) return document.getElementById("wdMsg").textContent = "Balans yetarli emas.";
+      bal -= amt; syncStats();
+      document.getElementById("wdMsg").textContent = `${amt} tanga uchun demo so‘rov qabul qilindi.`;
+    }
+    function shareFriend() {
+      const url = "https://t.me/share/url?url=" + encodeURIComponent(location.href);
+      tg?.openTelegramLink ? tg.openTelegramLink(url) : window.open(url, "_blank");
     }
 
-    $("cancelBtn").onclick = () => {
-      if (!busy) return;
-      clearMatchTimers();
-      if (state.locked > 0) {
-        state.balance += state.locked;
-        state.locked = 0;
-        addTx("Bekor (qaytdi)", 0);
-      }
-      busy = false;
-      $("waitBanner").textContent = "Qidiruv bekor qilindi. Tangalar joyida.";
-      $("statusBox").className = "status";
-      $("statusBox").textContent = "Tayyor";
-      saveState();
-      renderUI();
-    };
+    setInterval(() => {
+      const el = document.getElementById("online");
+      el.textContent = Math.max(120, Number(el.textContent) + (Math.floor(Math.random() * 7) - 3));
+    }, 3000);
 
-    function startMatch(forcedRival = null) {
-      const s = state.stake;
-      if (state.balance < s) {
-        $("statusBox").className = "status lose";
-        $("statusBox").textContent = `Balans yetarli emas (${s} tanga kerak).`;
-        return;
-      }
-      if (HIGH_STAKES.has(s) && state.highStakeCount >= 3) {
-        $("statusBox").className = "status lose";
-        $("statusBox").textContent = "Yirik tikish limiti (3/3) tugadi.";
-        return;
-      }
-
-      state.balance -= s;
-      state.locked += s;
-      if (HIGH_STAKES.has(s)) state.highStakeCount += 1;
-      saveState();
-
-      busy = true;
-      renderUI();
-      haptic("light");
-
-      const salt = Math.random().toString(36).slice(2, 8);
-      const myCommit = simpleHash(`${state.move}:${salt}:${s}`);
-      $("commitLine").textContent = `Commit hash: ${myCommit}`;
-      $("mySlot").textContent = LABELS[state.move];
-      $("oppSlot").textContent = "???";
-      $("statusBox").className = "status";
-      $("statusBox").textContent = "Tikish muzlatildi, raqib kutilmoqda";
-
-      let dots = 1;
-      let sec = 0;
-      $("waitBanner").textContent = "Raqib kutilmoqda. (0s)";
-      waitInterval = setInterval(() => {
-        dots = (dots % 3) + 1;
-        sec += 1;
-        $("waitBanner").textContent = `Raqib kutilmoqda${".".repeat(dots)} (${sec}s)`;
-      }, 1000);
-
-      const found = Math.random() > 0.12;
-      matchTimeout = setTimeout(() => {
-        clearMatchTimers();
-
-        if (!found) {
-          state.balance += state.locked;
-          state.locked = 0;
-          addTx("Vaqt tugadi (refund)", 0);
-          busy = false;
-          $("waitBanner").textContent = "Raqib topilmadi — tikish qaytarildi";
-          $("statusBox").className = "status draw";
-          $("statusBox").textContent = "0 o‘zgarish";
-          saveState();
-          renderUI();
-          return;
-        }
-
-        const rival = forcedRival || rivals[Math.floor(Math.random() * rivals.length)];
-        const sameRivalStreak = state.lastRival === rival.name ? (rival.streak + 1) : 1;
-        rival.streak = sameRivalStreak;
-        state.lastRival = rival.name;
-
-        const keys = Object.keys(LABELS);
-        const oppMove = keys[Math.floor(Math.random() * keys.length)];
-        const oppCommit = simpleHash(`${oppMove}:${salt}:${s}`);
-        $("commitLine").textContent = `Siz: ${myCommit} | Raqib: ${oppCommit}`;
-
-        state.locked = 0;
-        $("oppSlot").textContent = LABELS[oppMove];
-        $("oppSlotBox").classList.add("reveal");
-        setTimeout(() => $("oppSlotBox").classList.remove("reveal"), 300);
-
-        const farmFactor = sameRivalStreak >= 3 ? 0.25 : 1;
-        const payout = PAYOUTS[s];
-        let delta = 0;
-
-        if (state.move === oppMove) {
-          state.balance += s;
-          $("statusBox").className = "status draw";
-          $("statusBox").textContent = `Durang! ${s} tanga qaytarildi.`;
-          addTx(`Durang • ${rival.name}`, 0);
-          haptic("light");
-        } else if (BEATS[state.move] === oppMove) {
-          state.balance += payout;
-          delta = payout - s;
-          const ptsGain = Math.max(2, Math.round(Math.max(10, s * 0.05) * farmFactor));
-          state.rating += ptsGain;
-          $("statusBox").className = "status win";
-          $("statusBox").textContent = `G‘alaba! +${payout} tanga (+${ptsGain} ball)`;
-          addTx(`Yutuq • ${rival.name}`, delta);
-          haptic("win");
-        } else {
-          delta = -s;
-          const ptsLoss = Math.max(2, Math.round(Math.max(8, s * 0.04) * farmFactor));
-          state.rating = Math.max(0, state.rating - ptsLoss);
-          $("statusBox").className = "status lose";
-          $("statusBox").textContent = `Mag‘lubiyat! -${s} tanga (-${ptsLoss} ball)`;
-          addTx(`Yutqazish • ${rival.name}`, delta);
-          haptic("lose");
-        }
-
-        $("waitBanner").textContent = `Raqib: ${rival.name} (seriya: ${sameRivalStreak})`;
-
-        if (tg?.sendData) {
-          tg.sendData(JSON.stringify({
-            stake: s,
-            payout,
-            my_move: state.move,
-            opp_move: oppMove,
-            rival: rival.name,
-            commit: myCommit
-          }));
-        }
-
-        busy = false;
-        saveState();
-        renderUI();
-      }, 2200);
-    }
-
-    $("playBtn").onclick = () => {
-      if (busy) return;
-      if (HIGH_STAKES.has(state.stake)) {
-        pendingMatch = () => startMatch(null);
-        $("confirmText").textContent =
-          `Siz ${state.stake} tanga tikmoqchisiz (yutuq: ${PAYOUTS[state.stake]}). Tasdiqlaysizmi?`;
-        $("confirmModal").classList.add("open");
-      } else {
-        startMatch(null);
-      }
-    };
-
-    $("revengeBtn").onclick = () => {
-      if (busy || !state.lastRival) return;
-      const r = rivals.find(x => x.name === state.lastRival) || null;
-      startMatch(r);
-    };
-
-    $("confirmYes").onclick = () => {
-      $("confirmModal").classList.remove("open");
-      if (pendingMatch) { const fn = pendingMatch; pendingMatch = null; fn(); }
-    };
-    $("confirmNo").onclick = () => {
-      pendingMatch = null;
-      $("confirmModal").classList.remove("open");
-    };
-
-    renderUI();
+    renderStakes();
+    syncStats();
   </script>
 </body>
 </html>
