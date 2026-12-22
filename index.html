@@ -6,19 +6,27 @@
   <title>Leonzone</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
+    :root {
+      --gold: #f6c85f;
+      --dark: #0c1020;
+      --panel: rgba(14, 18, 34, 0.96);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #0c1020;
+      background: var(--dark);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: #fff;
     }
 
     .bg-layer {
@@ -60,7 +68,11 @@
       overflow: hidden;
     }
 
-    /* VAZIFALAR, DO‘ST BILAN va DO‘KON uchun yengil jonli yaltiroq (shimmer) */
+    .hotspot:active {
+      background: rgba(246, 200, 95, 0.22);
+      box-shadow: 0 0 16px rgba(246, 200, 95, 0.45);
+    }
+
     .card-fx::before {
       content: "";
       position: absolute;
@@ -79,39 +91,20 @@
       left: -65%;
       width: 45%;
       height: 140%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 245, 205, 0.28),
-        transparent
-      );
+      background: linear-gradient(90deg, transparent, rgba(255, 245, 205, 0.28), transparent);
       transform: skewX(-18deg);
       animation: cardSweep 4.6s ease-in-out infinite;
       pointer-events: none;
     }
 
-    .hs-friends.card-fx::after {
-      animation-delay: 1.5s;
-    }
+    .hs-friends.card-fx::after { animation-delay: 1.5s; }
+    .hs-shop.card-fx::after { animation-delay: 3s; }
 
-    .hs-shop.card-fx::after {
-      animation-delay: 3s;
-    }
-
-    @keyframes cardPulse {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 1; }
-    }
-
+    @keyframes cardPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
     @keyframes cardSweep {
       0%, 72% { left: -65%; opacity: 0; }
       82% { opacity: 1; }
       100% { left: 135%; opacity: 0; }
-    }
-
-    .hotspot:active {
-      background: rgba(246, 200, 95, 0.22);
-      box-shadow: 0 0 16px rgba(246, 200, 95, 0.45);
     }
 
     .hs-deposit  { top: 23.5%; right: 4.5%;  width: 31%;   height: 5.5%; }
@@ -130,6 +123,195 @@
 
     .hs-play     { bottom: 1.3%;  left: 18%;   width: 61%; height: 7.5%; }
     .hs-chest    { bottom: 1.2%;  right: 3.5%; width: 17%; height: 8.2%; }
+
+    /* O‘yin modali */
+    .game-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: var(--panel);
+      display: none;
+      flex-direction: column;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .game-modal.open { display: flex; }
+
+    .game-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(246, 200, 95, 0.35);
+      background: rgba(8, 12, 24, 0.95);
+    }
+
+    .game-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .game-bal {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffe8a3;
+    }
+
+    .btn-back {
+      border: 1px solid rgba(246, 200, 95, 0.6);
+      background: rgba(246, 200, 95, 0.14);
+      color: #fff;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .game-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .status-bar {
+      width: 100%;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffe8a3;
+      min-height: 22px;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #1b1205;
+      background: linear-gradient(180deg, #ffe28f, #d18f22);
+      cursor: pointer;
+    }
+
+    /* TQQ */
+    .tqq-arena {
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+      font-size: 56px;
+      padding: 16px 0;
+    }
+    .tqq-btns { display: flex; gap: 10px; }
+    .tqq-choice {
+      width: 78px;
+      height: 78px;
+      border-radius: 16px;
+      border: 1px solid var(--gold);
+      background: rgba(255,255,255,0.08);
+      font-size: 34px;
+      cursor: pointer;
+    }
+
+    /* Shaxmat & Shashka doskasi */
+    .board {
+      width: min(92vw, 360px);
+      height: min(92vw, 360px);
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      border: 2px solid var(--gold);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .sq {
+      display: grid;
+      place-items: center;
+      font-size: clamp(22px, 6.2vw, 30px);
+      cursor: pointer;
+      position: relative;
+    }
+    .sq.light { background: #e8cfa0; color: #1b1205; }
+    .sq.dark  { background: #8f5c34; color: #fff; }
+    .sq.selected { outline: 3px solid #ffe066; z-index: 2; }
+    .sq.hint::after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(46, 204, 113, 0.8);
+      position: absolute;
+    }
+
+    .checker {
+      width: 74%;
+      height: 74%;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.6);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .checker.w { background: radial-gradient(circle at 30% 30%, #fff, #c9c9c9); color: #222; }
+    .checker.b { background: radial-gradient(circle at 30% 30%, #555, #111); color: var(--gold); }
+
+    /* Bilyard */
+    #poolCanvas {
+      width: min(92vw, 360px);
+      height: min(56vw, 220px);
+      background: #146c43;
+      border: 6px solid #5c3a21;
+      border-radius: 12px;
+      touch-action: none;
+    }
+
+    /* Durak */
+    .cards-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .card {
+      width: 52px;
+      height: 74px;
+      border-radius: 8px;
+      background: #fff;
+      color: #111;
+      border: 2px solid #ccc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .card.red { color: #c0392b; }
+    .card.back {
+      background: repeating-linear-gradient(45deg, #1f3b73, #1f3b73 6px, #2b54a3 6px, #2b54a3 12px);
+      border-color: var(--gold);
+    }
+    .table-area {
+      width: 100%;
+      min-height: 92px;
+      border: 1px dashed rgba(246,200,95,0.5);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      align-items: center;
+      background: rgba(20, 90, 50, 0.35);
+    }
   </style>
 </head>
 <body>
@@ -137,22 +319,31 @@
   <canvas id="fxCanvas"></canvas>
 
   <div class="stage">
-    <button class="hotspot hs-deposit"  data-action="deposit"></button>
+    <button class="hotspot hs-deposit"          data-action="deposit"></button>
     <button class="hotspot hs-tasks card-fx"    data-action="tasks"></button>
     <button class="hotspot hs-friends card-fx"  data-action="friends"></button>
-    <button class="hotspot hs-rating"   data-action="rating"></button>
-    <button class="hotspot hs-withdraw" data-action="withdraw"></button>
+    <button class="hotspot hs-rating"           data-action="rating"></button>
+    <button class="hotspot hs-withdraw"         data-action="withdraw"></button>
     <button class="hotspot hs-shop card-fx"     data-action="shop"></button>
-    <button class="hotspot hs-level"    data-action="level"></button>
+    <button class="hotspot hs-level"            data-action="level"></button>
 
-    <button class="hotspot hs-game-1"   data-action="game:tqq"></button>
-    <button class="hotspot hs-game-2"   data-action="game:chess"></button>
-    <button class="hotspot hs-game-3"   data-action="game:checkers"></button>
-    <button class="hotspot hs-game-4"   data-action="game:billiard"></button>
-    <button class="hotspot hs-game-5"   data-action="game:durak"></button>
+    <button class="hotspot hs-game-1" data-action="game:tqq"></button>
+    <button class="hotspot hs-game-2" data-action="game:chess"></button>
+    <button class="hotspot hs-game-3" data-action="game:checkers"></button>
+    <button class="hotspot hs-game-4" data-action="game:billiard"></button>
+    <button class="hotspot hs-game-5" data-action="game:durak"></button>
 
-    <button class="hotspot hs-play"     data-action="play"></button>
-    <button class="hotspot hs-chest"    data-action="bonus"></button>
+    <button class="hotspot hs-play"  data-action="play"></button>
+    <button class="hotspot hs-chest" data-action="bonus"></button>
+  </div>
+
+  <div class="game-modal" id="gameModal">
+    <div class="game-header">
+      <button class="btn-back" id="closeGameBtn">&larr; Chiqish</button>
+      <div class="game-title" id="gameTitle">O‘yin</div>
+      <div class="game-bal"><span id="modalCoins">441</span> L</div>
+    </div>
+    <div class="game-body" id="gameBody"></div>
   </div>
 
   <script>
@@ -160,9 +351,19 @@
     tg?.ready();
     tg?.expand();
 
+    // Balans (localStorage)
+    let coins = Number(localStorage.getItem("lz_coins") || 441);
+    const modalCoins = document.getElementById("modalCoins");
+    function addCoins(delta) {
+      coins = Math.max(0, coins + delta);
+      localStorage.setItem("lz_coins", String(coins));
+      modalCoins.textContent = coins;
+    }
+    addCoins(0);
+
+    // Fon animatsiyasi
     const canvas = document.getElementById("fxCanvas");
     const ctx = canvas.getContext("2d");
-
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(window.innerWidth * dpr);
@@ -173,129 +374,498 @@
     resize();
 
     const stars = Array.from({ length: 45 }, () => ({
-      x: Math.random(),
-      y: Math.random() * 0.42,
-      r: 0.7 + Math.random() * 1.6,
-      phase: Math.random() * Math.PI * 2,
-      speed: 0.02 + Math.random() * 0.03
+      x: Math.random(), y: Math.random() * 0.42, r: 0.7 + Math.random() * 1.6,
+      phase: Math.random() * Math.PI * 2, speed: 0.02 + Math.random() * 0.03
     }));
-
     const lanterns = Array.from({ length: 12 }, () => ({
-      x: 0.15 + Math.random() * 0.7,
-      y: 0.28 + Math.random() * 0.35,
-      r: 2 + Math.random() * 2.5,
-      vy: 0.00025 + Math.random() * 0.00035,
-      sway: Math.random() * Math.PI * 2
+      x: 0.15 + Math.random() * 0.7, y: 0.28 + Math.random() * 0.35, r: 2 + Math.random() * 2.5,
+      vy: 0.00025 + Math.random() * 0.00035, sway: Math.random() * Math.PI * 2
     }));
-
-    // VAZIFALAR, DO‘ST BILAN va DO‘KON ustidagi mayda uchqunlar
     const cardSparks = [
       { rx: 0.26, ry: 0.43, phase: 0.2 },
       { rx: 0.74, ry: 0.43, phase: 1.9 },
       { rx: 0.26, ry: 0.69, phase: 3.7 }
     ];
-
-    let meteor = null;
-    let nextMeteorAt = 1800;
-
-    function spawnMeteor(now) {
-      meteor = {
-        x: window.innerWidth * (0.15 + Math.random() * 0.55),
-        y: window.innerHeight * (0.04 + Math.random() * 0.12),
-        vx: 4.5 + Math.random() * 2.5,
-        vy: 2.2 + Math.random() * 1.4,
-        life: 1
-      };
-      nextMeteorAt = now + 3500 + Math.random() * 4500;
-    }
+    let meteor = null, nextMeteorAt = 1800;
 
     function drawFrame(now) {
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
+      const vw = window.innerWidth, vh = window.innerHeight;
       ctx.clearRect(0, 0, vw, vh);
-
       for (const s of stars) {
         s.phase += s.speed;
-        const alpha = 0.25 + 0.75 * Math.abs(Math.sin(s.phase));
-        ctx.fillStyle = `rgba(255, 245, 210, ${alpha.toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(s.x * vw, s.y * vh, s.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = `rgba(255,245,210,${(0.25 + 0.75 * Math.abs(Math.sin(s.phase))).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(s.x * vw, s.y * vh, s.r, 0, Math.PI * 2); ctx.fill();
       }
-
-      if (!meteor && now > nextMeteorAt) spawnMeteor(now);
+      if (!meteor && now > nextMeteorAt) {
+        meteor = { x: vw * (0.15 + Math.random() * 0.55), y: vh * (0.04 + Math.random() * 0.12), vx: 4.5 + Math.random() * 2.5, vy: 2.2 + Math.random() * 1.4, life: 1 };
+        nextMeteorAt = now + 3500 + Math.random() * 4500;
+      }
       if (meteor) {
-        const grad = ctx.createLinearGradient(
-          meteor.x, meteor.y,
-          meteor.x - meteor.vx * 14, meteor.y - meteor.vy * 14
-        );
-        grad.addColorStop(0, `rgba(255, 248, 220, ${meteor.life})`);
-        grad.addColorStop(1, "rgba(255, 200, 90, 0)");
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(meteor.x, meteor.y);
-        ctx.lineTo(meteor.x - meteor.vx * 14, meteor.y - meteor.vy * 14);
-        ctx.stroke();
-
-        meteor.x += meteor.vx;
-        meteor.y += meteor.vy;
-        meteor.life -= 0.025;
+        const g = ctx.createLinearGradient(meteor.x, meteor.y, meteor.x - meteor.vx * 14, meteor.y - meteor.vy * 14);
+        g.addColorStop(0, `rgba(255,248,220,${meteor.life})`); g.addColorStop(1, "rgba(255,200,90,0)");
+        ctx.strokeStyle = g; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(meteor.x, meteor.y); ctx.lineTo(meteor.x - meteor.vx * 14, meteor.y - meteor.vy * 14); ctx.stroke();
+        meteor.x += meteor.vx; meteor.y += meteor.vy; meteor.life -= 0.025;
         if (meteor.life <= 0) meteor = null;
       }
-
       for (const l of lanterns) {
-        l.y -= l.vy;
-        l.sway += 0.02;
-        if (l.y < 0.16) l.y = 0.62;
-        const lx = (l.x + Math.sin(l.sway) * 0.015) * vw;
-        const ly = l.y * vh;
+        l.y -= l.vy; l.sway += 0.02; if (l.y < 0.16) l.y = 0.62;
+        const lx = (l.x + Math.sin(l.sway) * 0.015) * vw, ly = l.y * vh;
         const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, l.r * 4);
-        g.addColorStop(0, "rgba(255, 224, 130, 0.9)");
-        g.addColorStop(1, "rgba(255, 170, 50, 0)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(lx, ly, l.r * 4, 0, Math.PI * 2);
-        ctx.fill();
+        g.addColorStop(0, "rgba(255,224,130,0.9)"); g.addColorStop(1, "rgba(255,170,50,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(lx, ly, l.r * 4, 0, Math.PI * 2); ctx.fill();
       }
-
-      // 3 ta kartochka ustida yengil miltillovchi yulduzchalar
       for (const sp of cardSparks) {
-        const pulse = 0.35 + 0.65 * Math.abs(Math.sin(now * 0.003 + sp.phase));
-        const sx = sp.rx * vw;
-        const sy = sp.ry * vh;
+        const p = 0.35 + 0.65 * Math.abs(Math.sin(now * 0.003 + sp.phase));
+        const sx = sp.rx * vw, sy = sp.ry * vh;
         const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, 22);
-        g.addColorStop(0, `rgba(255, 232, 150, ${(0.45 * pulse).toFixed(2)})`);
-        g.addColorStop(1, "rgba(255, 190, 70, 0)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(sx, sy, 22, 0, Math.PI * 2);
-        ctx.fill();
+        g.addColorStop(0, `rgba(255,232,150,${(0.45 * p).toFixed(2)})`); g.addColorStop(1, "rgba(255,190,70,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, 22, 0, Math.PI * 2); ctx.fill();
       }
-
-      for (let i = 0; i < 6; i++) {
-        const px = vw * (0.06 + ((now * 0.00008 + i * 0.17) % 0.14));
-        const py = vh * (0.88 - ((now * 0.00012 + i * 0.19) % 0.12));
-        ctx.fillStyle = "rgba(255, 195, 80, 0.75)";
-        ctx.beginPath();
-        ctx.arc(px, py, 1.8, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
       requestAnimationFrame(drawFrame);
     }
     requestAnimationFrame(drawFrame);
 
+    // Modal boshqaruvi
+    const gameModal = document.getElementById("gameModal");
+    const gameTitle = document.getElementById("gameTitle");
+    const gameBody = document.getElementById("gameBody");
+    let poolLoopId = null;
+
+    function openGame(gameId) {
+      if (poolLoopId) { cancelAnimationFrame(poolLoopId); poolLoopId = null; }
+      gameModal.classList.add("open");
+      modalCoins.textContent = coins;
+      if (gameId === "tqq") startTQQ();
+      else if (gameId === "chess") startChess();
+      else if (gameId === "checkers") startCheckers();
+      else if (gameId === "billiard") startBilliard();
+      else if (gameId === "durak") startDurak();
+    }
+
+    document.getElementById("closeGameBtn").addEventListener("click", () => {
+      if (poolLoopId) { cancelAnimationFrame(poolLoopId); poolLoopId = null; }
+      gameModal.classList.remove("open");
+    });
+
+    // 1. T·Q·Q (Tosh-Qaychi-Qog‘oz)
+    function startTQQ() {
+      gameTitle.textContent = "T·Q·Q";
+      let me = 0, ai = 0;
+      const icons = ["✊", "✌️", "✋"];
+      gameBody.innerHTML = `
+        <div class="status-bar" id="tqqScore">Siz: 0 | Bot: 0</div>
+        <div class="tqq-arena"><div id="tqqMe">❓</div><div id="tqqAi">❓</div></div>
+        <div class="status-bar" id="tqqMsg">Tanlang!</div>
+        <div class="tqq-btns">
+          <button class="tqq-choice" data-i="0">✊</button>
+          <button class="tqq-choice" data-i="1">✌️</button>
+          <button class="tqq-choice" data-i="2">✋</button>
+        </div>`;
+      gameBody.querySelectorAll(".tqq-choice").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = Number(btn.dataset.i);
+          const b = Math.floor(Math.random() * 3);
+          document.getElementById("tqqMe").textContent = icons[p];
+          document.getElementById("tqqAi").textContent = icons[b];
+          const msg = document.getElementById("tqqMsg");
+          if (p === b) msg.textContent = "Durang!";
+          else if ((p === 0 && b === 1) || (p === 1 && b === 2) || (p === 2 && b === 0)) {
+            me++; addCoins(10); msg.textContent = "Yutdingiz! +10 L";
+          } else {
+            ai++; msg.textContent = "Bot yutdi!";
+          }
+          document.getElementById("tqqScore").textContent = `Siz: ${me} | Bot: ${ai}`;
+        });
+      });
+    }
+
+    // 2. SHAXMAT
+    function startChess() {
+      gameTitle.textContent = "Shaxmat";
+      const glyph = { K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟" };
+      const init = () => [
+        ["r","n","b","q","k","b","n","r"],
+        ["p","p","p","p","p","p","p","p"],
+        [null,null,null,null,null,null,null,null],
+        [null,null,null,null,null,null,null,null],
+        [null,null,null,null,null,null,null,null],
+        [null,null,null,null,null,null,null,null],
+        ["P","P","P","P","P","P","P","P"],
+        ["R","N","B","Q","K","B","N","R"]
+      ];
+      let b = init(), sel = null, turn = "w", over = false;
+      const isW = p => p && p === p.toUpperCase();
+      const isB = p => p && p === p.toLowerCase();
+
+      function legalMoves(r, c, board) {
+        const p = board[r][c]; if (!p) return [];
+        const w = isW(p), res = [];
+        const add = (nr, nc) => {
+          if (nr < 0 || nr > 7 || nc < 0 || nc > 7) return false;
+          const t = board[nr][nc];
+          if (t && (w ? isW(t) : isB(t))) return false;
+          res.push([nr, nc]);
+          return !t;
+        };
+        const slide = dirs => dirs.forEach(([dr, dc]) => {
+          let nr = r + dr, nc = c + dc;
+          while (add(nr, nc)) { nr += dr; nc += dc; }
+        });
+        const t = p.toLowerCase();
+        if (t === "p") {
+          const d = w ? -1 : 1;
+          if (r + d >= 0 && r + d < 8 && !board[r + d][c]) {
+            res.push([r + d, c]);
+            if ((w && r === 6) || (!w && r === 1)) if (!board[r + 2 * d][c]) res.push([r + 2 * d, c]);
+          }
+          [-1, 1].forEach(dc => {
+            const nr = r + d, nc = c + dc;
+            if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && board[nr][nc] && (w ? isB(board[nr][nc]) : isW(board[nr][nc]))) res.push([nr, nc]);
+          });
+        } else if (t === "n") [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr,dc]) => add(r+dr, c+dc));
+        else if (t === "b") slide([[-1,-1],[-1,1],[1,-1],[1,1]]);
+        else if (t === "r") slide([[-1,0],[1,0],[0,-1],[0,1]]);
+        else if (t === "q") slide([[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]]);
+        else if (t === "k") [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]].forEach(([dr,dc]) => add(r+dr, c+dc));
+        return res;
+      }
+
+      gameBody.innerHTML = `<div class="status-bar" id="chStatus">Sizning yurishingiz (Oq)</div><div class="board" id="chBoard"></div><button class="action-btn" id="chReset">Qayta boshlash</button>`;
+      const boardEl = document.getElementById("chBoard");
+      const statusEl = document.getElementById("chStatus");
+
+      function render() {
+        boardEl.innerHTML = "";
+        const hints = sel ? legalMoves(sel[0], sel[1], b) : [];
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+          const sq = document.createElement("div");
+          sq.className = "sq " + ((r + c) % 2 === 0 ? "light" : "dark");
+          if (sel && sel[0] === r && sel[1] === c) sq.classList.add("selected");
+          if (hints.some(([hr, hc]) => hr === r && hc === c)) sq.classList.add("hint");
+          sq.textContent = b[r][c] ? glyph[b[r][c]] : "";
+          sq.addEventListener("click", () => onTap(r, c));
+          boardEl.appendChild(sq);
+        }
+      }
+
+      function onTap(r, c) {
+        if (over || turn !== "w") return;
+        if (sel) {
+          const moves = legalMoves(sel[0], sel[1], b);
+          if (moves.some(([mr, mc]) => mr === r && mc === c)) {
+            const cap = b[r][c];
+            b[r][c] = b[sel[0]][sel[1]]; b[sel[0]][sel[1]] = null;
+            if (b[r][c] === "P" && r === 0) b[r][c] = "Q";
+            sel = null;
+            if (cap === "k") { over = true; addCoins(50); statusEl.textContent = "Siz yutdingiz! +50 L"; render(); return; }
+            turn = "b"; statusEl.textContent = "Bot o‘ylamoqda..."; render();
+            setTimeout(aiMove, 450);
+            return;
+          }
+        }
+        sel = isW(b[r][c]) ? [r, c] : null;
+        render();
+      }
+
+      function aiMove() {
+        const all = [];
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+          if (isB(b[r][c])) legalMoves(r, c, b).forEach(([nr, nc]) => all.push({ r, c, nr, nc, cap: b[nr][nc] ? 1 : 0 }));
+        }
+        if (!all.length) { over = true; addCoins(50); statusEl.textContent = "Siz yutdingiz! +50 L"; return; }
+        all.sort((a, z) => z.cap - a.cap || Math.random() - 0.5);
+        const m = all[0];
+        const cap = b[m.nr][m.nc];
+        b[m.nr][m.nc] = b[m.r][m.c]; b[m.r][m.c] = null;
+        if (b[m.nr][m.nc] === "p" && m.nr === 7) b[m.nr][m.nc] = "q";
+        if (cap === "K") { over = true; statusEl.textContent = "Bot yutdi!"; render(); return; }
+        turn = "w"; statusEl.textContent = "Sizning yurishingiz (Oq)"; render();
+      }
+
+      document.getElementById("chReset").addEventListener("click", () => { b = init(); sel = null; turn = "w"; over = false; statusEl.textContent = "Sizning yurishingiz (Oq)"; render(); });
+      render();
+    }
+
+    // 3. SHASHKA
+    function startCheckers() {
+      gameTitle.textContent = "Shashka";
+      const init = () => {
+        const b = Array.from({ length: 8 }, () => Array(8).fill(null));
+        for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) if ((r + c) % 2 === 1) b[r][c] = { side: "b", king: false };
+        for (let r = 5; r < 8; r++) for (let c = 0; c < 8; c++) if ((r + c) % 2 === 1) b[r][c] = { side: "w", king: false };
+        return b;
+      };
+      let b = init(), sel = null, turn = "w", over = false;
+
+      function movesFor(r, c) {
+        const p = b[r][c]; if (!p) return [];
+        const dirs = p.king ? [[-1,-1],[-1,1],[1,-1],[1,1]] : p.side === "w" ? [[-1,-1],[-1,1]] : [[1,-1],[1,1]];
+        const jumps = [], steps = [];
+        dirs.forEach(([dr, dc]) => {
+          const r1 = r + dr, c1 = c + dc, r2 = r + 2 * dr, c2 = c + 2 * dc;
+          if (r2 >= 0 && r2 < 8 && c2 >= 0 && c2 < 8 && b[r1][c1] && b[r1][c1].side !== p.side && !b[r2][c2]) {
+            jumps.push({ r: r2, c: c2, cap: [r1, c1] });
+          } else if (r1 >= 0 && r1 < 8 && c1 >= 0 && c1 < 8 && !b[r1][c1]) {
+            steps.push({ r: r1, c: c1, cap: null });
+          }
+        });
+        return jumps.length ? jumps : steps;
+      }
+
+      gameBody.innerHTML = `<div class="status-bar" id="ckStatus">Sizning yurishingiz (Oq)</div><div class="board" id="ckBoard"></div><button class="action-btn" id="ckReset">Qayta boshlash</button>`;
+      const boardEl = document.getElementById("ckBoard");
+      const statusEl = document.getElementById("ckStatus");
+
+      function render() {
+        boardEl.innerHTML = "";
+        const hints = sel ? movesFor(sel[0], sel[1]) : [];
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+          const sq = document.createElement("div");
+          sq.className = "sq " + ((r + c) % 2 === 0 ? "light" : "dark");
+          if (sel && sel[0] === r && sel[1] === c) sq.classList.add("selected");
+          if (hints.some(h => h.r === r && h.c === c)) sq.classList.add("hint");
+          if (b[r][c]) {
+            const ch = document.createElement("div");
+            ch.className = `checker ${b[r][c].side}`;
+            ch.textContent = b[r][c].king ? "♛" : "";
+            sq.appendChild(ch);
+          }
+          sq.addEventListener("click", () => onTap(r, c));
+          boardEl.appendChild(sq);
+        }
+      }
+
+      function onTap(r, c) {
+        if (over || turn !== "w") return;
+        if (sel) {
+          const m = movesFor(sel[0], sel[1]).find(h => h.r === r && h.c === c);
+          if (m) {
+            b[r][c] = b[sel[0]][sel[1]]; b[sel[0]][sel[1]] = null;
+            if (m.cap) b[m.cap[0]][m.cap[1]] = null;
+            if (r === 0) b[r][c].king = true;
+            sel = null;
+            if (!b.flat().some(p => p && p.side === "b")) { over = true; addCoins(40); statusEl.textContent = "Siz yutdingiz! +40 L"; render(); return; }
+            turn = "b"; statusEl.textContent = "Bot yurmoqda..."; render();
+            setTimeout(aiMove, 450);
+            return;
+          }
+        }
+        sel = b[r][c] && b[r][c].side === "w" ? [r, c] : null;
+        render();
+      }
+
+      function aiMove() {
+        const all = [];
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+          if (b[r][c] && b[r][c].side === "b") movesFor(r, c).forEach(m => all.push({ fr: r, fc: c, ...m }));
+        }
+        if (!all.length) { over = true; addCoins(40); statusEl.textContent = "Siz yutdingiz! +40 L"; return; }
+        all.sort((a, z) => (z.cap ? 1 : 0) - (a.cap ? 1 : 0) || Math.random() - 0.5);
+        const m = all[0];
+        b[m.r][m.c] = b[m.fr][m.fc]; b[m.fr][m.fc] = null;
+        if (m.cap) b[m.cap[0]][m.cap[1]] = null;
+        if (m.r === 7) b[m.r][m.c].king = true;
+        if (!b.flat().some(p => p && p.side === "w")) { over = true; statusEl.textContent = "Bot yutdi!"; render(); return; }
+        turn = "w"; statusEl.textContent = "Sizning yurishingiz (Oq)"; render();
+      }
+
+      document.getElementById("ckReset").addEventListener("click", () => { b = init(); sel = null; turn = "w"; over = false; statusEl.textContent = "Sizning yurishingiz (Oq)"; render(); });
+      render();
+    }
+
+    // 4. BILYARD
+    function startBilliard() {
+      gameTitle.textContent = "Bilyard";
+      gameBody.innerHTML = `<div class="status-bar" id="plStatus">Oq sharni tortib qo‘yib yuboring (0/6)</div><canvas id="poolCanvas" width="360" height="220"></canvas><button class="action-btn" id="plReset">Qayta boshlash</button>`;
+      const cv = document.getElementById("poolCanvas"), c = cv.getContext("2d");
+      const statusEl = document.getElementById("plStatus");
+      let balls = [], score = 0, drag = null;
+      const pockets = [[8,8],[180,6],[352,8],[8,212],[180,214],[352,212]];
+
+      function reset() {
+        score = 0; statusEl.textContent = "Oq sharni tortib qo‘yib yuboring (0/6)";
+        balls = [
+          { x: 90, y: 110, vx: 0, vy: 0, color: "#fff", cue: true },
+          { x: 250, y: 110, vx: 0, vy: 0, color: "#f1c40f" },
+          { x: 268, y: 99,  vx: 0, vy: 0, color: "#e74c3c" },
+          { x: 268, y: 121, vx: 0, vy: 0, color: "#3498db" },
+          { x: 286, y: 88,  vx: 0, vy: 0, color: "#9b59b6" },
+          { x: 286, y: 110, vx: 0, vy: 0, color: "#111" },
+          { x: 286, y: 132, vx: 0, vy: 0, color: "#e67e22" }
+        ];
+      }
+      reset();
+
+      const getPos = e => {
+        const r = cv.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return { x: (pt.clientX - r.left) * (360 / r.width), y: (pt.clientY - r.top) * (220 / r.height) };
+      };
+      cv.addEventListener("pointerdown", e => {
+        const cue = balls.find(b => b.cue);
+        if (!cue || Math.hypot(cue.vx, cue.vy) > 0.2) return;
+        drag = getPos(e);
+      });
+      cv.addEventListener("pointermove", e => { if (drag) drag = getPos(e); });
+      cv.addEventListener("pointerup", () => {
+        if (!drag) return;
+        const cue = balls.find(b => b.cue);
+        if (cue) {
+          cue.vx = (cue.x - drag.x) * 0.14;
+          cue.vy = (cue.y - drag.y) * 0.14;
+        }
+        drag = null;
+      });
+      document.getElementById("plReset").addEventListener("click", reset);
+
+      function step() {
+        c.clearRect(0, 0, 360, 220);
+        pockets.forEach(([px, py]) => { c.fillStyle = "#081c11"; c.beginPath(); c.arc(px, py, 13, 0, Math.PI * 2); c.fill(); });
+
+        for (let i = balls.length - 1; i >= 0; i--) {
+          const b = balls[i];
+          b.x += b.vx; b.y += b.vy; b.vx *= 0.982; b.vy *= 0.982;
+          if (Math.hypot(b.vx, b.vy) < 0.05) { b.vx = 0; b.vy = 0; }
+          if (b.x < 10 || b.x > 350) { b.vx *= -0.85; b.x = Math.max(10, Math.min(350, b.x)); }
+          if (b.y < 10 || b.y > 210) { b.vy *= -0.85; b.y = Math.max(10, Math.min(210, b.y)); }
+          if (pockets.some(([px, py]) => Math.hypot(b.x - px, b.y - py) < 13)) {
+            if (b.cue) { b.x = 90; b.y = 110; b.vx = 0; b.vy = 0; }
+            else {
+              balls.splice(i, 1); score++; addCoins(10);
+              statusEl.textContent = score >= 6 ? "Barcha sharlar tushdi! +60 L" : `Shar tushdi! +10 L (${score}/6)`;
+              continue;
+            }
+          }
+        }
+        for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+          const a = balls[i], b = balls[j];
+          const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+          if (d > 0 && d < 20) {
+            const nx = dx / d, ny = dy / d, ov = (20 - d) / 2;
+            a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
+            const dv = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+            if (dv > 0) { a.vx -= dv * nx; a.vy -= dv * ny; b.vx += dv * nx; b.vy += dv * ny; }
+          }
+        }
+        balls.forEach(b => {
+          c.fillStyle = b.color; c.beginPath(); c.arc(b.x, b.y, 10, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "rgba(0,0,0,0.4)"; c.stroke();
+        });
+        const cue = balls.find(b => b.cue);
+        if (drag && cue) {
+          c.strokeStyle = "rgba(255,230,130,0.85)"; c.lineWidth = 2;
+          c.beginPath(); c.moveTo(cue.x, cue.y); c.lineTo(drag.x, drag.y); c.stroke();
+        }
+        poolLoopId = requestAnimationFrame(step);
+      }
+      step();
+    }
+
+    // 5. DURAK
+    function startDurak() {
+      gameTitle.textContent = "Durak";
+      const suits = ["♠","♥","♦","♣"], ranks = ["6","7","8","9","10","J","Q","K","A"];
+      let deck = [], hand = [], bot = [], table = [], trump = "♠", attacker = "me", msg = "Siz yurishingiz";
+
+      function init() {
+        deck = [];
+        suits.forEach(s => ranks.forEach((r, i) => deck.push({ s, r, v: i })));
+        deck.sort(() => Math.random() - 0.5);
+        trump = deck[0].s;
+        hand = deck.splice(-6); bot = deck.splice(-6); table = [];
+        attacker = "me"; msg = `Kozir: ${trump} — Siz yuring!`;
+        render();
+      }
+      const beats = (a, d) => (a.s === d.s && d.v > a.v) || (d.s === trump && a.s !== trump);
+      function refill() {
+        while (hand.length < 6 && deck.length) hand.push(deck.pop());
+        while (bot.length < 6 && deck.length) bot.push(deck.pop());
+      }
+
+      function render() {
+        const isRed = s => s === "♥" || s === "♦";
+        gameBody.innerHTML = `
+          <div class="status-bar">${msg} | Qolgan: ${deck.length}</div>
+          <div class="cards-row">${bot.map(() => `<div class="card back"></div>`).join("")}</div>
+          <div class="table-area">${table.map(c => `<div class="card ${isRed(c.s) ? "red" : ""}">${c.r}${c.s}</div>`).join("") || `<span style="opacity:.6">Stol bo‘sh</span>`}</div>
+          <div class="cards-row" id="durakHand">${hand.map((c, i) => `<div class="card ${isRed(c.s) ? "red" : ""}" data-i="${i}">${c.r}${c.s}</div>`).join("")}</div>
+          <div style="display:flex;gap:8px;">
+            <button class="action-btn" id="dkTake">${attacker === "me" ? "Bita" : "Olaman"}</button>
+            <button class="action-btn" id="dkReset">Qayta</button>
+          </div>`;
+
+        document.getElementById("dkReset").addEventListener("click", init);
+        document.getElementById("dkTake").addEventListener("click", () => {
+          if (attacker === "me") { table = []; refill(); attacker = "bot"; botAttack(); }
+          else { hand.push(...table); table = []; refill(); attacker = "bot"; botAttack(); }
+        });
+
+        gameBody.querySelectorAll("#durakHand .card").forEach(el => {
+          el.addEventListener("click", () => {
+            const idx = Number(el.dataset.i), card = hand[idx];
+            if (attacker === "me") {
+              hand.splice(idx, 1); table.push(card);
+              const defIdx = bot.findIndex(bc => beats(card, bc));
+              if (defIdx >= 0) {
+                table.push(bot.splice(defIdx, 1)[0]);
+                msg = "Bot yopdi! Yana yuring yoki Bita bosing";
+              } else {
+                bot.push(...table); table = []; refill(); msg = "Bot oldi! Yana yuring";
+              }
+            } else {
+              const last = table[table.length - 1];
+              if (last && beats(last, card)) {
+                hand.splice(idx, 1); table.push(card);
+                table = []; refill(); attacker = "me"; msg = "Yopdingiz! Endi siz yuring";
+              } else {
+                msg = "Bu karta yopa olmaydi!";
+              }
+            }
+            if (!hand.length && !deck.length) { addCoins(35); msg = "Siz yutdingiz! +35 L"; }
+            else if (!bot.length && !deck.length) { msg = "Bot yutdi!"; }
+            render();
+          });
+        });
+      }
+
+      function botAttack() {
+        if (!bot.length) { render(); return; }
+        const c = bot.shift(); table.push(c);
+        msg = `Bot ${c.r}${c.s} yurdi — yoping yoki Olaman bosing`;
+        render();
+      }
+      init();
+    }
+
+    // Hotspot tugmalar
     let selectedGame = "tqq";
-    document.querySelectorAll(".hotspot").forEach((btn) => {
+    document.querySelectorAll(".hotspot").forEach(btn => {
       btn.addEventListener("click", () => {
         tg?.HapticFeedback?.impactOccurred("light");
         const action = btn.dataset.action;
-        if (action.startsWith("game:")) selectedGame = action.replace("game:", "");
-        const payload = action === "play" ? { action: "play", game: selectedGame } : { action };
-        if (tg?.sendData) tg.sendData(JSON.stringify(payload));
-        const label = action === "play" ? `${selectedGame.toUpperCase()} ishga tushmoqda` : action.replace("game:", "").toUpperCase();
-        tg?.showAlert ? tg.showAlert(label) : alert(label);
+        if (action.startsWith("game:")) {
+          selectedGame = action.replace("game:", "");
+          openGame(selectedGame);
+          return;
+        }
+        if (action === "play") {
+          openGame(selectedGame);
+          return;
+        }
+        if (tg?.sendData) tg.sendData(JSON.stringify({ action }));
+        const info = {
+          deposit: "DEPOZIT bo‘limi",
+          tasks: "VAZIFALAR bo‘limi",
+          friends: "DO‘ST BILAN o‘ynash",
+          rating: "REYTING jadvali",
+          withdraw: "PUL YECHISH",
+          shop: "DO‘KON",
+          level: "DARAJA",
+          bonus: "Kunlik BONUS: +5 L"
+        };
+        if (action === "bonus") addCoins(5);
+        tg?.showAlert ? tg.showAlert(info[action] || action) : alert(info[action] || action);
       });
     });
   </script>
