@@ -7,14 +7,15 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --gold: #f4cb6a;
-      --wood-top: #a26b36;
-      --wood-bot: #472810;
-      --wood-border: #d4a154;
-      --text: #f7f4ea;
-      --muted: #dbe4f0;
-      --panel: rgba(10, 18, 30, 0.72);
-      --line: rgba(244, 203, 106, 0.34);
+      --gold: #f5cb69;
+      --gold-dark: #b97d1c;
+      --wood-top: #a96d34;
+      --wood-bot: #4b2a10;
+      --wood-border: #dfa958;
+      --text: #fff9eb;
+      --muted: #e5ecd9;
+      --panel: rgba(12, 20, 32, 0.56);
+      --line: rgba(245, 203, 105, 0.42);
     }
     * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
     body {
@@ -22,113 +23,220 @@
       min-height: 100vh;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       color: var(--text);
-      background: #070d16;
+      background: #0a121b;
       display: flex;
       justify-content: center;
-      padding: 8px;
+      padding: 6px;
     }
     .app {
       position: relative;
       width: 100%;
       max-width: 430px;
-      min-height: calc(100vh - 16px);
+      min-height: calc(100vh - 12px);
       border-radius: 22px;
       overflow: hidden;
-      border: 2px solid rgba(212, 161, 84, 0.58);
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.68);
+      border: 2px solid rgba(223, 169, 88, 0.65);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
       background:
-        linear-gradient(180deg, rgba(7, 14, 24, 0.28), rgba(7, 14, 24, 0.68)),
-        url("./1000270201.jpg") center / cover no-repeat;
+        linear-gradient(180deg, rgba(10, 18, 30, 0.16) 0%, rgba(10, 18, 30, 0.25) 52%, rgba(9, 15, 22, 0.58) 100%),
+        url("./1797919916935.jpg") center / cover no-repeat;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 14px;
-      gap: 12px;
+      padding: 14px 12px 12px;
+      gap: 10px;
     }
-    .top {
+
+    /* Yuqori qism */
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .profile-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #66a6ff, #1d5fd6);
+      border: 3px solid #f4d27a;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    .name {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+    .lvl {
+      font-size: 13px;
+      color: var(--muted);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    }
+    .online-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      background: rgba(15, 29, 20, 0.72);
+      border: 1px solid rgba(156, 232, 178, 0.35);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      color: #d6f7df;
+      backdrop-filter: blur(6px);
+    }
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #48e582;
+    }
+
+    .wallet-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .balance-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 24, 34, 0.72);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      backdrop-filter: blur(6px);
+    }
+    .balance-num {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .coin-g {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff0b8, #d5951d);
+      border: 2px solid #fff0b8;
+      color: #462503;
+      font-weight: 900;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+    }
+    .deposit-btn {
+      border: 2px solid var(--wood-border);
+      background: linear-gradient(180deg, #b87b3d, #623714);
+      color: var(--text);
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      border-radius: 12px;
+      padding: 9px 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Yon tugmalar */
+    .side-grid {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: var(--panel);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 10px 12px;
+      margin: 4px 0;
     }
-    .profile { display: flex; align-items: center; gap: 10px; }
-    .avatar {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #ffe699, #c88a24);
-      border: 2px solid var(--gold);
-      display: grid; place-items: center;
-      color: #2b1804; font-weight: 900; font-size: 20px;
-    }
-    .name { font-weight: 800; font-size: 15px; line-height: 1.15; }
-    .lvl { font-size: 12px; color: var(--muted); }
-    .wallet { text-align: right; }
-    .coins-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
-    .coin-g {
-      width: 24px; height: 24px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff2c2, #d4961f);
-      border: 1.5px solid #fff2c2;
-      color: #3a2003; font-weight: 900; font-size: 13px;
-      display: grid; place-items: center;
-    }
-    .coins { font-weight: 900; font-size: 20px; color: var(--gold); }
-    .online {
-      align-self: flex-start;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      color: #a9f0be;
-    }
-    .stage {
-      flex: 1;
+    .side-col {
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 10px;
+      gap: 12px;
     }
-    .card {
+    .side-btn {
+      width: 86px;
+      height: 76px;
+      border-radius: 16px;
+      border: 2px solid var(--wood-border);
+      background: linear-gradient(180deg, var(--wood-top), var(--wood-bot));
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.1;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+    }
+    .side-btn .ico { font-size: 24px; }
+    .side-btn:active, .deposit-btn:active, .play-btn:active, .gift-btn:active, .game-tab:active {
+      transform: scale(0.96);
+    }
+
+    /* O'yin paneli */
+    .mini-modal {
+      display: none;
       background: var(--panel);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--line);
       border-radius: 18px;
-      padding: 16px;
+      padding: 12px;
       text-align: center;
     }
-    .card h2 { margin: 0 0 6px; font-size: 20px; color: var(--gold); }
-    .card p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
-    .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .btn {
+    .mini-modal.open { display: block; }
+    .mini-title { font-weight: 900; color: var(--gold); margin-bottom: 6px; }
+    .mini-text { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .mini-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .mini-btn {
       border: 1.5px solid var(--wood-border);
       background: linear-gradient(180deg, var(--wood-top), var(--wood-bot));
       color: var(--text);
       font-weight: 800;
-      border-radius: 14px;
-      padding: 12px 8px;
+      font-size: 12px;
+      border-radius: 10px;
+      padding: 8px 12px;
       cursor: pointer;
     }
-    .btn:active { transform: scale(0.97); }
-    .log { min-height: 22px; margin-top: 10px; font-size: 13px; color: var(--gold); }
+
+    /* Pastki qism */
+    .bottom-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     .dock {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      background: var(--panel);
+      background: rgba(16, 23, 29, 0.78);
       backdrop-filter: blur(8px);
-      border: 1px solid var(--line);
+      border: 1.5px solid rgba(223, 169, 88, 0.45);
       border-radius: 18px;
-      padding: 8px;
+      padding: 7px;
     }
     .game-tab {
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid transparent;
-      border-radius: 12px;
-      padding: 8px 4px;
+      border: 1.5px solid transparent;
+      border-radius: 13px;
+      padding: 8px 3px;
       color: var(--text);
       cursor: pointer;
       display: flex;
@@ -136,57 +244,104 @@
       align-items: center;
       gap: 4px;
       font-size: 11px;
+      font-weight: 700;
     }
     .game-tab.active {
       border-color: var(--gold);
-      background: rgba(244, 203, 106, 0.16);
+      background: rgba(245, 203, 105, 0.16);
       color: var(--gold);
-      font-weight: 700;
     }
-    .game-tab span:first-child { font-size: 18px; }
+    .game-tab .g-ico { font-size: 20px; }
+
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1fr 74px;
+      gap: 10px;
+    }
+    .play-btn {
+      height: 62px;
+      border-radius: 18px;
+      border: 2.5px solid #f6d57f;
+      background: linear-gradient(180deg, #c68842, #5f3412);
+      color: var(--text);
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+    .gift-btn {
+      height: 62px;
+      border-radius: 18px;
+      border: 2.5px solid #f6d57f;
+      background: linear-gradient(180deg, #c68842, #5f3412);
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
   </style>
 </head>
 <body>
   <div class="app">
-    <div>
-      <div class="top">
-        <div class="profile">
-          <div class="avatar" id="avatar">L</div>
+    <div class="top-row">
+      <div class="profile-box">
+        <div class="profile-head">
+          <div class="avatar" id="avatar">T</div>
           <div>
-            <div class="name" id="playerName">Leonzone</div>
-            <div class="lvl" id="playerLvl">Lvl 1 • 0 XP</div>
+            <div class="name" id="playerName">TEMUR</div>
+            <div class="lvl" id="playerLvl">Lvl 1 • Yangi</div>
           </div>
         </div>
-        <div class="wallet">
-          <div class="coins-wrap">
-            <div class="coin-g">₮</div>
-            <div class="coins" id="coins">100</div>
-          </div>
-          <div class="lvl">Balans</div>
+        <div class="online-pill">
+          <span class="online-dot"></span>
+          <span id="onlineText">227 online</span>
         </div>
       </div>
-      <div class="online" id="onlineBadge" style="margin-top:8px;">● 223 online</div>
-    </div>
 
-    <div class="stage">
-      <div class="card" id="gameCard">
-        <h2 id="gameTitle">T·Q·Q</h2>
-        <p id="gameDesc">Tikish: 10 tanga. G‘alaba: +20 tanga.</p>
-        <div class="choices" id="gameActions">
-          <button class="btn" onclick="playRps('rock')">✊ Tosh</button>
-          <button class="btn" onclick="playRps('scissors')">✌️ Qaychi</button>
-          <button class="btn" onclick="playRps('paper')">✋ Qog‘oz</button>
+      <div class="wallet-box">
+        <div class="balance-pill">
+          <span class="balance-num" id="coins">1</span>
+          <span class="coin-g">G</span>
         </div>
-        <div class="log" id="gameLog">Tanlov qiling</div>
+        <button class="deposit-btn" onclick="openInfo('DEPOZIT', 'Balansni to‘ldirish oynasi tez orada ulanadi.')">DEPOZIT ›</button>
       </div>
     </div>
 
-    <div class="dock">
-      <button class="game-tab active" data-game="rps" onclick="switchGame('rps', this)"><span>✊</span><span>T·Q·Q</span></button>
-      <button class="game-tab" data-game="chess" onclick="switchGame('chess', this)"><span>♟</span><span>Shaxmat</span></button>
-      <button class="game-tab" data-game="checkers" onclick="switchGame('checkers', this)"><span>⚫</span><span>Shashka</span></button>
-      <button class="game-tab" data-game="billiard" onclick="switchGame('billiard', this)"><span>🎱</span><span>Bilyard</span></button>
-      <button class="game-tab" data-game="durak" onclick="switchGame('durak', this)"><span>🃏</span><span>Durak</span></button>
+    <div class="side-grid">
+      <div class="side-col">
+        <button class="side-btn" onclick="openInfo('VAZIFALAR', 'Kundalik topshiriqlar: +5 G bonus.')"><span class="ico">📋</span><span>VAZIFALAR</span></button>
+        <button class="side-btn" onclick="openInfo('REYTING', 'Top o‘yinchilar jadvali tayyorlanmoqda.')"><span class="ico">🏆</span><span>REYTING</span></button>
+        <button class="side-btn" onclick="openInfo('DO‘KON', 'Avatar va effektlar do‘koni.')"><span class="ico">🏪</span><span>DO‘KON</span></button>
+      </div>
+
+      <div class="side-col">
+        <button class="side-btn" onclick="openInfo('DO‘ST BILAN', 'Do‘stni taklif qilib birga o‘ynang.')"><span class="ico">👥</span><span>DO‘ST BILAN</span></button>
+        <button class="side-btn" onclick="openInfo('PUL YECHISH', 'Yechish so‘rovi bo‘limi.')"><span class="ico">💸</span><span>PUL YECHISH</span></button>
+        <button class="side-btn" onclick="openInfo('DARAJA', 'Tajriba va daraja tizimi.')"><span class="ico">🎖️</span><span>DARAJA</span></button>
+      </div>
+    </div>
+
+    <div class="mini-modal" id="miniModal">
+      <div class="mini-title" id="modalTitle">T·Q·Q</div>
+      <div class="mini-text" id="modalText">Tayyor</div>
+      <div class="mini-actions" id="modalActions">
+        <button class="mini-btn" onclick="closeInfo()">Yopish</button>
+      </div>
+    </div>
+
+    <div class="bottom-wrap">
+      <div class="dock">
+        <button class="game-tab active" data-game="T·Q·Q" onclick="selectGame('T·Q·Q', this)"><span class="g-ico">✊</span><span>T·Q·Q</span></button>
+        <button class="game-tab" data-game="Shaxmat" onclick="selectGame('Shaxmat', this)"><span class="g-ico">♟</span><span>Shaxmat</span></button>
+        <button class="game-tab" data-game="Shashka" onclick="selectGame('Shashka', this)"><span class="g-ico">⚫</span><span>Shashka</span></button>
+        <button class="game-tab" data-game="Bilyard" onclick="selectGame('Bilyard', this)"><span class="g-ico">🎱</span><span>Bilyard</span></button>
+        <button class="game-tab" data-game="Durak" onclick="selectGame('Durak', this)"><span class="g-ico">🃏</span><span>Durak</span></button>
+      </div>
+
+      <div class="cta-row">
+        <button class="play-btn" onclick="startSelectedGame()">PLAY</button>
+        <button class="gift-btn" onclick="claimGift()" title="Bonus">🎁</button>
+      </div>
     </div>
   </div>
 
@@ -194,101 +349,118 @@
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
 
-    const STORAGE_KEY = 'leonzone_gh_v5';
-    const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || { coins: 100, xp: 0 };
+    const KEY = 'leonzone_state_v1';
+    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    const state = {
+      coins: Number.isFinite(Number(saved && saved.coins)) ? Number(saved.coins) : 1,
+      xp: Number.isFinite(Number(saved && saved.xp)) ? Number(saved.xp) : 0,
+      game: (saved && saved.game) || 'T·Q·Q'
+    };
 
     function save() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderWallet();
+      localStorage.setItem(KEY, JSON.stringify(state));
+      render();
     }
-    function renderWallet() {
+    function render() {
       const lvl = Math.floor(state.xp / 50) + 1;
       document.getElementById('coins').textContent = state.coins;
-      document.getElementById('playerLvl').textContent = `Lvl ${lvl} • ${state.xp} XP`;
+      document.getElementById('playerLvl').textContent = state.xp === 0 ? 'Lvl 1 • Yangi' : `Lvl ${lvl} • ${state.xp} XP`;
+      document.querySelectorAll('.game-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.game === state.game);
+      });
     }
     function initUser() {
       const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
       if (u && u.first_name) {
-        document.getElementById('playerName').textContent = u.first_name;
-        document.getElementById('avatar').textContent = u.first_name[0].toUpperCase();
+        const name = u.first_name.toUpperCase();
+        document.getElementById('playerName').textContent = name;
+        document.getElementById('avatar').textContent = name[0];
+      }
+    }
+    function selectGame(name, el) {
+      state.game = name;
+      save();
+      openInfo(name, `${name} tanlandi. Boshlash uchun PLAY tugmasini bosing.`);
+    }
+    function startSelectedGame() {
+      if (state.game === 'T·Q·Q') {
+        openInfo('T·Q·Q', 'Tanlov qiling (tikish: 1 G):', [
+          { label: '✊ Tosh', fn: () => playRps('Tosh') },
+          { label: '✌️ Qaychi', fn: () => playRps('Qaychi') },
+          { label: '✋ Qog‘oz', fn: () => playRps('Qog‘oz') }
+        ]);
+        return;
+      }
+      if (state.coins < 1) {
+        openInfo(state.game, 'Balans yetarli emas. Sovg‘a 🎁 tugmasini bosing.');
+        return;
+      }
+      const win = Math.random() >= 0.5;
+      if (win) {
+        state.coins += 2;
+        state.xp += 10;
+        save();
+        openInfo(state.game, 'G‘alaba! +2 G va +10 XP.');
+      } else {
+        state.coins = Math.max(0, state.coins - 1);
+        state.xp += 5;
+        save();
+        openInfo(state.game, 'Bu raundda yutqazdingiz (-1 G).');
       }
     }
     function playRps(choice) {
-      if (state.coins < 10) {
-        document.getElementById('gameLog').textContent = 'Balans yetarli emas (kamida 10 tanga).';
-        return;
-      }
-      state.coins -= 10;
-      const opts = ['rock', 'scissors', 'paper'];
+      const opts = ['Tosh', 'Qaychi', 'Qog‘oz'];
       const ai = opts[Math.floor(Math.random() * 3)];
-      const names = { rock: 'Tosh', scissors: 'Qaychi', paper: 'Qog‘oz' };
-      let msg = `Siz: ${names[choice]} | Raqib: ${names[ai]} — `;
+      let res = `Siz: ${choice}, Raqib: ${ai} — `;
       if (choice === ai) {
-        state.coins += 10;
-        msg += 'Durang (tikish qaytdi)';
+        res += 'Durang.';
       } else if (
-        (choice === 'rock' && ai === 'scissors') ||
-        (choice === 'scissors' && ai === 'paper') ||
-        (choice === 'paper' && ai === 'rock')
+        (choice === 'Tosh' && ai === 'Qaychi') ||
+        (choice === 'Qaychi' && ai === 'Qog‘oz') ||
+        (choice === 'Qog‘oz' && ai === 'Tosh')
       ) {
-        state.coins += 20;
-        state.xp += 15;
-        msg += 'G‘alaba! +20 tanga';
+        state.coins += 2;
+        state.xp += 10;
+        res += 'G‘alaba! +2 G';
       } else {
+        state.coins = Math.max(0, state.coins - 1);
         state.xp += 5;
-        msg += 'Mag‘lubiyat';
-      }
-      document.getElementById('gameLog').textContent = msg;
-      save();
-    }
-    function switchGame(game, el) {
-      document.querySelectorAll('.game-tab').forEach(b => b.classList.remove('active'));
-      if (el) el.classList.add('active');
-      const title = document.getElementById('gameTitle');
-      const desc = document.getElementById('gameDesc');
-      const actions = document.getElementById('gameActions');
-      const log = document.getElementById('gameLog');
-      if (game === 'rps') {
-        title.textContent = 'T·Q·Q';
-        desc.textContent = 'Tikish: 10 tanga. G‘alaba: +20 tanga.';
-        actions.innerHTML = `
-          <button class="btn" onclick="playRps('rock')">✊ Tosh</button>
-          <button class="btn" onclick="playRps('scissors')">✌️ Qaychi</button>
-          <button class="btn" onclick="playRps('paper')">✋ Qog‘oz</button>
-        `;
-        log.textContent = 'Tanlov qiling';
-      } else {
-        const meta = {
-          chess: ['Shaxmat', 'Tezkor partiya prototipi (15 tanga)'],
-          checkers: ['Shashka', 'Tezkor partiya prototipi (15 tanga)'],
-          billiard: ['Bilyard', 'Canvas zarba prototipi (20 tanga)'],
-          durak: ['Durak', 'Karta raundi prototipi (25 tanga)']
-        }[game];
-        title.textContent = meta[0];
-        desc.textContent = meta[1];
-        actions.innerHTML = `<button class="btn" style="grid-column:span 3" onclick="quickMatch('${meta[0]}')">O‘yinni boshlash</button>`;
-        log.textContent = 'Tayyor';
-      }
-    }
-    function quickMatch(name) {
-      if (state.coins < 10) {
-        document.getElementById('gameLog').textContent = 'Balans yetarli emas.';
-        return;
-      }
-      state.coins -= 10;
-      const win = Math.random() >= 0.5;
-      if (win) {
-        state.coins += 20;
-        state.xp += 15;
-        document.getElementById('gameLog').textContent = `${name}: G‘alaba! +20 tanga`;
-      } else {
-        state.xp += 5;
-        document.getElementById('gameLog').textContent = `${name}: Yutqazdingiz`;
+        res += 'Mag‘lubiyat (-1 G)';
       }
       save();
+      openInfo('T·Q·Q', res);
     }
+    function claimGift() {
+      state.coins += 5;
+      state.xp += 5;
+      save();
+      openInfo('Sovg‘a 🎁', 'Sizga +5 G bonus berildi!');
+    }
+    function openInfo(title, text, extraButtons = []) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalText').textContent = text;
+      const box = document.getElementById('modalActions');
+      box.innerHTML = '';
+      extraButtons.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'mini-btn';
+        btn.textContent = item.label;
+        btn.onclick = item.fn;
+        box.appendChild(btn);
+      });
+      const closeBtn = document.createElement('button');
+      closeBtn.className = 'mini-btn';
+      closeBtn.textContent = 'Yopish';
+      closeBtn.onclick = closeInfo;
+      box.appendChild(closeBtn);
+      document.getElementById('miniModal').classList.add('open');
+    }
+    function closeInfo() {
+      document.getElementById('miniModal').classList.remove('open');
+    }
+
     initUser();
-    renderWallet();
+    render();
   </script>
 </body>
 </html>
