@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
   <title>Leonzone</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
@@ -12,823 +12,283 @@
       --wood-bot: #472810;
       --wood-border: #d4a154;
       --text: #f7f4ea;
-      --muted: #ced9cb;
+      --muted: #dbe4f0;
+      --panel: rgba(10, 18, 30, 0.72);
+      --line: rgba(244, 203, 106, 0.34);
     }
-    * { box-sizing: border-box; user-select: none; }
+    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       color: var(--text);
-      background: #0c1910;
+      background: #070d16;
       display: flex;
       justify-content: center;
       padding: 8px;
     }
     .app {
-      width: 100%;
-      max-width: 440px;
-      min-height: 96vh;
-      border-radius: 22px;
-      border: 2px solid rgba(244, 203, 106, 0.42);
       position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: calc(100vh - 16px);
+      border-radius: 22px;
       overflow: hidden;
-      padding: 14px;
+      border: 2px solid rgba(212, 161, 84, 0.58);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.68);
+      background:
+        linear-gradient(180deg, rgba(7, 14, 24, 0.28), rgba(7, 14, 24, 0.68)),
+        url("./1000270201.jpg") center / cover no-repeat;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 22px 55px rgba(0,0,0,0.6);
+      padding: 14px;
+      gap: 12px;
     }
-    .forest-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-.app {
-  background: linear-gradient(180deg, rgba(10, 20, 13, 0.35), rgba(10, 20, 13, 0.65)),
-    url("./1797919916935.jpg") center / cover no-repeat;
-}
-
-
-    .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .profile { display: flex; flex-direction: column; gap: 3px; }
-    .avatar {
-      width: 68px; height: 68px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #60a5fa, #1d4ed8);
-      border: 3px solid var(--gold);
-      display: grid; place-items: center;
-      font-size: 29px; font-weight: 900;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
-    }
-    .name { font-weight: 900; letter-spacing: 0.6px; font-size: 16px; text-shadow: 0 2px 8px rgba(0,0,0,0.75); }
-    .lvl { font-size: 12px; color: var(--muted); text-shadow: 0 1px 5px rgba(0,0,0,0.75); }
-    .wallet { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-    .coins-wrap { display: flex; align-items: center; gap: 7px; }
-    .coins { font-size: 30px; font-weight: 900; color: var(--gold); text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
-    .coin-g {
-      width: 34px; height: 34px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ffe99e, #c58617);
-      border: 2px solid #fff2c2;
-      color: #3a2003; font-weight: 900; display: grid; place-items: center;
-    }
-    .wood-btn {
-      background: linear-gradient(180deg, var(--wood-top), var(--wood-bot));
-      border: 2px solid var(--wood-border);
-      color: var(--gold);
-      border-radius: 12px;
-      padding: 8px 14px;
-      font-weight: 900;
-      font-size: 12px;
-      cursor: pointer;
-      box-shadow: 0 4px 0 #211105;
-    }
-    .wood-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #211105; }
-    .online-pill {
-      align-self: center;
-      margin-top: 6px;
-      background: rgba(9, 20, 12, 0.72);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(154, 240, 173, 0.38);
-      color: #9af0ad;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .mid {
+    .top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex: 1;
-      padding: 6px 0;
-    }
-    .side { display: flex; flex-direction: column; gap: 14px; }
-    .wood-tile {
-      width: 74px;
-      background: linear-gradient(180deg, var(--wood-top), var(--wood-bot));
-      border: 2px solid var(--wood-border);
-      border-radius: 14px;
-      padding: 9px 4px;
-      color: var(--text);
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.3px;
-      cursor: pointer;
-      box-shadow: 0 5px 0 #211105;
-    }
-    .wood-tile span { display: block; font-size: 23px; margin-bottom: 3px; }
-    .wood-tile:active { transform: translateY(2px); box-shadow: 0 2px 0 #211105; }
-
-    .games-dock {
-      background: rgba(9, 19, 12, 0.78);
+      gap: 10px;
+      background: var(--panel);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(244, 203, 106, 0.34);
+      border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 8px;
+      padding: 10px 12px;
+    }
+    .profile { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe699, #c88a24);
+      border: 2px solid var(--gold);
+      display: grid; place-items: center;
+      color: #2b1804; font-weight: 900; font-size: 20px;
+    }
+    .name { font-weight: 800; font-size: 15px; line-height: 1.15; }
+    .lvl { font-size: 12px; color: var(--muted); }
+    .wallet { text-align: right; }
+    .coins-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+    .coin-g {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff2c2, #d4961f);
+      border: 1.5px solid #fff2c2;
+      color: #3a2003; font-weight: 900; font-size: 13px;
+      display: grid; place-items: center;
+    }
+    .coins { font-weight: 900; font-size: 20px; color: var(--gold); }
+    .online {
+      align-self: flex-start;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      color: #a9f0be;
+    }
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .card {
+      background: var(--panel);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 20px; color: var(--gold); }
+    .card p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .btn {
+      border: 1.5px solid var(--wood-border);
+      background: linear-gradient(180deg, var(--wood-top), var(--wood-bot));
+      color: var(--text);
+      font-weight: 800;
+      border-radius: 14px;
+      padding: 12px 8px;
+      cursor: pointer;
+    }
+    .btn:active { transform: scale(0.97); }
+    .log { min-height: 22px; margin-top: 10px; font-size: 13px; color: var(--gold); }
+    .dock {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-    }
-    .game-item {
-      background: rgba(255,255,255,0.05);
-      border: 2px solid transparent;
-      border-radius: 12px;
-      padding: 7px 2px;
-      color: var(--text);
-      font-size: 10px;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-    }
-    .game-item span { display: block; font-size: 22px; margin-bottom: 2px; }
-    .game-item.active {
-      border-color: var(--gold);
-      background: rgba(244, 203, 106, 0.18);
-      color: var(--gold);
-    }
-
-    .bottom { display: grid; grid-template-columns: 1fr 68px; gap: 10px; align-items: center; }
-    .play-board {
-      background: linear-gradient(180deg, #ab743b, #4c2b12);
-      border: 3px solid #ddb064;
+      background: var(--panel);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 14px;
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: #fbe2a2;
-      cursor: pointer;
-      box-shadow: 0 6px 0 #211105;
-    }
-    .play-board:active { transform: translateY(3px); box-shadow: 0 3px 0 #211105; }
-    .gift-btn {
-      height: 62px;
-      border-radius: 16px;
-      border: 2px solid var(--gold);
-      background: #331d1d;
-      font-size: 28px;
-      cursor: pointer;
-      box-shadow: 0 5px 0 #1a0f0f;
-    }
-
-    /* MODAL + GAME BACKGROUNDS */
-    .overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 11, 7, 0.9);
-      z-index: 40;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-    }
-    .overlay.open { display: flex; }
-    .panel {
-      width: 100%;
-      max-width: 430px;
-      max-height: 93vh;
-      overflow-y: auto;
-      border: 2px solid var(--gold);
-      border-radius: 18px;
-      padding: 14px;
-      background: radial-gradient(circle at top, #274a2e, #111e14 85%);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
-    }
-    .panel.theme-rps { background: radial-gradient(circle at top, #2d5a35, #0e1d12 85%); }
-    .panel.theme-chess { background: radial-gradient(circle at top, #5c3d21, #1b1109 85%); }
-    .panel.theme-checkers { background: radial-gradient(circle at top, #3b2a1d, #121813 85%); }
-    .panel.theme-billiard { background: radial-gradient(circle at top, #136f48, #072619 85%); }
-    .panel.theme-durak { background: radial-gradient(circle at top, #6e1824, #1b070c 85%); }
-
-    .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .close-btn {
-      background: rgba(0,0,0,0.35);
-      color: var(--text);
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 9px;
-      padding: 6px 11px;
-      cursor: pointer;
-      font-weight: 800;
-    }
-    .stakes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
-    .chip {
-      background: rgba(0,0,0,0.35);
-      border: 1px solid rgba(255,255,255,0.18);
-      color: var(--text);
-      border-radius: 9px;
-      padding: 7px 2px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .chip.active { border-color: var(--gold); color: var(--gold); background: rgba(244,203,106,0.2); }
-    .rps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-
-    .board {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      border: 4px solid #c9964b;
-      border-radius: 12px;
-      overflow: hidden;
-      margin: 8px 0;
-    }
-    .cell { display: grid; place-items: center; font-size: clamp(20px, 6vw, 30px); cursor: pointer; }
-    .cell.light { background: #f0dec0; color: #1b1b1b; }
-    .cell.dark { background: #654122; color: #fff; }
-    .cell.sel { outline: 3px solid #22c55e; outline-offset: -3px; }
-
-    canvas.pool-table {
-      width: 100%;
-      border-radius: 16px;
-      border: 8px solid #5d3518;
-      box-shadow: inset 0 0 28px rgba(0,0,0,0.65), 0 8px 20px rgba(0,0,0,0.5);
-      background: radial-gradient(circle, #1fa36b, #0e6340 85%);
-      display: block;
-      touch-action: none;
-    }
-
-    .durak-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--gold); margin-bottom: 8px; }
-    .durak-table {
-      min-height: 92px;
-      border-radius: 14px;
-      border: 1px dashed rgba(244,203,106,0.45);
-      background: rgba(0,0,0,0.28);
       padding: 8px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: 10px;
     }
-    .hand { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
-    .card-btn {
-      width: 52px; height: 74px;
-      border-radius: 9px;
-      border: 1px solid #d4d4d8;
-      background: #fff;
-      color: #18181b;
-      font-weight: 900;
-      font-size: 14px;
+    .game-tab {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 8px 4px;
+      color: var(--text);
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 5px;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
     }
-    .card-btn.red { color: #dc2626; }
-
-    .msg {
-      background: rgba(0,0,0,0.45);
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 10px;
-      padding: 9px;
-      font-size: 13px;
-      text-align: center;
+    .game-tab.active {
+      border-color: var(--gold);
+      background: rgba(244, 203, 106, 0.16);
       color: var(--gold);
-      margin-top: 8px;
+      font-weight: 700;
     }
-    .packs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .pack {
-      background: #2a1c12; border: 1px solid var(--wood-border);
-      border-radius: 12px; padding: 12px; color: var(--text); cursor: pointer;
-    }
-    input {
-      width: 100%; padding: 10px; border-radius: 10px;
-      border: 1px solid #725936; background: #101711; color: var(--text); margin-bottom: 8px;
-    }
+    .game-tab span:first-child { font-size: 18px; }
   </style>
 </head>
 <body>
   <div class="app">
-    <svg class="forest-bg" viewBox="0 0 440 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#69b36b"/>
-          <stop offset="48%" stop-color="#2e6b3a"/>
-          <stop offset="100%" stop-color="#0d1e12"/>
-        </linearGradient>
-        <radialGradient id="sunray" cx="55%" cy="18%" r="60%">
-          <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.42"/>
-          <stop offset="100%" stop-color="#fff4b8" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <rect width="440" height="860" fill="url(#sky)"/>
-      <rect width="440" height="860" fill="url(#sunray)"/>
-      <polygon points="220,0 70,860 190,860" fill="#fff7cc" opacity="0.09"/>
-      <polygon points="260,0 240,860 390,860" fill="#fff7cc" opacity="0.08"/>
-      <path d="M0,470 Q110,410 220,465 T440,450 L440,860 L0,860 Z" fill="#1e4927"/>
-      <rect x="26" y="180" width="24" height="680" rx="10" fill="#15331c"/>
-      <rect x="388" y="150" width="28" height="710" rx="12" fill="#132e19"/>
-      <rect x="64" y="340" width="14" height="520" fill="#193d22" opacity="0.8"/>
-      <rect x="352" y="310" width="16" height="550" fill="#183a20" opacity="0.8"/>
-      <ellipse cx="38" cy="210" rx="85" ry="60" fill="#2c6335" opacity="0.75"/>
-      <ellipse cx="402" cy="190" rx="95" ry="65" fill="#275b30" opacity="0.78"/>
-      <ellipse cx="220" cy="75" rx="220" ry="90" fill="#468a48" opacity="0.45"/>
-      <path d="M0,740 Q220,690 440,750 L440,860 L0,860 Z" fill="#0f2415"/>
-    </svg>
-
     <div>
       <div class="top">
         <div class="profile">
-          <div class="avatar" id="av">T</div>
-          <div class="name" id="uname">TEMUR</div>
-          <div class="lvl">Lvl <span id="lvl">1</span> · <span id="rankName">Yangi</span></div>
+          <div class="avatar" id="avatar">L</div>
+          <div>
+            <div class="name" id="playerName">Leonzone</div>
+            <div class="lvl" id="playerLvl">Lvl 1 • 0 XP</div>
+          </div>
         </div>
         <div class="wallet">
           <div class="coins-wrap">
-            <span class="coins" id="bal">10</span>
-            <span class="coin-g">G</span>
+            <div class="coin-g">₮</div>
+            <div class="coins" id="coins">100</div>
           </div>
-          <button class="wood-btn" onclick="openModal('dep')">DEPOZIT ›</button>
+          <div class="lvl">Balans</div>
         </div>
       </div>
-      <div class="online-pill">● <span id="online">227</span> online</div>
+      <div class="online" id="onlineBadge" style="margin-top:8px;">● 223 online</div>
     </div>
 
-    <div class="mid">
-      <div class="side">
-        <button class="wood-tile" onclick="openModal('tasks')"><span>📋</span>VAZIFALAR</button>
-        <button class="wood-tile" onclick="openModal('rank')"><span>🏆</span>REYTING</button>
-        <button class="wood-tile" onclick="openModal('dep')"><span>🏪</span>DO‘KON</button>
-      </div>
-      <div class="side">
-        <button class="wood-tile" onclick="openModal('friend')"><span>👥</span>DO‘ST BILAN</button>
-        <button class="wood-tile" onclick="openModal('wd')"><span>💸</span>PUL YECHISH</button>
-        <button class="wood-tile" onclick="openModal('level')"><span>🎖️</span>DARAJA</button>
-      </div>
-    </div>
-
-    <div>
-      <div class="games-dock" id="gamesDock">
-        <button type="button" class="game-item active" data-g="rps"><span>✊</span>T·Q·Q</button>
-        <button type="button" class="game-item" data-g="chess"><span>♟️</span>Shaxmat</button>
-        <button type="button" class="game-item" data-g="checkers"><span>⚫</span>Shashka</button>
-        <button type="button" class="game-item" data-g="billiard"><span>🎱</span>Bilyard</button>
-        <button type="button" class="game-item" data-g="durak"><span>🃏</span>Durak</button>
-      </div>
-      <div class="bottom" style="margin-top:10px">
-        <button type="button" class="play-board" id="playMain">PLAY</button>
-        <button type="button" class="gift-btn" onclick="openModal('pro')">🎁</button>
+    <div class="stage">
+      <div class="card" id="gameCard">
+        <h2 id="gameTitle">T·Q·Q</h2>
+        <p id="gameDesc">Tikish: 10 tanga. G‘alaba: +20 tanga.</p>
+        <div class="choices" id="gameActions">
+          <button class="btn" onclick="playRps('rock')">✊ Tosh</button>
+          <button class="btn" onclick="playRps('scissors')">✌️ Qaychi</button>
+          <button class="btn" onclick="playRps('paper')">✋ Qog‘oz</button>
+        </div>
+        <div class="log" id="gameLog">Tanlov qiling</div>
       </div>
     </div>
-  </div>
 
-  <!-- GAME MODAL -->
-  <div class="overlay" id="m-game">
-    <div class="panel" id="gamePanel">
-      <div class="panel-head">
-        <b id="gameTitle">O‘yin</b>
-        <button class="close-btn" onclick="closeModals()">✕</button>
-      </div>
-      <div class="stakes" id="stakesBox"></div>
-      <div id="gameBody"></div>
-      <div class="msg" id="gameMsg">Tayyor</div>
-    </div>
-  </div>
-
-  <!-- OTHER MODALS -->
-  <div class="overlay" id="m-dep">
-    <div class="panel">
-      <div class="panel-head"><b>DEPOZIT (Demo)</b><button class="close-btn" onclick="closeModals()">✕</button></div>
-      <div class="packs">
-        <button class="pack" onclick="addCoins(2000)"><b>2 000</b><br><small>≈ 12 800 SO‘M</small></button>
-        <button class="pack" onclick="addCoins(4000)"><b>4 000</b><br><small>≈ 24 800 SO‘M</small></button>
-        <button class="pack" onclick="addCoins(10000)"><b>10 000</b><br><small>≈ 60 800 SO‘M</small></button>
-        <button class="pack" onclick="addCoins(20000)"><b>20 000</b><br><small>≈ 120 800 SO‘M</small></button>
-      </div>
-    </div>
-  </div>
-
-  <div class="overlay" id="m-wd">
-    <div class="panel">
-      <div class="panel-head"><b>PUL YECHISH (Demo)</b><button class="close-btn" onclick="closeModals()">✕</button></div>
-      <input id="wdAmt" type="number" value="3000" min="3000" />
-      <input id="wdCard" type="text" placeholder="0000 0000 0000 0000" />
-      <button class="wood-btn" style="width:100%" onclick="requestWd()">So‘rov yuborish</button>
-      <div class="msg" id="wdMsg">Kamida 3 000 tanga</div>
-    </div>
-  </div>
-
-  <div class="overlay" id="m-tasks">
-    <div class="panel">
-      <div class="panel-head"><b>VAZIFALAR</b><button class="close-btn" onclick="closeModals()">✕</button></div>
-      <p>• 3 ta o‘yinda qatnashing — <b>+10 tanga</b></p>
-      <p>• 1 marta g‘alaba qozoning — <b>+5 tanga</b></p>
-    </div>
-  </div>
-
-  <div class="overlay" id="m-rank">
-    <div class="panel">
-      <div class="panel-head"><b>REYTING</b><button class="close-btn" onclick="closeModals()">✕</button></div>
-      <p>1. Azizbek — 1850</p>
-      <p>2. Madina — 1520</p>
-      <p style="color:var(--gold)">3. Siz — <span id="rWins">0</span> g‘alaba</p>
-    </div>
-  </div>
-
-  <div class="overlay" id="m-level">
-    <div class="panel">
-      <div class="panel-head"><b>DARAJANGIZ</b><button class="close-btn" onclick="closeModals()">✕</button></div>
-      <p>G‘alabalar: <b id="wins">0</b> ta</p>
-      <p class="lvl">Har g‘alaba darajani oshiradi.</p>
-    </div>
-  </div>
-
-  <div class="overlay" id="m-friend">
-    <div class="panel">
-      <div class="panel-head"><b>DO‘ST BILAN O‘YNASH</b><button class="close-btn" onclick="closeModals()">✕</button></div>
-      <p class="lvl">Do‘stingizga havola yuboring — tikish 3 → g‘olib 5.</p>
-      <button class="wood-btn" style="width:100%" onclick="shareFriend()">Telegram orqali yuborish</button>
-    </div>
-  </div>
-
-  <div class="overlay" id="m-pro">
-    <div class="panel" style="text-align:center">
-      <div class="panel-head"><b>PRO TARIF</b><button class="close-btn" onclick="closeModals()">✕</button></div>
-      <div style="font-size:46px">🎁</div>
-      <p>10 ta do‘st taklif qiling — 200 tanga va nishon!</p>
-      <button class="wood-btn" style="width:100%" onclick="closeModals()">Yopish</button>
+    <div class="dock">
+      <button class="game-tab active" data-game="rps" onclick="switchGame('rps', this)"><span>✊</span><span>T·Q·Q</span></button>
+      <button class="game-tab" data-game="chess" onclick="switchGame('chess', this)"><span>♟</span><span>Shaxmat</span></button>
+      <button class="game-tab" data-game="checkers" onclick="switchGame('checkers', this)"><span>⚫</span><span>Shashka</span></button>
+      <button class="game-tab" data-game="billiard" onclick="switchGame('billiard', this)"><span>🎱</span><span>Bilyard</span></button>
+      <button class="game-tab" data-game="durak" onclick="switchGame('durak', this)"><span>🃏</span><span>Durak</span></button>
     </div>
   </div>
 
   <script>
-    const tg = window.Telegram?.WebApp;
-    tg?.ready(); tg?.expand();
-    const u = tg?.initDataUnsafe?.user;
-    if (u?.first_name) {
-      document.getElementById("uname").textContent = u.first_name.toUpperCase();
-      document.getElementById("av").textContent = u.first_name[0].toUpperCase();
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+
+    const STORAGE_KEY = 'leonzone_gh_v5';
+    const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || { coins: 100, xp: 0 };
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderWallet();
     }
-
-    const STAKES = [3, 10, 20, 50, 100, 500, 1000, 3000, 5000, 10000];
-    const PAY = { 3:5, 10:18, 20:36, 50:90, 100:180, 500:900, 1000:1800, 3000:5400, 5000:9000, 10000:18000 };
-    const KEY = "leonzone_gh_v5";
-    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
-
-    let bal = saved?.bal ?? 10;
-    let stake = saved?.stake ?? 3;
-    let wins = saved?.wins ?? 0;
-    let currentGame = "rps";
-    let rpsMove = "rock";
-    let matchPaid = false;
-    let poolRAF = null;
-
-    function save() { localStorage.setItem(KEY, JSON.stringify({ bal, stake, wins })); }
-    function syncUI() {
-      document.getElementById("bal").textContent = bal;
-      document.getElementById("wins").textContent = wins;
-      document.getElementById("rWins").textContent = wins;
-      document.getElementById("lvl").textContent = 1 + Math.floor(wins / 5);
-      document.getElementById("rankName").textContent = wins >= 20 ? "Usta" : wins >= 5 ? "Faol" : "Yangi";
+    function renderWallet() {
+      const lvl = Math.floor(state.xp / 50) + 1;
+      document.getElementById('coins').textContent = state.coins;
+      document.getElementById('playerLvl').textContent = `Lvl ${lvl} • ${state.xp} XP`;
     }
-
-    document.querySelectorAll(".game-item").forEach((btn) => {
-      btn.onclick = () => {
-        currentGame = btn.dataset.g;
-        document.querySelectorAll(".game-item").forEach((x) => x.classList.toggle("active", x === btn));
-      };
-    });
-
-    function renderStakes() {
-      const box = document.getElementById("stakesBox");
-      box.innerHTML = "";
-      STAKES.forEach((s) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "chip" + (s === stake ? " active" : "");
-        b.textContent = s;
-        b.onclick = () => {
-          stake = s; save(); renderStakes();
-          document.getElementById("gameMsg").textContent = `Tikish: ${s} → G‘olib: ${PAY[s]}`;
-        };
-        box.appendChild(b);
-      });
-    }
-
-    function takeStake() {
-      if (matchPaid) return true;
-      if (bal < stake) {
-        document.getElementById("gameMsg").textContent = `Balans yetarli emas (${stake} tanga kerak).`;
-        return false;
+    function initUser() {
+      const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (u && u.first_name) {
+        document.getElementById('playerName').textContent = u.first_name;
+        document.getElementById('avatar').textContent = u.first_name[0].toUpperCase();
       }
-      bal -= stake; matchPaid = true; save(); syncUI();
-      return true;
     }
-
-    function finishMatch(result, note) {
-      matchPaid = false;
-      const msg = document.getElementById("gameMsg");
-      if (result === "win") {
-        bal += PAY[stake]; wins += 1;
-        msg.textContent = `G‘alaba! +${PAY[stake]} tanga (${note})`;
-      } else if (result === "draw") {
-        bal += stake;
-        msg.textContent = `Durang! ${stake} tanga qaytdi (${note})`;
+    function playRps(choice) {
+      if (state.coins < 10) {
+        document.getElementById('gameLog').textContent = 'Balans yetarli emas (kamida 10 tanga).';
+        return;
+      }
+      state.coins -= 10;
+      const opts = ['rock', 'scissors', 'paper'];
+      const ai = opts[Math.floor(Math.random() * 3)];
+      const names = { rock: 'Tosh', scissors: 'Qaychi', paper: 'Qog‘oz' };
+      let msg = `Siz: ${names[choice]} | Raqib: ${names[ai]} — `;
+      if (choice === ai) {
+        state.coins += 10;
+        msg += 'Durang (tikish qaytdi)';
+      } else if (
+        (choice === 'rock' && ai === 'scissors') ||
+        (choice === 'scissors' && ai === 'paper') ||
+        (choice === 'paper' && ai === 'rock')
+      ) {
+        state.coins += 20;
+        state.xp += 15;
+        msg += 'G‘alaba! +20 tanga';
       } else {
-        msg.textContent = `Mag‘lubiyat! -${stake} tanga (${note})`;
+        state.xp += 5;
+        msg += 'Mag‘lubiyat';
       }
-      save(); syncUI();
-      if (tg?.initData && tg?.sendData) {
-        tg.sendData(JSON.stringify({ game: currentGame, stake, result }));
-      }
+      document.getElementById('gameLog').textContent = msg;
+      save();
     }
-
-    /* 1. T·Q·Q */
-    function mountRPS() {
-      document.getElementById("gameTitle").textContent = "Tosh · Qaychi · Qog‘oz";
-      document.getElementById("gameBody").innerHTML = `
-        <div class="rps-row">
-          <button class="chip ${rpsMove==='rock'?'active':''}" onclick="setRPS('rock')">🪨 Tosh</button>
-          <button class="chip ${rpsMove==='paper'?'active':''}" onclick="setRPS('paper')">📄 Qog‘oz</button>
-          <button class="chip ${rpsMove==='scissors'?'active':''}" onclick="setRPS('scissors')">✂️ Qaychi</button>
-        </div>
-        <button class="wood-btn" style="width:100%" onclick="playRPS()">Yurish qilish</button>
-      `;
-      document.getElementById("gameMsg").textContent = `Tikish: ${stake} → G‘olib: ${PAY[stake]}`;
-    }
-    window.setRPS = (m) => { rpsMove = m; mountRPS(); };
-    window.playRPS = () => {
-      if (!takeStake()) return;
-      const opp = ["rock","paper","scissors"][Math.floor(Math.random()*3)];
-      const beat = { rock:"scissors", paper:"rock", scissors:"paper" };
-      const label = { rock:"Tosh", paper:"Qog‘oz", scissors:"Qaychi" };
-      if (rpsMove === opp) finishMatch("draw", `Bot: ${label[opp]}`);
-      else if (beat[rpsMove] === opp) finishMatch("win", `Bot: ${label[opp]}`);
-      else finishMatch("lose", `Bot: ${label[opp]}`);
-    };
-
-    /* 2. SHAXMAT */
-    const CHESS_INIT = [
-      ["♜","♞","♝","♛","♚","♝","♞","♜"],
-      ["♟","♟","♟","♟","♟","♟","♟","♟"],
-      ["","","","","","","",""],
-      ["","","","","","","",""],
-      ["","","","","","","",""],
-      ["","","","","","","",""],
-      ["♙","♙","♙","♙","♙","♙","♙","♙"],
-      ["♖","♘","♗","♕","♔","♗","♘","♖"]
-    ];
-    const WHITE = new Set(["♙","♖","♘","♗","♕","♔"]);
-    const BLACK = new Set(["♟","♜","♞","♝","♛","♚"]);
-    let cBoard, cSel;
-    function mountChess() {
-      cBoard = CHESS_INIT.map(r => [...r]); cSel = null; matchPaid = false;
-      document.getElementById("gameTitle").textContent = "Shaxmat (Siz ♙ vs Bot ♟)";
-      document.getElementById("gameBody").innerHTML = `<div class="board" id="cBoard"></div><button class="wood-btn" style="width:100%" onclick="mountChess()">Qayta boshlash</button>`;
-      document.getElementById("gameMsg").textContent = `Tikish: ${stake} → G‘olib: ${PAY[stake]}`;
-      drawChess();
-    }
-    function drawChess() {
-      const el = document.getElementById("cBoard"); el.innerHTML = "";
-      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-        const cell = document.createElement("div");
-        cell.className = "cell " + ((r + c) % 2 === 0 ? "light" : "dark");
-        if (cSel && cSel[0] === r && cSel[1] === c) cell.classList.add("sel");
-        cell.textContent = cBoard[r][c];
-        cell.onclick = () => clickChess(r, c);
-        el.appendChild(cell);
+    function switchGame(game, el) {
+      document.querySelectorAll('.game-tab').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+      const title = document.getElementById('gameTitle');
+      const desc = document.getElementById('gameDesc');
+      const actions = document.getElementById('gameActions');
+      const log = document.getElementById('gameLog');
+      if (game === 'rps') {
+        title.textContent = 'T·Q·Q';
+        desc.textContent = 'Tikish: 10 tanga. G‘alaba: +20 tanga.';
+        actions.innerHTML = `
+          <button class="btn" onclick="playRps('rock')">✊ Tosh</button>
+          <button class="btn" onclick="playRps('scissors')">✌️ Qaychi</button>
+          <button class="btn" onclick="playRps('paper')">✋ Qog‘oz</button>
+        `;
+        log.textContent = 'Tanlov qiling';
+      } else {
+        const meta = {
+          chess: ['Shaxmat', 'Tezkor partiya prototipi (15 tanga)'],
+          checkers: ['Shashka', 'Tezkor partiya prototipi (15 tanga)'],
+          billiard: ['Bilyard', 'Canvas zarba prototipi (20 tanga)'],
+          durak: ['Durak', 'Karta raundi prototipi (25 tanga)']
+        }[game];
+        title.textContent = meta[0];
+        desc.textContent = meta[1];
+        actions.innerHTML = `<button class="btn" style="grid-column:span 3" onclick="quickMatch('${meta[0]}')">O‘yinni boshlash</button>`;
+        log.textContent = 'Tayyor';
       }
     }
-    function clickChess(r, c) {
-      const p = cBoard[r][c];
-      if (!cSel) { if (WHITE.has(p)) { cSel = [r, c]; drawChess(); } return; }
-      const [sr, sc] = cSel;
-      if (sr === r && sc === c) { cSel = null; drawChess(); return; }
-      if (WHITE.has(p)) { cSel = [r, c]; drawChess(); return; }
-      if (Math.abs(r - sr) > 2 || Math.abs(c - sc) > 2) { cSel = null; drawChess(); return; }
-      if (!takeStake()) return;
-      const hitBlack = BLACK.has(cBoard[r][c]);
-      cBoard[r][c] = cBoard[sr][sc]; cBoard[sr][sc] = ""; cSel = null;
-      const blacks = [];
-      for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) if (BLACK.has(cBoard[i][j])) blacks.push([i, j]);
-      if (blacks.length) {
-        const [br, bc] = blacks[Math.floor(Math.random() * blacks.length)];
-        const nr = Math.min(7, br + 1);
-        if (!BLACK.has(cBoard[nr][bc])) { cBoard[nr][bc] = cBoard[br][bc]; cBoard[br][bc] = ""; }
+    function quickMatch(name) {
+      if (state.coins < 10) {
+        document.getElementById('gameLog').textContent = 'Balans yetarli emas.';
+        return;
       }
-      drawChess();
-      if (hitBlack) finishMatch("win", "Raqib donasi olindi");
-      else finishMatch("draw", "Yurish qayd etildi");
-    }
-
-    /* 3. SHASHKA */
-    let dBoard, dSel;
-    function mountCheckers() {
-      dBoard = Array.from({ length: 8 }, (_, r) => Array.from({ length: 8 }, (_, c) => (r + c) % 2 === 1 ? (r < 3 ? "b" : r > 4 ? "w" : "") : ""));
-      dSel = null; matchPaid = false;
-      document.getElementById("gameTitle").textContent = "Shashka (Siz ⚪ vs Bot ⚫)";
-      document.getElementById("gameBody").innerHTML = `<div class="board" id="dBoard"></div><button class="wood-btn" style="width:100%" onclick="mountCheckers()">Qayta boshlash</button>`;
-      document.getElementById("gameMsg").textContent = `Tikish: ${stake} → G‘olib: ${PAY[stake]}`;
-      drawCheckers();
-    }
-    function drawCheckers() {
-      const el = document.getElementById("dBoard"); el.innerHTML = "";
-      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-        const cell = document.createElement("div");
-        cell.className = "cell " + ((r + c) % 2 === 0 ? "light" : "dark");
-        if (dSel && dSel[0] === r && dSel[1] === c) cell.classList.add("sel");
-        if (dBoard[r][c] === "w") cell.textContent = "⚪";
-        if (dBoard[r][c] === "wk") cell.textContent = "👑";
-        if (dBoard[r][c] === "b") cell.textContent = "⚫";
-        cell.onclick = () => clickCheckers(r, c);
-        el.appendChild(cell);
+      state.coins -= 10;
+      const win = Math.random() >= 0.5;
+      if (win) {
+        state.coins += 20;
+        state.xp += 15;
+        document.getElementById('gameLog').textContent = `${name}: G‘alaba! +20 tanga`;
+      } else {
+        state.xp += 5;
+        document.getElementById('gameLog').textContent = `${name}: Yutqazdingiz`;
       }
+      save();
     }
-    function clickCheckers(r, c) {
-      if (!dSel) { if (dBoard[r][c].startsWith("w")) { dSel = [r, c]; drawCheckers(); } return; }
-      const [sr, sc] = dSel;
-      const dr = r - sr, dc = c - sc;
-      if (dBoard[r][c] !== "" || (r + c) % 2 === 0) { dSel = null; drawCheckers(); return; }
-      const isStep = dr === -1 && Math.abs(dc) === 1;
-      const isJump = dr === -2 && Math.abs(dc) === 2 && dBoard[sr - 1][(sc + c) / 2] === "b";
-      if (!isStep && !isJump) { dSel = null; drawCheckers(); return; }
-      if (!takeStake()) return;
-      dBoard[r][c] = r === 0 ? "wk" : dBoard[sr][sc]; dBoard[sr][sc] = "";
-      if (isJump) dBoard[sr - 1][(sc + c) / 2] = "";
-      dSel = null; drawCheckers();
-      if (isJump) finishMatch("win", "Shashka urildi");
-      else finishMatch("draw", "Yurish qayd etildi");
-    }
-
-    /* 4. BILYARD */
-    function mountBilliard() {
-      cancelAnimationFrame(poolRAF);
-      matchPaid = false;
-      document.getElementById("gameTitle").textContent = "Bilyard (8-Ball)";
-      document.getElementById("gameBody").innerHTML = `
-        <canvas class="pool-table" id="poolCanvas" width="380" height="210"></canvas>
-        <button class="wood-btn" style="width:100%;margin-top:8px" onclick="mountBilliard()">Stolni yangilash</button>
-      `;
-      document.getElementById("gameMsg").textContent = "Oq sharni bosing va tortib qo‘yib yuboring!";
-      const cv = document.getElementById("poolCanvas");
-      const ctx = cv.getContext("2d");
-      const pockets = [[14,14],[190,10],[366,14],[14,196],[190,200],[366,196]];
-      let balls = [
-        { x: 85, y: 105, vx: 0, vy: 0, color: "#fff", cue: true },
-        { x: 265, y: 105, vx: 0, vy: 0, color: "#facc15" },
-        { x: 283, y: 95, vx: 0, vy: 0, color: "#ef4444" },
-        { x: 283, y: 115, vx: 0, vy: 0, color: "#3b82f6" },
-        { x: 301, y: 105, vx: 0, vy: 0, color: "#111827" }
-      ];
-      let aim = null, shotTaken = false, potted = 0;
-
-      function getPos(e) {
-        const rect = cv.getBoundingClientRect();
-        const t = e.touches?.[0] || e;
-        return { x: (t.clientX - rect.left) * (cv.width / rect.width), y: (t.clientY - rect.top) * (cv.height / rect.height) };
-      }
-      cv.onpointerdown = (e) => {
-        const p = getPos(e);
-        const cue = balls.find(b => b.cue);
-        if (cue && Math.hypot(p.x - cue.x, p.y - cue.y) < 35) aim = p;
-      };
-      cv.onpointermove = (e) => { if (aim) aim.cur = getPos(e); };
-      cv.onpointerup = () => {
-        if (!aim || !aim.cur) { aim = null; return; }
-        const cue = balls.find(b => b.cue);
-        const dx = aim.x - aim.cur.x, dy = aim.y - aim.cur.y;
-        cue.vx = Math.max(-14, Math.min(14, dx * 0.14));
-        cue.vy = Math.max(-14, Math.min(14, dy * 0.14));
-        aim = null;
-        if (!shotTaken && takeStake()) shotTaken = true;
-      };
-
-      function step() {
-        ctx.clearRect(0, 0, cv.width, cv.height);
-        ctx.fillStyle = "#08140d";
-        pockets.forEach(([px, py]) => { ctx.beginPath(); ctx.arc(px, py, 12, 0, Math.PI * 2); ctx.fill(); });
-
-        let moving = false;
-        for (let i = balls.length - 1; i >= 0; i--) {
-          const b = balls[i];
-          b.x += b.vx; b.y += b.vy; b.vx *= 0.985; b.vy *= 0.985;
-          if (Math.hypot(b.vx, b.vy) < 0.08) { b.vx = 0; b.vy = 0; } else moving = true;
-          if (b.x < 18 || b.x > cv.width - 18) b.vx *= -0.9;
-          if (b.y < 18 || b.y > cv.height - 18) b.vy *= -0.9;
-          if (pockets.some(([px, py]) => Math.hypot(b.x - px, b.y - py) < 15)) {
-            if (b.cue) { b.x = 85; b.y = 105; b.vx = 0; b.vy = 0; }
-            else { balls.splice(i, 1); potted += 1; continue; }
-          }
-          ctx.beginPath(); ctx.arc(b.x, b.y, 9, 0, Math.PI * 2);
-          ctx.fillStyle = b.color; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = "#fff"; ctx.stroke();
-        }
-        for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
-          const a = balls[i], b = balls[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
-          if (d > 0 && d < 18) {
-            const nx = dx / d, ny = dy / d, dv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
-            if (dv < 0) { a.vx += dv * nx; a.vy += dv * ny; b.vx -= dv * nx; b.vy -= dv * ny; }
-          }
-        }
-        if (aim?.cur) {
-          const cue = balls.find(b => b.cue);
-          ctx.beginPath(); ctx.moveTo(cue.x, cue.y); ctx.lineTo(aim.cur.x, aim.cur.y);
-          ctx.strokeStyle = "#f4cb6a"; ctx.lineWidth = 2.5; ctx.stroke();
-        }
-        if (shotTaken && !moving) {
-          shotTaken = false;
-          if (potted > 0) finishMatch("win", `${potted} ta shar kirdi`);
-          else finishMatch("lose", "Shar kirmadi");
-          potted = 0;
-        }
-        poolRAF = requestAnimationFrame(step);
-      }
-      step();
-    }
-
-    /* 5. DURAK */
-    let dDeck, dTrump, dPlayer, dBot, dTable, dTurn;
-    function mountDurak() {
-      const suits = ["♠","♥","♦","♣"];
-      const ranks = ["6","7","8","9","10","J","Q","K","A"];
-      dDeck = [];
-      suits.forEach(s => ranks.forEach((r, idx) => dDeck.push({ s, r, v: idx })));
-      dDeck.sort(() => Math.random() - 0.5);
-      dTrump = dDeck[dDeck.length - 1].s;
-      dPlayer = dDeck.splice(0, 6);
-      dBot = dDeck.splice(0, 6);
-      dTable = []; dTurn = "player"; matchPaid = false;
-      document.getElementById("gameTitle").textContent = "Durak (Karta)";
-      document.getElementById("gameMsg").textContent = `Kozir: ${dTrump}. Kartani bosing.`;
-      drawDurak();
-    }
-    function drawDurak() {
-      document.getElementById("gameBody").innerHTML = `
-        <div class="durak-meta"><span>Kozir: <b>${dTrump}</b></span><span>Koloda: <b>${dDeck.length}</b></span><span>Bot: <b>${dBot.length}</b></span></div>
-        <div class="durak-table">${dTable.map(c => `<div class="card-btn ${c.s==='♥'||c.s==='♦'?'red':''}"><span>${c.r}</span><span>${c.s}</span></div>`).join("") || "<span style='opacity:.6'>Stol bo‘sh</span>"}</div>
-        <div class="hand">${dPlayer.map((c, i) => `<button class="card-btn ${c.s==='♥'||c.s==='♦'?'red':''}" onclick="playDurak(${i})"><span>${c.r}</span><span>${c.s}</span></button>`).join("")}</div>
-        <div class="rps-row">
-          <button class="chip" onclick="durakPass()">Bito / O‘tkazish</button>
-          <button class="chip" onclick="durakTake()">Olaman</button>
-          <button class="chip" onclick="mountDurak()">Qayta</button>
-        </div>
-      `;
-    }
-    window.playDurak = (i) => {
-      if (!takeStake()) return;
-      const card = dPlayer.splice(i, 1)[0];
-      dTable.push(card);
-      const beatIdx = dBot.findIndex(b => (b.s === card.s && b.v > card.v) || (b.s === dTrump && card.s !== dTrump));
-      if (beatIdx >= 0) dTable.push(dBot.splice(beatIdx, 1)[0]);
-      while (dPlayer.length < 6 && dDeck.length) dPlayer.push(dDeck.pop());
-      while (dBot.length < 6 && dDeck.length) dBot.push(dDeck.pop());
-      drawDurak();
-      if (dPlayer.length === 0) finishMatch("win", "Kartalar tugadi");
-      else if (dBot.length === 0) finishMatch("lose", "Bot kartalari tugadi");
-    };
-    window.durakPass = () => {
-      if (!dTable.length) return;
-      dTable = [];
-      if (dPlayer.length === 0) finishMatch("win", "Bito!");
-      else document.getElementById("gameMsg").textContent = "Stol tozalandi.";
-      drawDurak();
-    };
-    window.durakTake = () => {
-      dPlayer.push(...dTable); dTable = [];
-      finishMatch("lose", "Kartalarni oldingiz");
-      drawDurak();
-    };
-
-    document.getElementById("playMain").onclick = () => {
-      renderStakes();
-      const panel = document.getElementById("gamePanel");
-      panel.className = "panel theme-" + currentGame;
-      if (currentGame === "rps") mountRPS();
-      else if (currentGame === "chess") mountChess();
-      else if (currentGame === "checkers") mountCheckers();
-      else if (currentGame === "billiard") mountBilliard();
-      else mountDurak();
-      openModal("game");
-    };
-
-    function openModal(id) { closeModals(); document.getElementById("m-" + id).classList.add("open"); }
-    function closeModals() { cancelAnimationFrame(poolRAF); document.querySelectorAll(".overlay").forEach((o) => o.classList.remove("open")); }
-    function addCoins(n) { bal += n; save(); syncUI(); closeModals(); }
-    function requestWd() {
-      const amt = Number(document.getElementById("wdAmt").value || 0);
-      if (amt <= 0 || amt > bal) { document.getElementById("wdMsg").textContent = "Balans yetarli emas."; return; }
-      bal -= amt; save(); syncUI();
-      document.getElementById("wdMsg").textContent = `${amt} tanga uchun demo so‘rov yuborildi.`;
-    }
-    function shareFriend() {
-      const url = "https://t.me/share/url?url=" + encodeURIComponent(location.href);
-      tg?.openTelegramLink ? tg.openTelegramLink(url) : window.open(url, "_blank");
-    }
-
-    setInterval(() => {
-      const el = document.getElementById("online");
-      el.textContent = Math.max(120, Number(el.textContent) + (Math.floor(Math.random() * 7) - 3));
-    }, 3000);
-
-    syncUI();
+    initUser();
+    renderWallet();
   </script>
 </body>
 </html>
