@@ -18,13 +18,25 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #0c1020 url("./1797950343865.jpg") center / cover no-repeat fixed;
+      background: #0c1020;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       color: #fff;
     }
 
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      pointer-events: none;
+    }
+
     .app {
       position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
       max-width: 480px;
@@ -202,9 +214,25 @@
       cursor: pointer;
     }
     .play-btn:active { transform: scale(0.98); }
+
+    .bg-debug {
+      position: fixed;
+      top: 6px;
+      left: 6px;
+      z-index: 10;
+      font-size: 10px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #ffd98a;
+      padding: 3px 6px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
+  <img class="bg-layer" id="bgImg" alt="" />
+  <div class="bg-debug" id="bgDebug" style="display:none;"></div>
+
   <div class="app">
     <div class="top-bar">
       <div class="profile-box">
@@ -245,6 +273,44 @@
       tg.ready();
       tg.expand();
     }
+
+    // Fon rasmini keshsiz va bir nechta nom bo‘yicha tekshirib yuklash
+    const BG_CANDIDATES = [
+      "./1797950343865.jpg",
+      "./bg.jpg",
+      "./background.jpg",
+      "./image.jpg",
+      "./assets/1797950343865.jpg",
+      "./images/1797950343865.jpg"
+    ];
+    const cacheBust = `t=${Date.now()}`;
+    const bgImg = document.getElementById("bgImg");
+    const bgDebug = document.getElementById("bgDebug");
+    let bgIndex = 0;
+
+    function tryLoadBg() {
+      if (bgIndex >= BG_CANDIDATES.length) {
+        bgImg.style.display = "none";
+        bgDebug.style.display = "block";
+        bgDebug.textContent = "BG topilmadi (fayl nomini tekshiring)";
+        return;
+      }
+      const candidate = BG_CANDIDATES[bgIndex];
+      const sep = candidate.includes("?") ? "&" : "?";
+      bgImg.src = `${candidate}${sep}${cacheBust}`;
+    }
+
+    bgImg.addEventListener("load", () => {
+      bgImg.style.display = "block";
+      bgDebug.style.display = "none";
+    });
+
+    bgImg.addEventListener("error", () => {
+      bgIndex += 1;
+      tryLoadBg();
+    });
+
+    tryLoadBg();
 
     const user = tg?.initDataUnsafe?.user;
     const fullName = [user?.first_name, user?.last_name].filter(Boolean).join(" ") || user?.username || "O‘yinchi";
