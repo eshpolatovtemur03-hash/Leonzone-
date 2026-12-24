@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Leonzone</title>
+  <title>Leonzone — 8-Ball Bilyard</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
       --gold: #f6c85f;
-      --dark: #0c1020;
-      --panel: rgba(14, 18, 34, 0.96);
+      --gold-soft: rgba(246, 200, 95, 0.45);
+      --bg: #0c1020;
+      --panel: #111618;
     }
 
     * {
@@ -24,11 +25,12 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: var(--dark);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
       color: #fff;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
 
+    /* Asosiy menyu */
     .bg-layer {
       position: fixed;
       inset: 0;
@@ -38,7 +40,6 @@
       object-position: center;
       z-index: 0;
       pointer-events: none;
-      transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
     #fxCanvas {
@@ -68,10 +69,7 @@
       cursor: pointer;
     }
 
-    .hotspot:active {
-      background: rgba(246, 200, 95, 0.18);
-    }
-
+    .hotspot:active { background: rgba(246, 200, 95, 0.2); }
     .hs-deposit  { top: 23.5%; right: 4.5%;  width: 31%;   height: 5.5%; }
     .hs-tasks    { top: 37.5%; left: 5%;     width: 42.5%; height: 11%; }
     .hs-friends  { top: 37.5%; right: 5%;    width: 42.5%; height: 11%; }
@@ -79,189 +77,357 @@
     .hs-withdraw { top: 50.5%; right: 5%;    width: 42.5%; height: 11%; }
     .hs-shop     { top: 63.5%; left: 5%;     width: 42.5%; height: 11%; }
     .hs-level    { top: 63.5%; right: 5%;    width: 42.5%; height: 11%; }
-    .hs-play     { bottom: 1.3%;  left: 18%;   width: 61%; height: 7.5%; }
+    .hs-game-4   { bottom: 11.2%; left: 60%; width: 18%; height: 11.5%; }
+    .hs-play     { bottom: 1.3%;  left: 18%;  width: 61%; height: 7.5%; }
     .hs-chest    { bottom: 1.2%;  right: 3.5%; width: 17%; height: 8.2%; }
 
-    /* Yozuvsiz, faqat rasmdagi o‘yinlar ustida suriladigan zona */
-    .games-pager {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 10.6%;
-      max-width: 480px;
-      margin: 0 auto;
-      z-index: 3;
-      padding: 0 3%;
-      pointer-events: none;
-    }
-
-    .games-track {
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-      pointer-events: auto;
-      touch-action: pan-x;
-    }
-    .games-track::-webkit-scrollbar { display: none; }
-
-    .game-slot {
-      flex: 0 0 calc((100% - 16px) / 5);
-      height: 82px;
-      scroll-snap-align: start;
-      border-radius: 11px;
-      border: 1px solid transparent;
-      background: transparent;
-      cursor: pointer;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .game-slot.active {
-      border-color: rgba(246, 200, 95, 0.85);
-      box-shadow: 0 0 12px rgba(246, 200, 95, 0.35);
-    }
-
-    .dots {
-      display: flex;
-      justify-content: center;
-      gap: 5px;
-      margin-top: 3px;
-      pointer-events: auto;
-    }
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.35);
-      border: none;
-      cursor: pointer;
-    }
-    .dot.active {
-      background: var(--gold);
-      transform: scale(1.2);
-    }
-
-    /* O‘yin modali */
-    .game-modal {
+    /* Bilyard ekrani */
+    .pool-screen {
       position: fixed;
       inset: 0;
       z-index: 20;
-      background: var(--panel);
       display: none;
       flex-direction: column;
       max-width: 480px;
       margin: 0 auto;
+      background: radial-gradient(circle at 50% 18%, #1d2f24, #0c120f 75%);
     }
-    .game-modal.open { display: flex; }
+    .pool-screen.open { display: flex; }
 
-    .game-header {
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
-      border-bottom: 1px solid rgba(246, 200, 95, 0.35);
-      background: rgba(8, 12, 24, 0.95);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--gold-soft);
+      background: rgba(10, 15, 13, 0.92);
     }
-    .game-title { font-size: 16px; font-weight: 800; color: var(--gold); }
-    .game-bal { font-size: 13px; font-weight: 700; color: #ffe8a3; }
 
-    .btn-back {
-      border: 1px solid rgba(246, 200, 95, 0.6);
-      background: rgba(246, 200, 95, 0.14);
-      color: #fff;
+    .back-btn {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 700;
+      border: 1px solid var(--gold-soft);
+      background: rgba(246, 200, 95, 0.12);
+      color: var(--gold);
+      font-size: 20px;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    .game-body {
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #f4df9d;
+      font-size: 14px;
+    }
+
+    .bal-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(0, 0, 0, 0.45);
+      font-weight: 800;
+      font-size: 13px;
+      color: #ffe89e;
+    }
+
+    .coin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      color: #2b1800;
+      background: linear-gradient(145deg, #ffe79c, #c88619);
+    }
+
+    /* 1. Tikish (Wager) bosqichi */
+    .wager-view {
       flex: 1;
-      overflow-y: auto;
-      padding: 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      padding: 20px 16px;
+      gap: 20px;
     }
 
-    .status-bar {
-      width: 100%;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffe8a3;
-      min-height: 22px;
-    }
-
-    .action-btn {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 18px;
-      font-size: 14px;
+    .wager-heading {
+      font-size: 18px;
       font-weight: 800;
-      color: #1b1205;
-      background: linear-gradient(180deg, #ffe28f, #d18f22);
+      letter-spacing: 1px;
+      color: #f3e4b3;
+      text-align: center;
+    }
+
+    .wager-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .wager-btn {
+      padding: 13px 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(246, 200, 95, 0.35);
+      background: linear-gradient(180deg, rgba(64, 48, 22, 0.85), rgba(26, 20, 12, 0.92));
+      color: #ffdf85;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .wager-btn.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(246, 200, 95, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .wager-note {
+      font-size: 13px;
+      color: #cbd5c8;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .wager-note strong { color: var(--gold); }
+
+    .start-match-btn {
+      width: 100%;
+      max-width: 300px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: none;
+      font-size: 15px;
+      font-weight: 900;
+      color: #211402;
+      background: linear-gradient(180deg, #ffe599, #cf8a1d);
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(207, 138, 29, 0.35);
+    }
+
+    /* 2. O‘yin stoli bosqichi */
+    .match-view {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      padding: 8px 10px 10px;
+      gap: 8px;
+      min-height: 0;
+    }
+    .match-view.open { display: flex; }
+
+    .hud-players {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(20, 27, 24, 0.9);
+    }
+    .p-card.turn {
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(246, 200, 95, 0.35);
+    }
+    .p-name { font-size: 12px; font-weight: 800; }
+    .p-sub  { font-size: 10px; color: #aebbb2; }
+    .p-time { font-size: 13px; font-weight: 800; color: #ffe599; }
+
+    .pot-badge {
+      padding: 5px 8px;
+      border-radius: 10px;
+      background: rgba(246, 200, 95, 0.16);
+      border: 1px solid var(--gold-soft);
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    .table-zone {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    #poolCanvas {
+      height: 100%;
+      max-height: 540px;
+      aspect-ratio: 1 / 1.92;
+      max-width: calc(100% - 66px);
+      border-radius: 22px;
+      border: 7px solid #5a3419;
+      box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.65), 0 10px 26px rgba(0, 0, 0, 0.55);
+      background: #136d42;
+      touch-action: none;
+    }
+
+    .side-controls {
+      width: 56px;
+      height: 100%;
+      max-height: 540px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+
+    .spin-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .spin-ball {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #cfd6d2);
+      border: 2px solid var(--gold-soft);
+      position: relative;
       cursor: pointer;
     }
 
-    .tqq-arena { display: flex; justify-content: space-around; width: 100%; font-size: 56px; padding: 16px 0; }
-    .tqq-btns { display: flex; gap: 10px; }
-    .tqq-choice {
-      width: 78px; height: 78px; border-radius: 16px;
-      border: 1px solid var(--gold); background: rgba(255,255,255,0.08);
-      font-size: 34px; cursor: pointer;
+    .spin-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #d63031;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
     }
 
-    .board {
-      width: min(92vw, 360px); height: min(92vw, 360px);
-      display: grid; grid-template-columns: repeat(8, 1fr);
-      border: 2px solid var(--gold); border-radius: 8px; overflow: hidden;
-    }
-    .sq { display: grid; place-items: center; font-size: clamp(22px, 6.2vw, 30px); cursor: pointer; position: relative; }
-    .sq.light { background: #e8cfa0; color: #1b1205; }
-    .sq.dark  { background: #8f5c34; color: #fff; }
-    .sq.selected { outline: 3px solid #ffe066; z-index: 2; }
-    .sq.hint::after {
-      content: ""; width: 12px; height: 12px; border-radius: 50%;
-      background: rgba(46, 204, 113, 0.8); position: absolute;
-    }
-    .checker {
-      width: 74%; height: 74%; border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.6);
-      display: grid; place-items: center; font-size: 13px; font-weight: 900;
-    }
-    .checker.w { background: radial-gradient(circle at 30% 30%, #fff, #c9c9c9); color: #222; }
-    .checker.b { background: radial-gradient(circle at 30% 30%, #555, #111); color: var(--gold); }
-
-    #poolCanvas {
-      width: min(92vw, 360px); height: min(56vw, 220px);
-      background: #146c43; border: 6px solid #5c3a21; border-radius: 12px; touch-action: none;
+    .ctrl-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: #d7c79b;
     }
 
-    .cards-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%; }
-    .card {
-      width: 52px; height: 74px; border-radius: 8px; background: #fff; color: #111;
-      border: 2px solid #ccc; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; font-weight: 800; font-size: 16px; cursor: pointer;
+    .power-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
     }
-    .card.red { color: #c0392b; }
-    .card.back {
-      background: repeating-linear-gradient(45deg, #1f3b73, #1f3b73 6px, #2b54a3 6px, #2b54a3 12px);
-      border-color: var(--gold);
+
+    .power-slider {
+      writing-mode: vertical-lr;
+      direction: rtl;
+      height: 170px;
+      width: 24px;
+      accent-color: var(--gold);
+      cursor: pointer;
     }
-    .table-area {
-      width: 100%; min-height: 92px; border: 1px dashed rgba(246,200,95,0.5);
-      border-radius: 12px; padding: 8px; display: flex; flex-wrap: wrap;
-      justify-content: center; gap: 8px; align-items: center; background: rgba(20, 90, 50, 0.35);
+
+    .status-line {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f3e4b3;
+      min-height: 18px;
+    }
+
+    .bottom-actions {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(24, 32, 28, 0.95);
+      color: #f0e6c8;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Natija modali */
+    .result-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.78);
+    }
+    .result-overlay.open { display: flex; }
+
+    .result-card {
+      width: 100%;
+      max-width: 360px;
+      padding: 24px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--gold-soft);
+      background: linear-gradient(180deg, #272115, #121312);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .trophy { font-size: 48px; }
+    .res-title { font-size: 24px; font-weight: 900; letter-spacing: 1px; color: #ffe394; }
+    .res-sub { font-size: 13px; color: #d3dcd6; }
+    .res-reward { font-size: 20px; font-weight: 900; color: #38f2a6; }
+
+    .btn-gold {
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 900;
+      color: #211402;
+      background: linear-gradient(180deg, #ffe599, #cf8a1d);
+      cursor: pointer;
+    }
+    .btn-dark {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f3e4b3;
+      font-weight: 800;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <img class="bg-layer" id="bgImg" src="./1797950343865.jpg" alt="" />
+  <!-- Leonzone asosiy menyu -->
+  <img class="bg-layer" src="./1797950343865.jpg" alt="" />
   <canvas id="fxCanvas"></canvas>
 
   <div class="stage">
@@ -272,22 +438,91 @@
     <button class="hotspot hs-withdraw" data-action="withdraw"></button>
     <button class="hotspot hs-shop"     data-action="shop"></button>
     <button class="hotspot hs-level"    data-action="level"></button>
-    <button class="hotspot hs-play"     data-action="play"></button>
+    <button class="hotspot hs-game-4"   data-action="pool"></button>
+    <button class="hotspot hs-play"     data-action="pool"></button>
     <button class="hotspot hs-chest"    data-action="bonus"></button>
   </div>
 
-  <div class="games-pager">
-    <div class="games-track" id="gamesTrack"></div>
-    <div class="dots" id="dots"></div>
-  </div>
-
-  <div class="game-modal" id="gameModal">
-    <div class="game-header">
-      <button class="btn-back" id="closeGameBtn">&larr; Chiqish</button>
-      <div class="game-title" id="gameTitle">O‘yin</div>
-      <div class="game-bal"><span id="modalCoins">441</span> L</div>
+  <!-- 8-Ball Bilyard ekrani -->
+  <section class="pool-screen" id="poolScreen">
+    <div class="top-bar">
+      <button class="back-btn" id="poolBackBtn">&lsaquo;</button>
+      <div class="brand-pill"><span>🎱</span><span>BILYARD</span></div>
+      <div class="bal-pill"><span class="coin-dot">L</span><span id="poolBal">441</span></div>
     </div>
-    <div class="game-body" id="gameBody"></div>
+
+    <!-- Tikish ekrani -->
+    <div class="wager-view" id="wagerView">
+      <div class="wager-heading">NECHTA TANGA TIKASIZ?</div>
+      <div class="wager-grid" id="wagerGrid">
+        <button class="wager-btn active" data-stake="3">3 <span class="coin-dot">L</span></button>
+        <button class="wager-btn" data-stake="20">20 <span class="coin-dot">L</span></button>
+        <button class="wager-btn" data-stake="100">100 <span class="coin-dot">L</span></button>
+        <button class="wager-btn" data-stake="300">300 <span class="coin-dot">L</span></button>
+      </div>
+      <div class="wager-note">
+        Tikilgan summadan g‘olib <strong>×1.8</strong> oladi. Durangda qaytariladi.<br />
+        8-sharni foul bilan tushirsangiz — yutqazasiz.
+      </div>
+      <button class="start-match-btn" id="startMatchBtn">O‘YINNI BOSHLASH</button>
+    </div>
+
+    <!-- Stol ekrani -->
+    <div class="match-view" id="matchView">
+      <div class="hud-players">
+        <div class="p-card turn" id="cardMe">
+          <div>
+            <div class="p-name">Siz</div>
+            <div class="p-sub" id="subMe">Stol ochiq</div>
+          </div>
+          <div class="p-time" id="timeMe">0:45</div>
+        </div>
+        <div class="pot-badge" id="potBadge">+6 L</div>
+        <div class="p-card" id="cardAi">
+          <div>
+            <div class="p-name">Raqib (AI)</div>
+            <div class="p-sub" id="subAi">Stol ochiq</div>
+          </div>
+          <div class="p-time" id="timeAi">0:45</div>
+        </div>
+      </div>
+
+      <div class="table-zone">
+        <canvas id="poolCanvas" width="320" height="614"></canvas>
+        <div class="side-controls">
+          <div class="spin-box">
+            <div class="spin-ball" id="spinBall">
+              <div class="spin-dot" id="spinDot"></div>
+            </div>
+            <span class="ctrl-lbl">Aylanish</span>
+          </div>
+          <div class="power-wrap">
+            <input type="range" min="15" max="100" value="65" class="power-slider" id="powerSlider" />
+            <span class="ctrl-lbl" id="powerLbl">65%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-line" id="statusLine">Oq sharni nishonga oling va qo‘yib yuboring</div>
+
+      <div class="bottom-actions">
+        <button class="mini-btn" id="spinResetBtn">Markaz</button>
+        <button class="mini-btn" id="surrenderBtn">🏳 Taslim</button>
+        <button class="mini-btn" id="emojiBtn">😄 Reaksiya</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Natija modali -->
+  <div class="result-overlay" id="resultOverlay">
+    <div class="result-card">
+      <div class="trophy" id="resTrophy">🏆</div>
+      <div class="res-title" id="resTitle">G‘ALABA</div>
+      <div class="res-sub" id="resSub">8-shar to‘g‘ri tushirildi</div>
+      <div class="res-reward" id="resReward">+5 L YUTDINGIZ</div>
+      <button class="btn-gold" id="playAgainBtn">↻ Yana o‘ynash</button>
+      <button class="btn-dark" id="goMenuBtn">MENYU</button>
+    </div>
   </div>
 
   <script>
@@ -295,462 +530,426 @@
     tg?.ready();
     tg?.expand();
 
+    // Balans
     let coins = Number(localStorage.getItem("lz_coins") || 441);
-    const modalCoins = document.getElementById("modalCoins");
-    function addCoins(delta) {
-      coins = Math.max(0, coins + delta);
+    const poolBal = document.getElementById("poolBal");
+    function setCoins(v) {
+      coins = Math.max(0, Math.round(v));
       localStorage.setItem("lz_coins", String(coins));
-      modalCoins.textContent = coins;
+      poolBal.textContent = coins;
     }
-    addCoins(0);
+    setCoins(coins);
 
-    // Osmon, meteor, fonuslar va uchqunlar
-    const canvas = document.getElementById("fxCanvas");
-    const ctx = canvas.getContext("2d");
-    function resize() {
+    // Fon animatsiyasi (yulduzlar, meteor, fonuslar)
+    const fx = document.getElementById("fxCanvas"), fctx = fx.getContext("2d");
+    function resizeFx() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fx.width = innerWidth * dpr; fx.height = innerHeight * dpr;
+      fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    window.addEventListener("resize", resize);
-    resize();
-
-    const stars = Array.from({ length: 45 }, () => ({
-      x: Math.random(), y: Math.random() * 0.42, r: 0.7 + Math.random() * 1.6,
-      phase: Math.random() * Math.PI * 2, speed: 0.02 + Math.random() * 0.03
-    }));
-    const lanterns = Array.from({ length: 12 }, () => ({
-      x: 0.15 + Math.random() * 0.7, y: 0.28 + Math.random() * 0.35, r: 2 + Math.random() * 2.5,
-      vy: 0.00025 + Math.random() * 0.00035, sway: Math.random() * Math.PI * 2
-    }));
-    const cardSparks = [
-      { rx: 0.26, ry: 0.43, phase: 0.2 },
-      { rx: 0.74, ry: 0.43, phase: 1.9 },
-      { rx: 0.26, ry: 0.69, phase: 3.7 }
-    ];
-    let meteor = null, nextMeteorAt = 1800;
-
-    function drawFrame(now) {
-      const vw = window.innerWidth, vh = window.innerHeight;
-      ctx.clearRect(0, 0, vw, vh);
+    addEventListener("resize", resizeFx); resizeFx();
+    const stars = Array.from({ length: 40 }, () => ({ x: Math.random(), y: Math.random() * 0.4, r: 0.7 + Math.random() * 1.5, p: Math.random() * 6 }));
+    const lanterns = Array.from({ length: 10 }, () => ({ x: 0.15 + Math.random() * 0.7, y: 0.25 + Math.random() * 0.35, r: 2 + Math.random() * 2, vy: 0.0003 }));
+    let meteor = null, nextMeteor = 2000;
+    function loopFx(now) {
+      fctx.clearRect(0, 0, innerWidth, innerHeight);
       for (const s of stars) {
-        s.phase += s.speed;
-        ctx.fillStyle = `rgba(255,245,210,${(0.25 + 0.75 * Math.abs(Math.sin(s.phase))).toFixed(2)})`;
-        ctx.beginPath(); ctx.arc(s.x * vw, s.y * vh, s.r, 0, Math.PI * 2); ctx.fill();
+        s.p += 0.03;
+        fctx.fillStyle = `rgba(255,244,205,${(0.25 + 0.75 * Math.abs(Math.sin(s.p))).toFixed(2)})`;
+        fctx.beginPath(); fctx.arc(s.x * innerWidth, s.y * innerHeight, s.r, 0, Math.PI * 2); fctx.fill();
       }
-      if (!meteor && now > nextMeteorAt) {
-        meteor = { x: vw * (0.15 + Math.random() * 0.55), y: vh * (0.04 + Math.random() * 0.12), vx: 4.5 + Math.random() * 2.5, vy: 2.2 + Math.random() * 1.4, life: 1 };
-        nextMeteorAt = now + 3500 + Math.random() * 4500;
+      if (!meteor && now > nextMeteor) {
+        meteor = { x: innerWidth * (0.2 + Math.random() * 0.5), y: innerHeight * 0.08, vx: 5, vy: 2.4, life: 1 };
+        nextMeteor = now + 4000 + Math.random() * 4000;
       }
       if (meteor) {
-        const g = ctx.createLinearGradient(meteor.x, meteor.y, meteor.x - meteor.vx * 14, meteor.y - meteor.vy * 14);
-        g.addColorStop(0, `rgba(255,248,220,${meteor.life})`); g.addColorStop(1, "rgba(255,200,90,0)");
-        ctx.strokeStyle = g; ctx.lineWidth = 2.2;
-        ctx.beginPath(); ctx.moveTo(meteor.x, meteor.y); ctx.lineTo(meteor.x - meteor.vx * 14, meteor.y - meteor.vy * 14); ctx.stroke();
+        fctx.strokeStyle = `rgba(255,235,165,${meteor.life})`; fctx.lineWidth = 2;
+        fctx.beginPath(); fctx.moveTo(meteor.x, meteor.y); fctx.lineTo(meteor.x - 60, meteor.y - 28); fctx.stroke();
         meteor.x += meteor.vx; meteor.y += meteor.vy; meteor.life -= 0.025;
         if (meteor.life <= 0) meteor = null;
       }
       for (const l of lanterns) {
-        l.y -= l.vy; l.sway += 0.02; if (l.y < 0.16) l.y = 0.62;
-        const lx = (l.x + Math.sin(l.sway) * 0.015) * vw, ly = l.y * vh;
-        const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, l.r * 4);
-        g.addColorStop(0, "rgba(255,224,130,0.9)"); g.addColorStop(1, "rgba(255,170,50,0)");
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(lx, ly, l.r * 4, 0, Math.PI * 2); ctx.fill();
+        l.y -= l.vy; if (l.y < 0.15) l.y = 0.62;
+        const g = fctx.createRadialGradient(l.x * innerWidth, l.y * innerHeight, 0, l.x * innerWidth, l.y * innerHeight, l.r * 4);
+        g.addColorStop(0, "rgba(255,220,120,0.85)"); g.addColorStop(1, "rgba(255,170,50,0)");
+        fctx.fillStyle = g; fctx.beginPath(); fctx.arc(l.x * innerWidth, l.y * innerHeight, l.r * 4, 0, Math.PI * 2); fctx.fill();
       }
-      for (const sp of cardSparks) {
-        const p = 0.35 + 0.65 * Math.abs(Math.sin(now * 0.003 + sp.phase));
-        const sx = sp.rx * vw, sy = sp.ry * vh;
-        const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, 22);
-        g.addColorStop(0, `rgba(255,232,150,${(0.45 * p).toFixed(2)})`); g.addColorStop(1, "rgba(255,190,70,0)");
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, 22, 0, Math.PI * 2); ctx.fill();
-      }
-      requestAnimationFrame(drawFrame);
+      requestAnimationFrame(loopFx);
     }
-    requestAnimationFrame(drawFrame);
+    requestAnimationFrame(loopFx);
 
-    // Suriladigan o‘yinlar (yozuvsiz slotlar; xohlasangiz bgFrames ga boshqa kadrlar qo‘shing)
-    const GAMES = [
-      { id: "tqq", name: "T·Q·Q", engine: "tqq" },
-      { id: "chess", name: "Shaxmat", engine: "chess" },
-      { id: "checkers", name: "Shashka", engine: "checkers" },
-      { id: "billiard", name: "Bilyard", engine: "billiard" },
-      { id: "durak", name: "Durak", engine: "durak" },
-      { id: "domino", name: "Domino", engine: "tqq" },
-      { id: "poker", name: "Poker", engine: "durak" },
-      { id: "ludo", name: "Ludo", engine: "checkers" },
-      { id: "uno", name: "UNO", engine: "durak" },
-      { id: "dice", name: "Zar", engine: "tqq" }
-    ];
+    // Asosiy menyu hotspotlari
+    const poolScreen = document.getElementById("poolScreen");
+    const wagerView = document.getElementById("wagerView");
+    const matchView = document.getElementById("matchView");
+    const resultOverlay = document.getElementById("resultOverlay");
 
-    let selectedGame = GAMES[0];
-    const trackEl = document.getElementById("gamesTrack");
-    const dotsEl = document.getElementById("dots");
-
-    function renderTrack() {
-      trackEl.innerHTML = "";
-      GAMES.forEach((g) => {
-        const slot = document.createElement("button");
-        slot.type = "button";
-        slot.className = "game-slot" + (g.id === selectedGame.id ? " active" : "");
-        slot.setAttribute("aria-label", g.name);
-        slot.addEventListener("click", () => {
-          selectedGame = g;
-          renderTrack();
-          openGame(g);
-        });
-        trackEl.appendChild(slot);
-      });
-
-      const pages = Math.ceil(GAMES.length / 5);
-      dotsEl.innerHTML = "";
-      const curPage = Math.min(pages - 1, Math.floor((trackEl.scrollLeft || 0) / Math.max(1, trackEl.clientWidth)));
-      for (let i = 0; i < pages; i++) {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "dot" + (i === curPage ? " active" : "");
-        dot.addEventListener("click", () => {
-          trackEl.scrollTo({ left: i * trackEl.clientWidth, behavior: "smooth" });
-        });
-        dotsEl.appendChild(dot);
-      }
-    }
-    renderTrack();
-    trackEl.addEventListener("scroll", renderTrack, { passive: true });
-
-    // Modal va o‘yinlar
-    const gameModal = document.getElementById("gameModal");
-    const gameTitle = document.getElementById("gameTitle");
-    const gameBody = document.getElementById("gameBody");
-    let poolLoopId = null;
-
-    function openGame(gameObj) {
-      if (poolLoopId) { cancelAnimationFrame(poolLoopId); poolLoopId = null; }
-      gameModal.classList.add("open");
-      modalCoins.textContent = coins;
-      const eng = gameObj.engine || gameObj.id;
-      if (eng === "tqq") startTQQ(gameObj.name);
-      else if (eng === "chess") startChess(gameObj.name);
-      else if (eng === "checkers") startCheckers(gameObj.name);
-      else if (eng === "billiard") startBilliard(gameObj.name);
-      else if (eng === "durak") startDurak(gameObj.name);
-    }
-
-    document.getElementById("closeGameBtn").addEventListener("click", () => {
-      if (poolLoopId) { cancelAnimationFrame(poolLoopId); poolLoopId = null; }
-      gameModal.classList.remove("open");
-    });
-
-    function startTQQ(title = "T·Q·Q") {
-      gameTitle.textContent = title;
-      let me = 0, ai = 0;
-      const icons = ["✊", "✌️", "✋"];
-      gameBody.innerHTML = `
-        <div class="status-bar" id="tqqScore">Siz: 0 | Bot: 0</div>
-        <div class="tqq-arena"><div id="tqqMe">❓</div><div id="tqqAi">❓</div></div>
-        <div class="status-bar" id="tqqMsg">Tanlang!</div>
-        <div class="tqq-btns">
-          <button class="tqq-choice" data-i="0">✊</button>
-          <button class="tqq-choice" data-i="1">✌️</button>
-          <button class="tqq-choice" data-i="2">✋</button>
-        </div>`;
-      gameBody.querySelectorAll(".tqq-choice").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const p = Number(btn.dataset.i), b = Math.floor(Math.random() * 3);
-          document.getElementById("tqqMe").textContent = icons[p];
-          document.getElementById("tqqAi").textContent = icons[b];
-          const msg = document.getElementById("tqqMsg");
-          if (p === b) msg.textContent = "Durang!";
-          else if ((p === 0 && b === 1) || (p === 1 && b === 2) || (p === 2 && b === 0)) { me++; addCoins(10); msg.textContent = "Yutdingiz! +10 L"; }
-          else { ai++; msg.textContent = "Bot yutdi!"; }
-          document.getElementById("tqqScore").textContent = `Siz: ${me} | Bot: ${ai}`;
-        });
-      });
-    }
-
-    function startChess(title = "Shaxmat") {
-      gameTitle.textContent = title;
-      const glyph = { K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟" };
-      const init = () => [
-        ["r","n","b","q","k","b","n","r"],
-        ["p","p","p","p","p","p","p","p"],
-        Array(8).fill(null), Array(8).fill(null), Array(8).fill(null), Array(8).fill(null),
-        ["P","P","P","P","P","P","P","P"],
-        ["R","N","B","Q","K","B","N","R"]
-      ];
-      let b = init(), sel = null, turn = "w", over = false;
-      const isW = p => p && p === p.toUpperCase(), isB = p => p && p === p.toLowerCase();
-      function legalMoves(r, c, board) {
-        const p = board[r][c]; if (!p) return [];
-        const w = isW(p), res = [];
-        const add = (nr, nc) => {
-          if (nr < 0 || nr > 7 || nc < 0 || nc > 7) return false;
-          const t = board[nr][nc];
-          if (t && (w ? isW(t) : isB(t))) return false;
-          res.push([nr, nc]); return !t;
-        };
-        const slide = dirs => dirs.forEach(([dr, dc]) => { let nr = r + dr, nc = c + dc; while (add(nr, nc)) { nr += dr; nc += dc; } });
-        const t = p.toLowerCase();
-        if (t === "p") {
-          const d = w ? -1 : 1;
-          if (r + d >= 0 && r + d < 8 && !board[r + d][c]) {
-            res.push([r + d, c]);
-            if (((w && r === 6) || (!w && r === 1)) && !board[r + 2 * d][c]) res.push([r + 2 * d, c]);
-          }
-          [-1, 1].forEach(dc => {
-            const nr = r + d, nc = c + dc;
-            if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && board[nr][nc] && (w ? isB(board[nr][nc]) : isW(board[nr][nc]))) res.push([nr, nc]);
-          });
-        } else if (t === "n") [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr,dc]) => add(r+dr, c+dc));
-        else if (t === "b") slide([[-1,-1],[-1,1],[1,-1],[1,1]]);
-        else if (t === "r") slide([[-1,0],[1,0],[0,-1],[0,1]]);
-        else if (t === "q") slide([[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]]);
-        else if (t === "k") [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]].forEach(([dr,dc]) => add(r+dr, c+dc));
-        return res;
-      }
-      gameBody.innerHTML = `<div class="status-bar" id="chStatus">Sizning yurishingiz (Oq)</div><div class="board" id="chBoard"></div><button class="action-btn" id="chReset">Qayta boshlash</button>`;
-      const boardEl = document.getElementById("chBoard"), statusEl = document.getElementById("chStatus");
-      function render() {
-        boardEl.innerHTML = "";
-        const hints = sel ? legalMoves(sel[0], sel[1], b) : [];
-        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-          const sq = document.createElement("div");
-          sq.className = "sq " + ((r + c) % 2 === 0 ? "light" : "dark");
-          if (sel && sel[0] === r && sel[1] === c) sq.classList.add("selected");
-          if (hints.some(([hr, hc]) => hr === r && hc === c)) sq.classList.add("hint");
-          sq.textContent = b[r][c] ? glyph[b[r][c]] : "";
-          sq.addEventListener("click", () => onTap(r, c));
-          boardEl.appendChild(sq);
-        }
-      }
-      function onTap(r, c) {
-        if (over || turn !== "w") return;
-        if (sel) {
-          const moves = legalMoves(sel[0], sel[1], b);
-          if (moves.some(([mr, mc]) => mr === r && mc === c)) {
-            const cap = b[r][c]; b[r][c] = b[sel[0]][sel[1]]; b[sel[0]][sel[1]] = null;
-            if (b[r][c] === "P" && r === 0) b[r][c] = "Q";
-            sel = null;
-            if (cap === "k") { over = true; addCoins(50); statusEl.textContent = "Siz yutdingiz! +50 L"; render(); return; }
-            turn = "b"; statusEl.textContent = "Bot o‘ylamoqda..."; render(); setTimeout(aiMove, 450); return;
-          }
-        }
-        sel = isW(b[r][c]) ? [r, c] : null; render();
-      }
-      function aiMove() {
-        const all = [];
-        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (isB(b[r][c])) legalMoves(r, c, b).forEach(([nr, nc]) => all.push({ r, c, nr, nc, cap: b[nr][nc] ? 1 : 0 }));
-        if (!all.length) { over = true; addCoins(50); statusEl.textContent = "Siz yutdingiz! +50 L"; return; }
-        all.sort((a, z) => z.cap - a.cap || Math.random() - 0.5);
-        const m = all[0], cap = b[m.nr][m.nc];
-        b[m.nr][m.nc] = b[m.r][m.c]; b[m.r][m.c] = null;
-        if (b[m.nr][m.nc] === "p" && m.nr === 7) b[m.nr][m.nc] = "q";
-        if (cap === "K") { over = true; statusEl.textContent = "Bot yutdi!"; render(); return; }
-        turn = "w"; statusEl.textContent = "Sizning yurishingiz (Oq)"; render();
-      }
-      document.getElementById("chReset").addEventListener("click", () => { b = init(); sel = null; turn = "w"; over = false; statusEl.textContent = "Sizning yurishingiz (Oq)"; render(); });
-      render();
-    }
-
-    function startCheckers(title = "Shashka") {
-      gameTitle.textContent = title;
-      const init = () => {
-        const b = Array.from({ length: 8 }, () => Array(8).fill(null));
-        for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) if ((r + c) % 2 === 1) b[r][c] = { side: "b", king: false };
-        for (let r = 5; r < 8; r++) for (let c = 0; c < 8; c++) if ((r + c) % 2 === 1) b[r][c] = { side: "w", king: false };
-        return b;
-      };
-      let b = init(), sel = null, turn = "w", over = false;
-      function movesFor(r, c) {
-        const p = b[r][c]; if (!p) return [];
-        const dirs = p.king ? [[-1,-1],[-1,1],[1,-1],[1,1]] : p.side === "w" ? [[-1,-1],[-1,1]] : [[1,-1],[1,1]];
-        const jumps = [], steps = [];
-        dirs.forEach(([dr, dc]) => {
-          const r1 = r + dr, c1 = c + dc, r2 = r + 2 * dr, c2 = c + 2 * dc;
-          if (r2 >= 0 && r2 < 8 && c2 >= 0 && c2 < 8 && b[r1][c1] && b[r1][c1].side !== p.side && !b[r2][c2]) jumps.push({ r: r2, c: c2, cap: [r1, c1] });
-          else if (r1 >= 0 && r1 < 8 && c1 >= 0 && c1 < 8 && !b[r1][c1]) steps.push({ r: r1, c: c1, cap: null });
-        });
-        return jumps.length ? jumps : steps;
-      }
-      gameBody.innerHTML = `<div class="status-bar" id="ckStatus">Sizning yurishingiz (Oq)</div><div class="board" id="ckBoard"></div><button class="action-btn" id="ckReset">Qayta boshlash</button>`;
-      const boardEl = document.getElementById("ckBoard"), statusEl = document.getElementById("ckStatus");
-      function render() {
-        boardEl.innerHTML = "";
-        const hints = sel ? movesFor(sel[0], sel[1]) : [];
-        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-          const sq = document.createElement("div");
-          sq.className = "sq " + ((r + c) % 2 === 0 ? "light" : "dark");
-          if (sel && sel[0] === r && sel[1] === c) sq.classList.add("selected");
-          if (hints.some(h => h.r === r && h.c === c)) sq.classList.add("hint");
-          if (b[r][c]) {
-            const ch = document.createElement("div");
-            ch.className = `checker ${b[r][c].side}`;
-            ch.textContent = b[r][c].king ? "♛" : "";
-            sq.appendChild(ch);
-          }
-          sq.addEventListener("click", () => onTap(r, c));
-          boardEl.appendChild(sq);
-        }
-      }
-      function onTap(r, c) {
-        if (over || turn !== "w") return;
-        if (sel) {
-          const m = movesFor(sel[0], sel[1]).find(h => h.r === r && h.c === c);
-          if (m) {
-            b[r][c] = b[sel[0]][sel[1]]; b[sel[0]][sel[1]] = null;
-            if (m.cap) b[m.cap[0]][m.cap[1]] = null;
-            if (r === 0) b[r][c].king = true;
-            sel = null;
-            if (!b.flat().some(p => p && p.side === "b")) { over = true; addCoins(40); statusEl.textContent = "Siz yutdingiz! +40 L"; render(); return; }
-            turn = "b"; statusEl.textContent = "Bot yurmoqda..."; render(); setTimeout(aiMove, 450); return;
-          }
-        }
-        sel = b[r][c] && b[r][c].side === "w" ? [r, c] : null; render();
-      }
-      function aiMove() {
-        const all = [];
-        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (b[r][c] && b[r][c].side === "b") movesFor(r, c).forEach(m => all.push({ fr: r, fc: c, ...m }));
-        if (!all.length) { over = true; addCoins(40); statusEl.textContent = "Siz yutdingiz! +40 L"; return; }
-        all.sort((a, z) => (z.cap ? 1 : 0) - (a.cap ? 1 : 0) || Math.random() - 0.5);
-        const m = all[0];
-        b[m.r][m.c] = b[m.fr][m.fc]; b[m.fr][m.fc] = null;
-        if (m.cap) b[m.cap[0]][m.cap[1]] = null;
-        if (m.r === 7) b[m.r][m.c].king = true;
-        if (!b.flat().some(p => p && p.side === "w")) { over = true; statusEl.textContent = "Bot yutdi!"; render(); return; }
-        turn = "w"; statusEl.textContent = "Sizning yurishingiz (Oq)"; render();
-      }
-      document.getElementById("ckReset").addEventListener("click", () => { b = init(); sel = null; turn = "w"; over = false; statusEl.textContent = "Sizning yurishingiz (Oq)"; render(); });
-      render();
-    }
-
-    function startBilliard(title = "Bilyard") {
-      gameTitle.textContent = title;
-      gameBody.innerHTML = `<div class="status-bar" id="plStatus">Oq sharni tortib qo‘yib yuboring (0/6)</div><canvas id="poolCanvas" width="360" height="220"></canvas><button class="action-btn" id="plReset">Qayta boshlash</button>`;
-      const cv = document.getElementById("poolCanvas"), c = cv.getContext("2d"), statusEl = document.getElementById("plStatus");
-      let balls = [], score = 0, drag = null;
-      const pockets = [[8,8],[180,6],[352,8],[8,212],[180,214],[352,212]];
-      function reset() {
-        score = 0; statusEl.textContent = "Oq sharni tortib qo‘yib yuboring (0/6)";
-        balls = [
-          { x: 90, y: 110, vx: 0, vy: 0, color: "#fff", cue: true },
-          { x: 250, y: 110, vx: 0, vy: 0, color: "#f1c40f" },
-          { x: 268, y: 99,  vx: 0, vy: 0, color: "#e74c3c" },
-          { x: 268, y: 121, vx: 0, vy: 0, color: "#3498db" },
-          { x: 286, y: 88,  vx: 0, vy: 0, color: "#9b59b6" },
-          { x: 286, y: 110, vx: 0, vy: 0, color: "#111" },
-          { x: 286, y: 132, vx: 0, vy: 0, color: "#e67e22" }
-        ];
-      }
-      reset();
-      const getPos = e => {
-        const r = cv.getBoundingClientRect(), pt = e.touches ? e.touches[0] : e;
-        return { x: (pt.clientX - r.left) * (360 / r.width), y: (pt.clientY - r.top) * (220 / r.height) };
-      };
-      cv.addEventListener("pointerdown", e => { const cue = balls.find(b => b.cue); if (cue && Math.hypot(cue.vx, cue.vy) <= 0.2) drag = getPos(e); });
-      cv.addEventListener("pointermove", e => { if (drag) drag = getPos(e); });
-      cv.addEventListener("pointerup", () => {
-        if (!drag) return;
-        const cue = balls.find(b => b.cue);
-        if (cue) { cue.vx = (cue.x - drag.x) * 0.14; cue.vy = (cue.y - drag.y) * 0.14; }
-        drag = null;
-      });
-      document.getElementById("plReset").addEventListener("click", reset);
-      function step() {
-        c.clearRect(0, 0, 360, 220);
-        pockets.forEach(([px, py]) => { c.fillStyle = "#081c11"; c.beginPath(); c.arc(px, py, 13, 0, Math.PI * 2); c.fill(); });
-        for (let i = balls.length - 1; i >= 0; i--) {
-          const b = balls[i];
-          b.x += b.vx; b.y += b.vy; b.vx *= 0.982; b.vy *= 0.982;
-          if (Math.hypot(b.vx, b.vy) < 0.05) { b.vx = 0; b.vy = 0; }
-          if (b.x < 10 || b.x > 350) { b.vx *= -0.85; b.x = Math.max(10, Math.min(350, b.x)); }
-          if (b.y < 10 || b.y > 210) { b.vy *= -0.85; b.y = Math.max(10, Math.min(210, b.y)); }
-          if (pockets.some(([px, py]) => Math.hypot(b.x - px, b.y - py) < 13)) {
-            if (b.cue) { b.x = 90; b.y = 110; b.vx = 0; b.vy = 0; }
-            else { balls.splice(i, 1); score++; addCoins(10); statusEl.textContent = score >= 6 ? "Barcha sharlar tushdi! +60 L" : `Shar tushdi! +10 L (${score}/6)`; continue; }
-          }
-        }
-        for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
-          const a = balls[i], b = balls[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
-          if (d > 0 && d < 20) {
-            const nx = dx / d, ny = dy / d, ov = (20 - d) / 2;
-            a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
-            const dv = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
-            if (dv > 0) { a.vx -= dv * nx; a.vy -= dv * ny; b.vx += dv * nx; b.vy += dv * ny; }
-          }
-        }
-        balls.forEach(b => { c.fillStyle = b.color; c.beginPath(); c.arc(b.x, b.y, 10, 0, Math.PI * 2); c.fill(); c.strokeStyle = "rgba(0,0,0,0.4)"; c.stroke(); });
-        const cue = balls.find(b => b.cue);
-        if (drag && cue) { c.strokeStyle = "rgba(255,230,130,0.85)"; c.lineWidth = 2; c.beginPath(); c.moveTo(cue.x, cue.y); c.lineTo(drag.x, drag.y); c.stroke(); }
-        poolLoopId = requestAnimationFrame(step);
-      }
-      step();
-    }
-
-    function startDurak(title = "Durak") {
-      gameTitle.textContent = title;
-      const suits = ["♠","♥","♦","♣"], ranks = ["6","7","8","9","10","J","Q","K","A"];
-      let deck = [], hand = [], bot = [], table = [], trump = "♠", attacker = "me", msg = "Siz yurishingiz";
-      function init() {
-        deck = []; suits.forEach(s => ranks.forEach((r, i) => deck.push({ s, r, v: i })));
-        deck.sort(() => Math.random() - 0.5); trump = deck[0].s;
-        hand = deck.splice(-6); bot = deck.splice(-6); table = [];
-        attacker = "me"; msg = `Kozir: ${trump} — Siz yuring!`; render();
-      }
-      const beats = (a, d) => (a.s === d.s && d.v > a.v) || (d.s === trump && a.s !== trump);
-      function refill() { while (hand.length < 6 && deck.length) hand.push(deck.pop()); while (bot.length < 6 && deck.length) bot.push(deck.pop()); }
-      function render() {
-        const isRed = s => s === "♥" || s === "♦";
-        gameBody.innerHTML = `
-          <div class="status-bar">${msg} | Qolgan: ${deck.length}</div>
-          <div class="cards-row">${bot.map(() => `<div class="card back"></div>`).join("")}</div>
-          <div class="table-area">${table.map(c => `<div class="card ${isRed(c.s) ? "red" : ""}">${c.r}${c.s}</div>`).join("") || `<span style="opacity:.6">Stol bo‘sh</span>`}</div>
-          <div class="cards-row" id="durakHand">${hand.map((c, i) => `<div class="card ${isRed(c.s) ? "red" : ""}" data-i="${i}">${c.r}${c.s}</div>`).join("")}</div>
-          <div style="display:flex;gap:8px;"><button class="action-btn" id="dkTake">${attacker === "me" ? "Bita" : "Olaman"}</button><button class="action-btn" id="dkReset">Qayta</button></div>`;
-        document.getElementById("dkReset").addEventListener("click", init);
-        document.getElementById("dkTake").addEventListener("click", () => {
-          if (attacker === "me") { table = []; refill(); attacker = "bot"; botAttack(); }
-          else { hand.push(...table); table = []; refill(); attacker = "bot"; botAttack(); }
-        });
-        gameBody.querySelectorAll("#durakHand .card").forEach(el => {
-          el.addEventListener("click", () => {
-            const idx = Number(el.dataset.i), card = hand[idx];
-            if (attacker === "me") {
-              hand.splice(idx, 1); table.push(card);
-              const defIdx = bot.findIndex(bc => beats(card, bc));
-              if (defIdx >= 0) { table.push(bot.splice(defIdx, 1)[0]); msg = "Bot yopdi! Yana yuring yoki Bita bosing"; }
-              else { bot.push(...table); table = []; refill(); msg = "Bot oldi! Yana yuring"; }
-            } else {
-              const last = table[table.length - 1];
-              if (last && beats(last, card)) { hand.splice(idx, 1); table.push(card); table = []; refill(); attacker = "me"; msg = "Yopdingiz! Endi siz yuring"; }
-              else msg = "Bu karta yopa olmaydi!";
-            }
-            if (!hand.length && !deck.length) { addCoins(35); msg = "Siz yutdingiz! +35 L"; }
-            else if (!bot.length && !deck.length) msg = "Bot yutdi!";
-            render();
-          });
-        });
-      }
-      function botAttack() {
-        if (!bot.length) { render(); return; }
-        const c = bot.shift(); table.push(c); msg = `Bot ${c.r}${c.s} yurdi — yoping yoki Olaman bosing`; render();
-      }
-      init();
+    function openPool() {
+      poolScreen.classList.add("open");
+      matchView.classList.remove("open");
+      wagerView.style.display = "flex";
     }
 
     document.querySelectorAll(".hotspot").forEach(btn => {
       btn.addEventListener("click", () => {
         tg?.HapticFeedback?.impactOccurred("light");
-        const action = btn.dataset.action;
-        if (action === "play") { openGame(selectedGame); return; }
-        if (action === "bonus") addCoins(5);
-        if (tg?.sendData) tg.sendData(JSON.stringify({ action }));
-        const info = {
-          deposit: "DEPOZIT bo‘limi", tasks: "VAZIFALAR bo‘limi", friends: "DO‘ST BILAN o‘ynash",
-          rating: "REYTING jadvali", withdraw: "PUL YECHISH", shop: "DO‘KON", level: "DARAJA", bonus: "Kunlik BONUS: +5 L"
-        };
-        tg?.showAlert ? tg.showAlert(info[action] || action) : alert(info[action] || action);
+        const a = btn.dataset.action;
+        if (a === "pool") return openPool();
+        if (a === "bonus") { setCoins(coins + 5); tg?.showAlert?.("Kunlik bonus: +5 L"); return; }
+        tg?.showAlert?.(`${a.toUpperCase()} bo‘limi (keyingi bosqichda ulanadi)`);
       });
     });
+
+    // Tikish tanlash
+    let stake = 3;
+    document.querySelectorAll(".wager-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".wager-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        stake = Number(b.dataset.stake);
+      });
+    });
+
+    // 8-Ball fizika va qoidalar
+    const cv = document.getElementById("poolCanvas"), ctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height, R = 10.5;
+    const pockets = [
+      [14, 14], [W - 14, 14],
+      [8, H / 2], [W - 8, H / 2],
+      [14, H - 14], [W - 14, H - 14]
+    ];
+
+    const COLORS = {
+      1:"#f1c40f",2:"#2980b9",3:"#e74c3c",4:"#8e44ad",5:"#e67e22",6:"#16a085",7:"#922b21",
+      8:"#121417",9:"#f1c40f",10:"#2980b9",11:"#e74c3c",12:"#8e44ad",13:"#e67e22",14:"#16a085",15:"#922b21"
+    };
+
+    let balls = [], turn = "me", ballInHand = false;
+    let group = { me: null, ai: null };
+    let shotPocketed = [], cueScratch = false, firstHit = null;
+    let aiming = false, aimPt = null, spin = { x: 0, y: 0 };
+    let timer = 45, timerId = null, animId = null, matchEnded = false;
+
+    const powerSlider = document.getElementById("powerSlider");
+    const powerLbl = document.getElementById("powerLbl");
+    powerSlider.addEventListener("input", () => powerLbl.textContent = `${powerSlider.value}%`);
+
+    // Aylanish (Spin) nuqtasi
+    const spinBall = document.getElementById("spinBall"), spinDot = document.getElementById("spinDot");
+    spinBall.addEventListener("pointerdown", e => {
+      const r = spinBall.getBoundingClientRect();
+      const nx = Math.max(-0.7, Math.min(0.7, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+      const ny = Math.max(-0.7, Math.min(0.7, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+      spin = { x: nx, y: ny };
+      spinDot.style.left = `${50 + nx * 38}%`;
+      spinDot.style.top = `${50 + ny * 38}%`;
+    });
+    document.getElementById("spinResetBtn").addEventListener("click", () => {
+      spin = { x: 0, y: 0 }; spinDot.style.left = "50%"; spinDot.style.top = "50%";
+    });
+
+    function rackBalls() {
+      balls = [{ id: 0, x: W / 2, y: H * 0.76, vx: 0, vy: 0, in: false }];
+      const rack = [1, 9, 2, 10, 8, 3, 11, 4, 12, 5, 13, 6, 14, 7, 15];
+      let idx = 0;
+      const startY = H * 0.28;
+      for (let row = 0; row < 5; row++) {
+        const y = startY - row * (R * 1.76);
+        const startX = W / 2 - row * (R * 1.05);
+        for (let col = 0; col <= row; col++) {
+          balls.push({ id: rack[idx++], x: startX + col * (R * 2.1), y, vx: 0, vy: 0, in: false });
+        }
+      }
+      group = { me: null, ai: null };
+      turn = "me"; ballInHand = false; matchEnded = false;
+      updateHud("Oq sharni nishonga oling va qo‘yib yuboring");
+    }
+
+    function updateHud(msg) {
+      document.getElementById("cardMe").classList.toggle("turn", turn === "me");
+      document.getElementById("cardAi").classList.toggle("turn", turn === "ai");
+      document.getElementById("subMe").textContent = group.me ? (group.me === "solid" ? "Yaxlit (1-7)" : "Yo‘l-yo‘l (9-15)") : "Stol ochiq";
+      document.getElementById("subAi").textContent = group.ai ? (group.ai === "solid" ? "Yaxlit (1-7)" : "Yo‘l-yo‘l (9-15)") : "Stol ochiq";
+      document.getElementById("potBadge").textContent = `+${Math.round(stake * 1.8)} L`;
+      document.getElementById("statusLine").textContent = msg;
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      timer = 45;
+      timerId = setInterval(() => {
+        if (matchEnded) return;
+        timer--;
+        const fmt = `0:${String(Math.max(0, timer)).padStart(2, "0")}`;
+        document.getElementById("timeMe").textContent = turn === "me" ? fmt : "0:45";
+        document.getElementById("timeAi").textContent = turn === "ai" ? fmt : "0:45";
+        if (timer <= 0) {
+          turn = turn === "me" ? "ai" : "me";
+          ballInHand = turn === "me";
+          updateHud(turn === "ai" ? "Vaqt tugadi — Raqib navbati" : "Vaqt tugadi — Qo‘lda shar (siz)");
+          timer = 45;
+          if (turn === "ai") setTimeout(aiShot, 650);
+        }
+      }, 1000);
+    }
+
+    function finishMatch(outcome, reason) {
+      if (matchEnded) return;
+      matchEnded = true;
+      clearInterval(timerId);
+      const trophy = document.getElementById("resTrophy");
+      const title = document.getElementById("resTitle");
+      const sub = document.getElementById("resSub");
+      const reward = document.getElementById("resReward");
+      sub.textContent = reason;
+
+      if (outcome === "win") {
+        const winAmt = Math.round(stake * 1.8);
+        setCoins(coins + winAmt);
+        trophy.textContent = "🏆"; title.textContent = "G‘ALABA";
+        reward.style.color = "#38f2a6"; reward.textContent = `+${winAmt} L YUTDINGIZ`;
+      } else if (outcome === "draw") {
+        setCoins(coins + stake);
+        trophy.textContent = "🤝"; title.textContent = "DURANG";
+        reward.style.color = "#ffe394"; reward.textContent = `${stake} L QAYTARILDI`;
+      } else {
+        trophy.textContent = "💔"; title.textContent = "MAG‘LUBIYAT";
+        reward.style.color = "#ff7675"; reward.textContent = `-${stake} L`;
+      }
+      resultOverlay.classList.add("open");
+    }
+
+    function startMatch() {
+      if (coins < stake) {
+        tg?.showAlert?.("Balansda yetarli L tanga yo‘q!");
+        return;
+      }
+      setCoins(coins - stake);
+      wagerView.style.display = "none";
+      matchView.classList.add("open");
+      resultOverlay.classList.remove("open");
+      rackBalls();
+      startTimer();
+      if (!animId) stepPhysics();
+    }
+
+    document.getElementById("startMatchBtn").addEventListener("click", startMatch);
+    document.getElementById("playAgainBtn").addEventListener("click", () => {
+      resultOverlay.classList.remove("open");
+      startMatch();
+    });
+    document.getElementById("goMenuBtn").addEventListener("click", () => {
+      resultOverlay.classList.remove("open");
+      poolScreen.classList.remove("open");
+    });
+    document.getElementById("poolBackBtn").addEventListener("click", () => {
+      clearInterval(timerId);
+      poolScreen.classList.remove("open");
+    });
+    document.getElementById("surrenderBtn").addEventListener("click", () => {
+      finishMatch("lose", "Siz o‘yindan taslim bo‘ldingiz");
+    });
+    document.getElementById("emojiBtn").addEventListener("click", () => {
+      updateHud("Siz: 😄 Omad!");
+    });
+
+    function ballsMoving() {
+      return balls.some(b => !b.in && (Math.abs(b.vx) > 0.08 || Math.abs(b.vy) > 0.08));
+    }
+
+    function getCanvasPt(e) {
+      const r = cv.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height) };
+    }
+
+    cv.addEventListener("pointerdown", e => {
+      if (turn !== "me" || ballsMoving() || matchEnded) return;
+      const pt = getCanvasPt(e);
+      const cue = balls[0];
+      if (ballInHand) {
+        cue.in = false;
+        cue.x = Math.max(R + 12, Math.min(W - R - 12, pt.x));
+        cue.y = Math.max(H * 0.55, Math.min(H - R - 12, pt.y));
+        ballInHand = false;
+        updateHud("Endi nishonga oling va qo‘yib yuboring");
+        return;
+      }
+      aiming = true; aimPt = pt;
+    });
+
+    cv.addEventListener("pointermove", e => { if (aiming) aimPt = getCanvasPt(e); });
+
+    cv.addEventListener("pointerup", () => {
+      if (!aiming || !aimPt) return;
+      const cue = balls[0];
+      const dx = cue.x - aimPt.x, dy = cue.y - aimPt.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const spd = (Number(powerSlider.value) / 100) * 16.5;
+      cue.vx = (dx / len) * spd + spin.x * 2.2;
+      cue.vy = (dy / len) * spd + spin.y * 2.2;
+      shotPocketed = []; cueScratch = false; firstHit = null;
+      aiming = false; aimPt = null;
+      updateHud("Sharlar harakatda...");
+    });
+
+    function aiShot() {
+      if (matchEnded || turn !== "ai") return;
+      const cue = balls[0];
+      if (cue.in) { cue.in = false; cue.x = W / 2; cue.y = H * 0.72; }
+      const myGroup = group.ai;
+      let targets = balls.filter(b => !b.in && b.id !== 0 && b.id !== 8 && (!myGroup || (myGroup === "solid" ? b.id < 8 : b.id > 8)));
+      if (!targets.length) targets = balls.filter(b => !b.in && b.id === 8);
+      const target = targets[Math.floor(Math.random() * targets.length)] || balls[1];
+      const pocket = pockets[Math.floor(Math.random() * pockets.length)];
+      const aimX = target.x - (pocket.x - target.x) * 0.12;
+      const aimY = target.y - (pocket.y - target.y) * 0.12;
+      const dx = aimX - cue.x, dy = aimY - cue.y, d = Math.hypot(dx, dy) || 1;
+      const spd = 10 + Math.random() * 5;
+      cue.vx = (dx / d) * spd; cue.vy = (dy / d) * spd;
+      shotPocketed = []; cueScratch = false; firstHit = null;
+      updateHud("Raqib zarba berdi...");
+    }
+
+    let wasMoving = false;
+    function stepPhysics() {
+      const moving = ballsMoving();
+      if (moving) {
+        wasMoving = true;
+        for (const b of balls) {
+          if (b.in) continue;
+          b.x += b.vx; b.y += b.vy;
+          b.vx *= 0.986; b.vy *= 0.986;
+          if (Math.hypot(b.vx, b.vy) < 0.08) { b.vx = 0; b.vy = 0; }
+          if (b.x < R + 8) { b.vx = Math.abs(b.vx) * 0.86; b.x = R + 8; }
+          if (b.x > W - R - 8) { b.vx = -Math.abs(b.vx) * 0.86; b.x = W - R - 8; }
+          if (b.y < R + 8) { b.vy = Math.abs(b.vy) * 0.86; b.y = R + 8; }
+          if (b.y > H - R - 8) { b.vy = -Math.abs(b.vy) * 0.86; b.y = H - R - 8; }
+
+          for (const [px, py] of pockets) {
+            if (Math.hypot(b.x - px, b.y - py) < R + 8) {
+              b.in = true; b.vx = 0; b.vy = 0;
+              shotPocketed.push(b.id);
+              if (b.id === 0) cueScratch = true;
+            }
+          }
+        }
+        for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+          const a = balls[i], b = balls[j];
+          if (a.in || b.in) continue;
+          const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+          if (d > 0 && d < R * 2) {
+            if (firstHit === null && (a.id === 0 || b.id === 0)) firstHit = a.id === 0 ? b.id : a.id;
+            const nx = dx / d, ny = dy / d, ov = (R * 2 - d) / 2;
+            a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
+            const dv = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+            if (dv > 0) { a.vx -= dv * nx; a.vy -= dv * ny; b.vx += dv * nx; b.vy += dv * ny; }
+          }
+        }
+      } else if (wasMoving && !matchEnded) {
+        wasMoving = false;
+        evaluateTurn();
+      }
+      renderTable();
+      animId = requestAnimationFrame(stepPhysics);
+    }
+
+    function evaluateTurn() {
+      const shooter = turn;
+      const eightPocketed = shotPocketed.includes(8);
+      const nonCue = shotPocketed.filter(id => id !== 0 && id !== 8);
+
+      // Guruhni belgilash
+      if (!group.me && !group.ai && nonCue.length && !cueScratch) {
+        const g = nonCue[0] < 8 ? "solid" : "striped";
+        group[shooter] = g;
+        group[shooter === "me" ? "ai" : "me"] = g === "solid" ? "striped" : "solid";
+      }
+
+      // 8-shar tekshiruvi
+      if (eightPocketed) {
+        const rem = balls.filter(b => !b.in && b.id !== 0 && b.id !== 8 && (group[shooter] === "solid" ? b.id < 8 : b.id > 8));
+        if (cueScratch || rem.length > 0) {
+          finishMatch(shooter === "me" ? "lose" : "win",
+            shooter === "me" ? "8-sharni foul bilan tushirdingiz" : "Raqib 8-sharni foul bilan tushirdi");
+        } else {
+          finishMatch(shooter === "me" ? "win" : "lose",
+            shooter === "me" ? "8-shar to‘g‘ri tushirildi!" : "Raqib 8-sharni tushirdi");
+        }
+        return;
+      }
+
+      // Foul / davom etish
+      const foul = cueScratch || firstHit === null;
+      if (cueScratch) {
+        const cue = balls[0]; cue.in = false; cue.vx = 0; cue.vy = 0;
+        cue.x = W / 2; cue.y = H * 0.75;
+      }
+
+      const keepTurn = !foul && nonCue.length > 0;
+      if (!keepTurn) {
+        turn = shooter === "me" ? "ai" : "me";
+        ballInHand = foul && turn === "me";
+      }
+      timer = 45;
+      updateHud(
+        foul
+          ? (turn === "me" ? "Foul! Qo‘lda shar — sizning navbatingiz" : "Foul! Raqib navbati")
+          : (turn === "me" ? "Sizning navbatingiz" : "Raqib o‘ylamoqda...")
+      );
+      if (turn === "ai") setTimeout(aiShot, 650);
+    }
+
+    function renderTable() {
+      ctx.clearRect(0, 0, W, H);
+      // Chiziq
+      ctx.strokeStyle = "rgba(255,255,255,0.14)";
+      ctx.beginPath(); ctx.moveTo(10, H * 0.72); ctx.lineTo(W - 10, H * 0.72); ctx.stroke();
+
+      // Lunkalar
+      for (const [px, py] of pockets) {
+        ctx.fillStyle = "#06110b";
+        ctx.beginPath(); ctx.arc(px, py, R + 7, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Sharlar
+      for (const b of balls) {
+        if (b.in) continue;
+        ctx.save();
+        ctx.beginPath(); ctx.arc(b.x, b.y, R, 0, Math.PI * 2);
+        if (b.id === 0) {
+          ctx.fillStyle = "#f9fbfa";
+        } else if (b.id <= 8) {
+          ctx.fillStyle = COLORS[b.id];
+        } else {
+          ctx.fillStyle = "#f5f5f5";
+          ctx.fill();
+          ctx.fillStyle = COLORS[b.id];
+          ctx.fillRect(b.x - R, b.y - R * 0.55, R * 2, R * 1.1);
+        }
+        ctx.fill();
+        ctx.clip();
+        if (b.id > 0) {
+          ctx.fillStyle = "#fff";
+          ctx.beginPath(); ctx.arc(b.x, b.y, R * 0.46, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#111";
+          ctx.font = "bold 9px sans-serif";
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(String(b.id), b.x, b.y + 0.5);
+        }
+        ctx.restore();
+      }
+
+      // Kiy chizig‘i
+      const cue = balls[0];
+      if (aiming && aimPt && !cue.in) {
+        ctx.strokeStyle = "#ffe599"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(cue.x, cue.y); ctx.lineTo(aimPt.x, aimPt.y); ctx.stroke();
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = "rgba(255,255,255,0.55)";
+        ctx.beginPath(); ctx.moveTo(cue.x, cue.y); ctx.lineTo(cue.x + (cue.x - aimPt.x) * 1.8, cue.y + (cue.y - aimPt.y) * 1.8); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
   </script>
 </body>
 </html>
