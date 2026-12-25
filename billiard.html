@@ -9,21 +9,21 @@
     :root {
       --gold: #f6c85f;
       --soft: rgba(246, 200, 95, 0.45);
-      --bg: #0a0f0c;
+      --bg: #0c1016;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      background: radial-gradient(circle at 50% 10%, #1d3126, var(--bg) 75%);
+      background: radial-gradient(circle at 50% 0%, #243147, var(--bg) 75%);
       color: #fff; font-family: system-ui, -apple-system, sans-serif;
     }
     .app { max-width: 460px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; }
     .top {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 12px; border-bottom: 1px solid var(--soft); background: rgba(8,12,10,0.96);
+      padding: 9px 12px; border-bottom: 1px solid var(--soft); background: rgba(10,14,20,0.96);
     }
     .icon-btn {
-      width: 36px; height: 36px; border-radius: 10px;
+      width: 34px; height: 34px; border-radius: 10px;
       border: 1px solid var(--soft); background: rgba(246,200,95,0.14);
       color: var(--gold); font-size: 20px; font-weight: 800; cursor: pointer;
     }
@@ -48,31 +48,44 @@
       width: 100%; max-width: 300px; padding: 13px; border: none; border-radius: 14px;
       font-weight: 900; color: #211402; background: linear-gradient(180deg, #ffe79e, #d38d1e); cursor: pointer;
     }
-    .match { flex: 1; display: none; flex-direction: column; gap: 8px; padding: 8px 10px 10px; min-height: 0; }
+    .match { flex: 1; display: none; flex-direction: column; gap: 7px; padding: 7px 10px 9px; min-height: 0; }
     .match.open { display: flex; }
     .hud { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; }
     .pbox {
-      padding: 7px 9px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(18,26,22,0.94); display: flex; justify-content: space-between; align-items: center; font-size: 12px;
+      padding: 6px 8px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.16);
+      background: linear-gradient(180deg, #252f42, #151b26);
+      display: flex; flex-direction: column; gap: 4px; font-size: 11px;
     }
-    .pbox.turn { border-color: var(--gold); box-shadow: 0 0 10px rgba(246,200,95,0.32); }
+    .pbox.turn { border-color: var(--gold); box-shadow: 0 0 10px rgba(246,200,95,0.35); }
+    .prow { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .dots { display: flex; gap: 3px; }
+    .sdot {
+      width: 9px; height: 9px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(0,0,0,0.35);
+    }
+    .sdot.done { background: var(--gold); border-color: #fff3c4; }
     .pot {
       padding: 5px 8px; border-radius: 10px; border: 1px solid var(--soft);
       background: rgba(246,200,95,0.16); color: var(--gold); font-weight: 900; font-size: 12px;
     }
-    .arena { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 0; }
+    .arena { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 0; }
     #poolCanvas {
-      height: 100%; max-height: 560px; aspect-ratio: 1 / 1.9; max-width: calc(100% - 62px);
-      border-radius: 26px; border: 10px solid #6b3818; outline: 2px solid rgba(246,200,95,0.45);
-      box-shadow: inset 0 0 0 3px #9c5b2d, inset 0 0 22px rgba(0,0,0,0.58), 0 14px 30px rgba(0,0,0,0.65);
+      height: 100%; max-height: 575px; aspect-ratio: 1 / 1.9; max-width: calc(100% - 56px);
+      border-radius: 26px;
+      border: 9px solid #8d96a5;
+      outline: 2px solid rgba(255,255,255,0.22);
+      box-shadow:
+        inset 0 0 0 6px #6b3c1e,
+        inset 0 0 24px rgba(0,0,0,0.65),
+        0 14px 30px rgba(0,0,0,0.7);
       touch-action: none;
     }
     .side {
-      width: 54px; height: 100%; max-height: 560px;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 0;
+      width: 48px; height: 100%; max-height: 575px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6px 0;
     }
     .spin {
-      width: 42px; height: 42px; border-radius: 50%;
+      width: 40px; height: 40px; border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #ffffff, #cfd6d2);
       border: 2px solid var(--soft); position: relative; cursor: pointer;
     }
@@ -80,12 +93,12 @@
       width: 10px; height: 10px; border-radius: 50%; background: #d63031;
       position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
     }
-    .slider { writing-mode: vertical-lr; direction: rtl; height: 165px; accent-color: var(--gold); cursor: pointer; }
+    .slider { writing-mode: vertical-lr; direction: rtl; height: 170px; accent-color: var(--gold); cursor: pointer; }
     .status { text-align: center; font-size: 12px; color: #f7e9bc; min-height: 18px; }
     .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
     .dark-btn {
       padding: 9px 6px; border-radius: 11px; border: 1px solid var(--soft);
-      background: #18201c; color: #f5e9c6; font-weight: 800; font-size: 12px; cursor: pointer;
+      background: #18202c; color: #f5e9c6; font-weight: 800; font-size: 12px; cursor: pointer;
     }
     .modal {
       position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
@@ -125,13 +138,13 @@
     <div class="match" id="matchView">
       <div class="hud">
         <div class="pbox turn" id="meBox">
-          <div><b>Siz</b><div id="meGrp" style="font-size:10px;color:#aebbb2">Stol ochiq</div></div>
-          <b id="tMe">0:45</b>
+          <div class="prow"><b>Siz</b><b id="tMe">0:45</b></div>
+          <div class="prow"><span id="meGrp" style="font-size:10px;color:#aebbb2">Ochiq</span><div class="dots" id="meDots"></div></div>
         </div>
         <div class="pot" id="potVal">+5 L</div>
         <div class="pbox" id="aiBox">
-          <div><b>AI</b><div id="aiGrp" style="font-size:10px;color:#aebbb2">Stol ochiq</div></div>
-          <b id="tAi">0:45</b>
+          <div class="prow"><b>AI</b><b id="tAi">0:45</b></div>
+          <div class="prow"><span id="aiGrp" style="font-size:10px;color:#aebbb2">Ochiq</span><div class="dots" id="aiDots"></div></div>
         </div>
       </div>
 
@@ -171,7 +184,7 @@
     const tg = window.Telegram?.WebApp;
     tg?.ready(); tg?.expand();
 
-    // Tiniq "qars-qars" Web Audio sintezi
+    // Realistik fenolik bilyard ovozi (Web Audio multi-layer)
     let soundOn = true, audioCtx = null, lastClack = 0;
     async function ensureAudio() {
       if (!soundOn) return null;
@@ -179,54 +192,94 @@
       if (audioCtx.state === "suspended") await audioCtx.resume();
       return audioCtx;
     }
+
     function playClack(intensity = 1, kind = "ball") {
       if (!soundOn) return;
       const nowMs = performance.now();
-      if (nowMs - lastClack < 24) return;
+      const minGap = kind === "pocket" ? 70 : 22;
+      if (nowMs - lastClack < minGap) return;
       lastClack = nowMs;
+
       ensureAudio().then(ctx => {
         if (!ctx) return;
         const t = ctx.currentTime;
-        const amp = Math.min(0.55, Math.max(0.12, intensity * 0.45));
+        const v = Math.max(0.06, Math.min(1.25, intensity));
 
-        const dur = kind === "pocket" ? 0.14 : 0.036;
-        const len = Math.floor(ctx.sampleRate * dur);
-        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-        const ch = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) {
-          ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * (kind === "pocket" ? 0.45 : 0.2)));
+        const makeImpulse = (dur, decay) => {
+          const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            const env = Math.pow(1 - i / len, decay);
+            ch[i] = (Math.random() * 2 - 1) * env;
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          return src;
+        };
+
+        if (kind === "pocket") {
+          [0, 0.085].forEach((offset, idx) => {
+            const start = t + offset;
+            const n = makeImpulse(0.06, 2.4);
+            const lp = ctx.createBiquadFilter();
+            lp.type = "lowpass";
+            lp.frequency.setValueAtTime(idx === 0 ? 520 : 340, start);
+            const g = ctx.createGain();
+            const vol = (idx === 0 ? 0.34 : 0.22) * Math.min(1.1, v);
+            g.gain.setValueAtTime(0.001, start);
+            g.gain.linearRampToValueAtTime(vol, start + 0.005);
+            g.gain.exponentialRampToValueAtTime(0.001, start + 0.065);
+            n.connect(lp); lp.connect(g); g.connect(ctx.destination);
+            n.start(start);
+          });
+          return;
         }
-        const noise = ctx.createBufferSource();
-        noise.buffer = buf;
 
-        const filter = ctx.createBiquadFilter();
-        filter.type = kind === "pocket" ? "lowpass" : "bandpass";
-        filter.frequency.setValueAtTime(
-          kind === "pocket" ? 420 : (kind === "rail" ? 1150 : 1950 + Math.random() * 700),
-          t
-        );
-        filter.Q.value = kind === "pocket" ? 1.2 : 3.4;
+        const isCue = kind === "cue";
+        const isRail = kind === "rail";
 
-        const nGain = ctx.createGain();
-        nGain.gain.setValueAtTime(amp, t);
-        nGain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        const clickDur = isCue ? 0.014 : (isRail ? 0.022 : 0.012);
+        const clickSrc = makeImpulse(clickDur, isRail ? 1.8 : 3.6);
+        const bp = ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        const baseFreq = isCue ? 1850 : (isRail ? 920 : 2650 + Math.random() * 650);
+        bp.frequency.setValueAtTime(baseFreq * (0.9 + Math.min(0.35, v * 0.2)), t);
+        bp.Q.value = isRail ? 1.6 : 4.2;
 
-        noise.connect(filter); filter.connect(nGain); nGain.connect(ctx.destination);
-        noise.start(t);
+        const cGain = ctx.createGain();
+        const cVol = (isCue ? 0.42 : (isRail ? 0.26 : 0.58)) * Math.min(1.2, v);
+        cGain.gain.setValueAtTime(0.001, t);
+        cGain.gain.linearRampToValueAtTime(cVol, t + 0.0015);
+        cGain.gain.exponentialRampToValueAtTime(0.001, t + clickDur + 0.012);
 
-        const osc = ctx.createOscillator();
+        clickSrc.connect(bp); bp.connect(cGain); cGain.connect(ctx.destination);
+        clickSrc.start(t);
+
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
         const oGain = ctx.createGain();
-        osc.type = kind === "pocket" ? "sine" : "triangle";
-        const fStart = kind === "pocket" ? 260 : (kind === "rail" ? 440 : 880 + Math.random() * 240);
-        const fEnd = kind === "pocket" ? 85 : 170;
-        osc.frequency.setValueAtTime(fStart, t);
-        osc.frequency.exponentialRampToValueAtTime(fEnd, t + dur * 1.15);
-        oGain.gain.setValueAtTime(amp * 0.65, t);
-        oGain.gain.exponentialRampToValueAtTime(0.001, t + dur * 1.2);
-        osc.connect(oGain); oGain.connect(ctx.destination);
-        osc.start(t); osc.stop(t + dur * 1.25);
+        osc1.type = "triangle";
+        osc2.type = "sine";
+
+        const f1 = isCue ? 520 : (isRail ? 240 : 1180 + Math.random() * 260);
+        const f2 = isCue ? 980 : (isRail ? 410 : 2350 + Math.random() * 420);
+        osc1.frequency.setValueAtTime(f1, t);
+        osc1.frequency.exponentialRampToValueAtTime(f1 * 0.36, t + 0.032);
+        osc2.frequency.setValueAtTime(f2, t);
+        osc2.frequency.exponentialRampToValueAtTime(f2 * 0.55, t + 0.018);
+
+        const oVol = (isRail ? 0.18 : 0.22) * Math.min(1.15, v);
+        oGain.gain.setValueAtTime(0.001, t);
+        oGain.gain.linearRampToValueAtTime(oVol, t + 0.0015);
+        oGain.gain.exponentialRampToValueAtTime(0.001, t + (isRail ? 0.055 : 0.032));
+
+        osc1.connect(oGain); osc2.connect(oGain); oGain.connect(ctx.destination);
+        osc1.start(t); osc2.start(t);
+        osc1.stop(t + 0.06); osc2.stop(t + 0.04);
       }).catch(() => {});
     }
+
     function playEndJingle(win) {
       if (!soundOn) return;
       ensureAudio().then(ctx => {
@@ -236,10 +289,8 @@
           const t = ctx.currentTime + idx * 0.08;
           const o = ctx.createOscillator(), g = ctx.createGain();
           o.type = "triangle"; o.frequency.value = f;
-          g.gain.setValueAtTime(0.14, t);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
-          o.connect(g); g.connect(ctx.destination);
-          o.start(t); o.stop(t + 0.24);
+          g.gain.setValueAtTime(0.14, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.24);
         });
       }).catch(() => {});
     }
@@ -277,15 +328,12 @@
     let aiming = false, aimPt = null, spin = { x: 0, y: 0 }, timer = 45, timerId = null;
     const balls = [];
 
-    const power = document.getElementById("power");
-    const pwrTxt = document.getElementById("pwrTxt");
+    const power = document.getElementById("power"), pwrTxt = document.getElementById("pwrTxt");
     power.addEventListener("input", () => pwrTxt.textContent = `${power.value}%`);
 
     document.querySelectorAll(".wbtn").forEach(b => b.addEventListener("click", () => {
       document.querySelectorAll(".wbtn").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      stake = Number(b.dataset.s);
-      ensureAudio();
+      b.classList.add("active"); stake = Number(b.dataset.s); ensureAudio();
     }));
 
     const spinEl = document.getElementById("spin"), dotEl = document.getElementById("dot");
@@ -296,14 +344,24 @@
       spin.y = Math.max(-0.7, Math.min(0.7, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
       dotEl.style.left = `${50 + spin.x * 38}%`; dotEl.style.top = `${50 + spin.y * 38}%`;
     });
-    document.getElementById("resetSpin").addEventListener("click", () => {
-      spin = { x: 0, y: 0 }; dotEl.style.left = "50%"; dotEl.style.top = "50%";
-    });
+    document.getElementById("resetSpin").addEventListener("click", () => { spin = { x: 0, y: 0 }; dotEl.style.left = "50%"; dotEl.style.top = "50%"; });
     document.getElementById("muteBtn").addEventListener("click", e => {
-      soundOn = !soundOn;
-      e.currentTarget.textContent = soundOn ? "🔊 Ovoz" : "🔇 Jim";
+      soundOn = !soundOn; e.currentTarget.textContent = soundOn ? "🔊 Ovoz" : "🔇 Jim";
       if (soundOn) playClack(0.7, "ball");
     });
+
+    function renderDots(elId, grp) {
+      const el = document.getElementById(elId);
+      el.innerHTML = "";
+      if (!grp) return;
+      const ids = grp === "solid" ? [1,2,3,4,5,6,7] : [9,10,11,12,13,14,15];
+      ids.forEach(id => {
+        const b = balls.find(x => x.id === id);
+        const d = document.createElement("span");
+        d.className = "sdot" + (b?.in ? " done" : "");
+        el.appendChild(d);
+      });
+    }
 
     function rack() {
       balls.length = 0;
@@ -324,8 +382,10 @@
     function hud(msg) {
       document.getElementById("meBox").classList.toggle("turn", turn === "me");
       document.getElementById("aiBox").classList.toggle("turn", turn === "ai");
-      document.getElementById("meGrp").textContent = group.me ? (group.me === "solid" ? "Yaxlit 1-7" : "Yo‘l-yo‘l 9-15") : "Stol ochiq";
-      document.getElementById("aiGrp").textContent = group.ai ? (group.ai === "solid" ? "Yaxlit 1-7" : "Yo‘l-yo‘l 9-15") : "Stol ochiq";
+      document.getElementById("meGrp").textContent = group.me ? (group.me === "solid" ? "Yaxlit" : "Yo‘l-yo‘l") : "Ochiq";
+      document.getElementById("aiGrp").textContent = group.ai ? (group.ai === "solid" ? "Yaxlit" : "Yo‘l-yo‘l") : "Ochiq";
+      renderDots("meDots", group.me);
+      renderDots("aiDots", group.ai);
       document.getElementById("potVal").textContent = `+${Math.round(stake * 1.8)} L`;
       document.getElementById("status").textContent = msg;
     }
@@ -369,8 +429,7 @@
       document.getElementById("wagerView").style.display = "none";
       document.getElementById("matchView").classList.add("open");
       document.getElementById("modal").classList.remove("open");
-      rack(); startTimer();
-      requestAnimationFrame(resizeCanvas);
+      rack(); startTimer(); requestAnimationFrame(resizeCanvas);
     }
 
     document.getElementById("startBtn").addEventListener("click", startMatch);
@@ -403,11 +462,10 @@
       const cue = balls[0], dx = cue.x - aimPt.x, dy = cue.y - aimPt.y, d = Math.hypot(dx, dy) || 1;
       const pRatio = Number(power.value) / 100;
       const spd = pRatio * 28;
-      cue.vx = (dx / d) * spd + spin.x * 3.2;
-      cue.vy = (dy / d) * spd + spin.y * 3.2;
+      cue.vx = (dx / d) * spd + spin.x * 3.2; cue.vy = (dy / d) * spd + spin.y * 3.2;
       pocketed = []; scratch = false; firstHit = null; railHits = 0; shotAnim = 1;
       aiming = false; aimPt = null;
-      playClack(Math.max(0.55, pRatio), "rail");
+      playClack(Math.max(0.55, pRatio), "cue");
       tg?.HapticFeedback?.impactOccurred("heavy");
     });
 
@@ -422,7 +480,26 @@
       const spd = 16 + Math.random() * 9;
       cue.vx = (dx / d) * spd; cue.vy = (dy / d) * spd;
       pocketed = []; scratch = false; firstHit = null; railHits = 0; shotAnim = 1;
-      playClack(0.7, "rail");
+      playClack(0.7, "cue");
+    }
+
+    function findGhostHit(cue, nx, ny) {
+      let best = null;
+      for (const b of balls) {
+        if (b.in || !b.id) continue;
+        const ox = b.x - cue.x, oy = b.y - cue.y;
+        const proj = ox * nx + oy * ny;
+        if (proj <= 0) continue;
+        const perp2 = ox * ox + oy * oy - proj * proj;
+        const minDist = R * 2;
+        if (perp2 < minDist * minDist) {
+          const t = proj - Math.sqrt(minDist * minDist - perp2);
+          if (t > 0 && (!best || t < best.t)) {
+            best = { t, gx: cue.x + nx * t, gy: cue.y + ny * t, ball: b };
+          }
+        }
+      }
+      return best;
     }
 
     function step() {
@@ -484,8 +561,7 @@
           return;
         }
 
-        let foul = scratch || firstHit === null;
-        let foulWhy = "Foul!";
+        let foul = scratch || firstHit === null, foulWhy = "Foul!";
         if (scratch) foulWhy = "Oq shar lunkaga tushdi (Foul)";
         else if (firstHit === null) foulWhy = "Birorta sharga tegilmadi (Foul)";
         else if (isBreak && railHits < 4 && !nonCue.length) { foul = true; foulWhy = "Break foul: kamida 4 bort kerak"; }
@@ -505,16 +581,14 @@
         if (turn === "ai") setTimeout(aiShot, 650);
       }
 
-      // Tiniq chizish
       const sx = (cv.width || W) / W, sy = (cv.height || H) / H;
-      pctx.save();
-      pctx.scale(sx, sy);
+      pctx.save(); pctx.scale(sx, sy);
 
       const felt = pctx.createRadialGradient(W * 0.5, H * 0.45, 16, W * 0.5, H * 0.5, H * 0.72);
       felt.addColorStop(0, "#2ec476"); felt.addColorStop(0.55, "#198c52"); felt.addColorStop(1, "#0e5c35");
       pctx.fillStyle = felt; pctx.fillRect(0, 0, W, H);
 
-      pctx.fillStyle = "rgba(255, 236, 170, 0.85)";
+      pctx.fillStyle = "rgba(255, 240, 190, 0.9)";
       [0.25, 0.5, 0.75].forEach(t => {
         pctx.beginPath(); pctx.arc(W * t, 5, 2.2, 0, Math.PI * 2); pctx.fill();
         pctx.beginPath(); pctx.arc(W * t, H - 5, 2.2, 0, Math.PI * 2); pctx.fill();
@@ -524,20 +598,56 @@
         pctx.beginPath(); pctx.arc(W - 5, H * t, 2.2, 0, Math.PI * 2); pctx.fill();
       });
 
-      pctx.strokeStyle = "rgba(255, 245, 200, 0.22)";
-      pctx.lineWidth = 1.2;
+      pctx.strokeStyle = "rgba(255, 245, 200, 0.22)"; pctx.lineWidth = 1.2;
       pctx.strokeRect(10, 10, W - 20, H - 20);
       pctx.beginPath(); pctx.moveTo(16, H * 0.72); pctx.lineTo(W - 16, H * 0.72); pctx.stroke();
 
       for (const [px, py] of pockets) {
+        pctx.fillStyle = "#9aa4b2";
+        pctx.beginPath(); pctx.arc(px, py, R + 9.2, 0, Math.PI * 2); pctx.fill();
         pctx.fillStyle = "#040b07";
-        pctx.beginPath(); pctx.arc(px, py, R + 7.5, 0, Math.PI * 2); pctx.fill();
-        pctx.strokeStyle = "rgba(246, 200, 95, 0.35)"; pctx.lineWidth = 1.2; pctx.stroke();
+        pctx.beginPath(); pctx.arc(px, py, R + 7.2, 0, Math.PI * 2); pctx.fill();
       }
+
+      const cue = balls[0];
+      if (aiming && aimPt && !cue.in) {
+        const dx = cue.x - aimPt.x, dy = cue.y - aimPt.y, d = Math.hypot(dx, dy) || 1, nx = dx / d, ny = dy / d;
+        const hit = findGhostHit(cue, nx, ny);
+        const endDist = hit ? hit.t : 175;
+
+        pctx.strokeStyle = "rgba(255,255,255,0.65)"; pctx.lineWidth = 1.6;
+        pctx.beginPath(); pctx.moveTo(cue.x, cue.y); pctx.lineTo(cue.x + nx * endDist, cue.y + ny * endDist); pctx.stroke();
+
+        const ang = Math.atan2(ny, nx);
+        for (let dist = 28; dist < endDist - 6; dist += 20) {
+          const cx = cue.x + nx * dist, cy = cue.y + ny * dist;
+          pctx.save(); pctx.translate(cx, cy); pctx.rotate(ang);
+          pctx.strokeStyle = "rgba(255,255,255,0.88)"; pctx.lineWidth = 1.6;
+          pctx.beginPath(); pctx.moveTo(-4, -3.5); pctx.lineTo(2, 0); pctx.lineTo(-4, 3.5); pctx.stroke();
+          pctx.restore();
+        }
+
+        if (hit) {
+          pctx.strokeStyle = "rgba(255,255,255,0.9)"; pctx.lineWidth = 1.6;
+          pctx.beginPath(); pctx.arc(hit.gx, hit.gy, R, 0, Math.PI * 2); pctx.stroke();
+          const tx = hit.ball.x - hit.gx, ty = hit.ball.y - hit.gy, td = Math.hypot(tx, ty) || 1;
+          pctx.setLineDash([4, 4]); pctx.strokeStyle = "rgba(246,200,95,0.85)";
+          pctx.beginPath(); pctx.moveTo(hit.ball.x, hit.ball.y); pctx.lineTo(hit.ball.x + (tx / td) * 70, hit.ball.y + (ty / td) * 70); pctx.stroke();
+          pctx.setLineDash([]);
+        }
+
+        const pull = Math.min(44, d * 0.4) - shotAnim * 38;
+        const p0 = R + 8 + Math.max(0, pull), p1 = p0 + 135;
+        const grad = pctx.createLinearGradient(cue.x - nx * p0, cue.y - ny * p0, cue.x - nx * p1, cue.y - ny * p1);
+        grad.addColorStop(0, "#f5ead6"); grad.addColorStop(0.12, "#7c3f1c"); grad.addColorStop(0.75, "#4a2410"); grad.addColorStop(1, "#181a1f");
+        pctx.strokeStyle = grad; pctx.lineWidth = 6; pctx.lineCap = "round";
+        pctx.beginPath(); pctx.moveTo(cue.x - nx * p0, cue.y - ny * p0); pctx.lineTo(cue.x - nx * p1, cue.y - ny * p1); pctx.stroke();
+      }
+      if (shotAnim > 0) shotAnim = Math.max(0, shotAnim - 0.14);
 
       for (const b of balls) {
         if (b.in) continue;
-        pctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+        pctx.fillStyle = "rgba(0,0,0,0.35)";
         pctx.beginPath(); pctx.arc(b.x + 1.8, b.y + 2.6, R, 0, Math.PI * 2); pctx.fill();
 
         pctx.save();
@@ -557,31 +667,13 @@
           pctx.fillText(String(b.id), b.x, b.y + 0.4);
         }
         const hl = pctx.createRadialGradient(b.x - R * 0.38, b.y - R * 0.38, 0.8, b.x - R * 0.2, b.y - R * 0.2, R * 1.15);
-        hl.addColorStop(0, "rgba(255, 255, 255, 0.72)");
-        hl.addColorStop(0.45, "rgba(255, 255, 255, 0.12)");
-        hl.addColorStop(1, "rgba(0, 0, 0, 0.22)");
+        hl.addColorStop(0, "rgba(255, 255, 255, 0.72)"); hl.addColorStop(0.45, "rgba(255, 255, 255, 0.12)"); hl.addColorStop(1, "rgba(0, 0, 0, 0.22)");
         pctx.fillStyle = hl; pctx.fillRect(b.x - R, b.y - R, R * 2, R * 2);
         pctx.restore();
 
         pctx.strokeStyle = b.id === 8 ? "rgba(255,255,255,0.22)" : "rgba(0,0,0,0.35)";
-        pctx.lineWidth = 0.9;
-        pctx.beginPath(); pctx.arc(b.x, b.y, R - 0.4, 0, Math.PI * 2); pctx.stroke();
+        pctx.lineWidth = 0.9; pctx.beginPath(); pctx.arc(b.x, b.y, R - 0.4, 0, Math.PI * 2); pctx.stroke();
       }
-
-      const cue = balls[0];
-      if (aiming && aimPt && !cue.in) {
-        const dx = cue.x - aimPt.x, dy = cue.y - aimPt.y, d = Math.hypot(dx, dy) || 1, nx = dx / d, ny = dy / d;
-        pctx.setLineDash([5, 5]); pctx.strokeStyle = "rgba(255,255,255,0.78)";
-        pctx.beginPath(); pctx.moveTo(cue.x, cue.y); pctx.lineTo(cue.x + nx * 165, cue.y + ny * 165); pctx.stroke();
-        pctx.setLineDash([]);
-        const pull = Math.min(44, d * 0.4) - shotAnim * 38;
-        pctx.strokeStyle = "#e3a857"; pctx.lineWidth = 5.5; pctx.lineCap = "round";
-        pctx.beginPath();
-        pctx.moveTo(cue.x - nx * (R + 8 + Math.max(0, pull)), cue.y - ny * (R + 8 + Math.max(0, pull)));
-        pctx.lineTo(cue.x - nx * (R + 135 + Math.max(0, pull)), cue.y - ny * (R + 135 + Math.max(0, pull)));
-        pctx.stroke();
-      }
-      if (shotAnim > 0) shotAnim = Math.max(0, shotAnim - 0.14);
 
       pctx.restore();
       requestAnimationFrame(step);
