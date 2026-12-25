@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Leonzone — 8-Ball Bilyard</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --gold: #f6c85f;
+      --soft: rgba(246, 200, 95, 0.42);
+      --bg: #0a0f0c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 10%, #1b2c22, var(--bg) 75%);
+      color: #fff; font-family: system-ui, -apple-system, sans-serif;
+    }
+    .app { max-width: 460px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; }
+    .top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border-bottom: 1px solid var(--soft); background: rgba(8,12,10,0.95);
+    }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid var(--soft); background: rgba(246,200,95,0.12);
+      color: var(--gold); font-size: 20px; font-weight: 800; cursor: pointer;
+    }
+    .title { font-weight: 900; letter-spacing: 0.6px; color: #f4df9d; font-size: 14px; }
+    .bal {
+      padding: 5px 11px; border-radius: 999px; border: 1px solid var(--soft);
+      background: rgba(0,0,0,0.45); color: #ffe89e; font-weight: 800; font-size: 13px;
+    }
+    .wager {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px; padding: 20px;
+    }
+    .wager h2 { font-size: 18px; letter-spacing: 0.8px; color: #f5e6b8; text-align: center; }
+    .grid { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .wbtn {
+      padding: 13px 6px; border-radius: 12px; border: 1px solid var(--soft);
+      background: linear-gradient(180deg, #322512, #181209); color: #ffe082; font-weight: 800; cursor: pointer;
+    }
+    .wbtn.active { border-color: var(--gold); box-shadow: 0 0 14px rgba(246,200,95,0.45); }
+    .note { font-size: 12px; color: #c7d4cb; text-align: center; line-height: 1.5; }
+    .gold-btn {
+      width: 100%; max-width: 300px; padding: 13px; border: none; border-radius: 14px;
+      font-weight: 900; color: #211402; background: linear-gradient(180deg, #ffe599, #cf8a1d); cursor: pointer;
+    }
+    .match { flex: 1; display: none; flex-direction: column; gap: 8px; padding: 8px 10px 10px; min-height: 0; }
+    .match.open { display: flex; }
+    .hud { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; }
+    .pbox {
+      padding: 7px 9px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(18,26,22,0.92); display: flex; justify-content: space-between; align-items: center; font-size: 12px;
+    }
+    .pbox.turn { border-color: var(--gold); box-shadow: 0 0 10px rgba(246,200,95,0.3); }
+    .pot {
+      padding: 5px 8px; border-radius: 10px; border: 1px solid var(--soft);
+      background: rgba(246,200,95,0.14); color: var(--gold); font-weight: 900; font-size: 12px;
+    }
+    .arena { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 0; }
+    #poolCanvas {
+      height: 100%; max-height: 540px; aspect-ratio: 1 / 1.9; max-width: calc(100% - 62px);
+      border-radius: 26px; border: 10px solid #4a2712; outline: 2px solid rgba(246,200,95,0.35);
+      box-shadow: inset 0 0 0 3px #7a4622, inset 0 0 28px rgba(0,0,0,0.72), 0 14px 30px rgba(0,0,0,0.65);
+      background: radial-gradient(circle at 50% 45%, #208c56 0%, #12613a 68%, #0b4227 100%);
+      touch-action: none;
+    }
+    .side {
+      width: 54px; height: 100%; max-height: 540px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 0;
+    }
+    .spin {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff, #cfd6d2);
+      border: 2px solid var(--soft); position: relative; cursor: pointer;
+    }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%; background: #d63031;
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    }
+    .slider { writing-mode: vertical-lr; direction: rtl; height: 165px; accent-color: var(--gold); cursor: pointer; }
+    .status { text-align: center; font-size: 12px; color: #f4e5b5; min-height: 18px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .dark-btn {
+      padding: 9px 6px; border-radius: 11px; border: 1px solid var(--soft);
+      background: #18201c; color: #f2e6c2; font-weight: 800; font-size: 12px; cursor: pointer;
+    }
+    .modal {
+      position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.78); padding: 18px; z-index: 30;
+    }
+    .modal.open { display: flex; }
+    .card {
+      width: 100%; max-width: 340px; padding: 22px 18px; border-radius: 20px;
+      border: 1px solid var(--soft); background: linear-gradient(180deg, #272115, #121312);
+      text-align: center; display: flex; flex-direction: column; gap: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <button class="icon-btn" id="backBtn">&lsaquo;</button>
+      <div class="title">🎱 8-BALL BILYARD</div>
+      <div class="bal"><span id="balVal">441</span> L</div>
+    </div>
+
+    <div class="wager" id="wagerView">
+      <h2>NECHTA TANGA TIKASIZ?</h2>
+      <div class="grid">
+        <button class="wbtn active" data-s="3">3 L</button>
+        <button class="wbtn" data-s="20">20 L</button>
+        <button class="wbtn" data-s="100">100 L</button>
+        <button class="wbtn" data-s="300">300 L</button>
+      </div>
+      <div class="note">
+        G‘olib <strong>×1.8</strong> oladi. Birinchi zarbada (break) kamida 4 shar bortga tegishi kerak.<br />
+        8-sharni foul bilan tushirsangiz — yutqazasiz.
+      </div>
+      <button class="gold-btn" id="startBtn">O‘YINNI BOSHLASH</button>
+    </div>
+
+    <div class="match" id="matchView">
+      <div class="hud">
+        <div class="pbox turn" id="meBox">
+          <div><b>Siz</b><div id="meGrp" style="font-size:10px;color:#aebbb2">Stol ochiq</div></div>
+          <b id="tMe">0:45</b>
+        </div>
+        <div class="pot" id="potVal">+5 L</div>
+        <div class="pbox" id="aiBox">
+          <div><b>AI</b><div id="aiGrp" style="font-size:10px;color:#aebbb2">Stol ochiq</div></div>
+          <b id="tAi">0:45</b>
+        </div>
+      </div>
+
+      <div class="arena">
+        <canvas id="poolCanvas" width="320" height="608"></canvas>
+        <div class="side">
+          <div>
+            <div class="spin" id="spin"><div class="dot" id="dot"></div></div>
+            <div style="font-size:10px;color:#d7c79b;text-align:center;margin-top:3px">Spin</div>
+          </div>
+          <input type="range" min="15" max="100" value="65" class="slider" id="power" />
+          <div style="font-size:10px;color:#ffe599" id="pwrTxt">65%</div>
+        </div>
+      </div>
+
+      <div class="status" id="status">Break zarbasi: oq sharni nishonga oling</div>
+      <div class="row">
+        <button class="dark-btn" id="resetSpin">Markaz</button>
+        <button class="dark-btn" id="muteBtn">🔊 Ovoz</button>
+        <button class="dark-btn" id="surrenderBtn">🏳 Taslim</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="card">
+      <div id="resIcon" style="font-size:46px">🏆</div>
+      <h2 id="resTitle" style="color:#ffe394">G‘ALABA</h2>
+      <div id="resSub" style="font-size:13px;color:#d3dcd6"></div>
+      <div id="resReward" style="font-size:19px;font-weight:900;color:#38f2a6"></div>
+      <button class="gold-btn" id="againBtn">↻ Yana o‘ynash</button>
+      <button class="dark-btn" id="menuBtn">MENYU</button>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    tg?.ready(); tg?.expand();
+
+    // Ovoz (Web Audio API)
+    let soundOn = true, audioCtx = null;
+    function playTone(freq, dur, vol = 0.08, type = "triangle") {
+      if (!soundOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch {}
+    }
+
+    let coins = Number(localStorage.getItem("lz_coins") || 441);
+    const balVal = document.getElementById("balVal");
+    function setCoins(v) {
+      coins = Math.max(0, Math.round(v));
+      localStorage.setItem("lz_coins", String(coins));
+      balVal.textContent = coins;
+    }
+    setCoins(coins);
+
+    const cv = document.getElementById("poolCanvas");
+    const pctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height, R = 10.5;
+    const pockets = [[14,14],[W-14,14],[8,H/2],[W-8,H/2],[14,H-14],[W-14,H-14]];
+    const COL = {
+      1:"#f1c40f",2:"#2980b9",3:"#e74c3c",4:"#8e44ad",5:"#e67e22",6:"#16a085",7:"#922b21",
+      8:"#121417",9:"#f1c40f",10:"#2980b9",11:"#e74c3c",12:"#8e44ad",13:"#e67e22",14:"#16a085",15:"#922b21"
+    };
+
+    let stake = 3, turn = "me", ballInHand = false, ended = false, wasMoving = false;
+    let isBreak = true, railHits = 0, shotAnim = 0;
+    let group = { me: null, ai: null }, pocketed = [], scratch = false, firstHit = null;
+    let aiming = false, aimPt = null, spin = { x: 0, y: 0 }, timer = 45, timerId = null;
+    const balls = [];
+
+    const power = document.getElementById("power");
+    const pwrTxt = document.getElementById("pwrTxt");
+    power.addEventListener("input", () => pwrTxt.textContent = `${power.value}%`);
+
+    document.querySelectorAll(".wbtn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".wbtn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      stake = Number(b.dataset.s);
+    }));
+
+    const spinEl = document.getElementById("spin"), dotEl = document.getElementById("dot");
+    spinEl.addEventListener("pointerdown", e => {
+      const r = spinEl.getBoundingClientRect();
+      spin.x = Math.max(-0.7, Math.min(0.7, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+      spin.y = Math.max(-0.7, Math.min(0.7, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+      dotEl.style.left = `${50 + spin.x * 38}%`; dotEl.style.top = `${50 + spin.y * 38}%`;
+    });
+    document.getElementById("resetSpin").addEventListener("click", () => {
+      spin = { x: 0, y: 0 }; dotEl.style.left = "50%"; dotEl.style.top = "50%";
+    });
+    document.getElementById("muteBtn").addEventListener("click", e => {
+      soundOn = !soundOn; e.currentTarget.textContent = soundOn ? "🔊 Ovoz" : "🔇 Jim";
+    });
+
+    function rack() {
+      balls.length = 0;
+      balls.push({ id: 0, x: W / 2, y: H * 0.76, vx: 0, vy: 0, in: false });
+      const order = [1,9,2,10,8,3,11,4,12,5,13,6,14,7,15];
+      let k = 0;
+      for (let r = 0; r < 5; r++) {
+        const y = H * 0.28 - r * R * 1.76;
+        const sx = W / 2 - r * R * 1.05;
+        for (let c = 0; c <= r; c++) balls.push({ id: order[k++], x: sx + c * R * 2.1, y, vx: 0, vy: 0, in: false });
+      }
+      group = { me: null, ai: null };
+      turn = "me"; ballInHand = false; ended = false; wasMoving = false;
+      isBreak = true; railHits = 0; shotAnim = 0;
+      hud("Break zarbasi: oq sharni nishonga oling");
+    }
+
+    function hud(msg) {
+      document.getElementById("meBox").classList.toggle("turn", turn === "me");
+      document.getElementById("aiBox").classList.toggle("turn", turn === "ai");
+      document.getElementById("meGrp").textContent = group.me ? (group.me === "solid" ? "Yaxlit 1-7" : "Yo‘l-yo‘l 9-15") : "Stol ochiq";
+      document.getElementById("aiGrp").textContent = group.ai ? (group.ai === "solid" ? "Yaxlit 1-7" : "Yo‘l-yo‘l 9-15") : "Stol ochiq";
+      document.getElementById("potVal").textContent = `+${Math.round(stake * 1.8)} L`;
+      document.getElementById("status").textContent = msg;
+    }
+
+    function startTimer() {
+      clearInterval(timerId); timer = 45;
+      timerId = setInterval(() => {
+        if (ended) return;
+        timer--;
+        const t = `0:${String(Math.max(0, timer)).padStart(2, "0")}`;
+        document.getElementById("tMe").textContent = turn === "me" ? t : "0:45";
+        document.getElementById("tAi").textContent = turn === "ai" ? t : "0:45";
+        if (timer <= 0) {
+          turn = turn === "me" ? "ai" : "me"; ballInHand = turn === "me"; timer = 45;
+          hud(turn === "ai" ? "Vaqt tugadi — AI navbati" : "Vaqt tugadi — Qo‘lda shar (siz)");
+          if (turn === "ai") setTimeout(aiShot, 650);
+        }
+      }, 1000);
+    }
+
+    function finish(res, reason) {
+      if (ended) return;
+      ended = true; clearInterval(timerId);
+      playTone(res === "win" ? 660 : 220, 0.35, 0.1, res === "win" ? "sine" : "sawtooth");
+      tg?.HapticFeedback?.notificationOccurred(res === "win" ? "success" : "warning");
+      document.getElementById("resSub").textContent = reason;
+      const icon = document.getElementById("resIcon"), title = document.getElementById("resTitle"), reward = document.getElementById("resReward");
+      if (res === "win") {
+        const w = Math.round(stake * 1.8); setCoins(coins + w);
+        icon.textContent = "🏆"; title.textContent = "G‘ALABA"; reward.style.color = "#38f2a6"; reward.textContent = `+${w} L YUTDINGIZ`;
+      } else {
+        icon.textContent = "💔"; title.textContent = "MAG‘LUBIYAT"; reward.style.color = "#ff7675"; reward.textContent = `-${stake} L`;
+      }
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function startMatch() {
+      if (coins < stake) { alert("Balansda yetarli L yo‘q!"); return; }
+      setCoins(coins - stake);
+      document.getElementById("wagerView").style.display = "none";
+      document.getElementById("matchView").classList.add("open");
+      document.getElementById("modal").classList.remove("open");
+      rack(); startTimer();
+    }
+
+    document.getElementById("startBtn").addEventListener("click", startMatch);
+    document.getElementById("againBtn").addEventListener("click", startMatch);
+    document.getElementById("menuBtn").addEventListener("click", () => { location.href = "./index.html"; });
+    document.getElementById("backBtn").addEventListener("click", () => { location.href = "./index.html"; });
+    document.getElementById("surrenderBtn").addEventListener("click", () => finish("lose", "Siz o‘yindan taslim bo‘ldingiz"));
+
+    const getPt = e => {
+      const r = cv.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height) };
+    };
+    const moving = () => balls.some(b => !b.in && (Math.abs(b.vx) > 0.08 || Math.abs(b.vy) > 0.08));
+
+    cv.addEventListener("pointerdown", e => {
+      if (turn !== "me" || moving() || ended) return;
+      const pt = getPt(e), cue = balls[0];
+      if (ballInHand) {
+        cue.in = false;
+        cue.x = Math.max(R + 12, Math.min(W - R - 12, pt.x));
+        cue.y = Math.max(isBreak ? H * 0.72 : H * 0.55, Math.min(H - R - 12, pt.y));
+        ballInHand = false; hud("Endi nishonga oling"); return;
+      }
+      aiming = true; aimPt = pt;
+    });
+    cv.addEventListener("pointermove", e => { if (aiming) aimPt = getPt(e); });
+    cv.addEventListener("pointerup", () => {
+      if (!aiming || !aimPt) return;
+      const cue = balls[0], dx = cue.x - aimPt.x, dy = cue.y - aimPt.y, d = Math.hypot(dx, dy) || 1;
+      const spd = (Number(power.value) / 100) * 17;
+      cue.vx = (dx / d) * spd + spin.x * 2.2; cue.vy = (dy / d) * spd + spin.y * 2.2;
+      pocketed = []; scratch = false; firstHit = null; railHits = 0; shotAnim = 1;
+      aiming = false; aimPt = null;
+      playTone(190, 0.08, 0.12, "triangle");
+      tg?.HapticFeedback?.impactOccurred("medium");
+    });
+
+    function aiShot() {
+      if (ended || turn !== "ai") return;
+      const cue = balls[0];
+      if (cue.in) { cue.in = false; cue.x = W / 2; cue.y = H * 0.72; }
+      const g = group.ai;
+      const targets = balls.filter(b => !b.in && b.id && b.id !== 8 && (!g || (g === "solid" ? b.id < 8 : b.id > 8)));
+      const t = targets[Math.floor(Math.random() * targets.length)] || balls.find(b => b.id === 8);
+      const dx = t.x - cue.x, dy = t.y - cue.y, d = Math.hypot(dx, dy) || 1;
+      cue.vx = (dx / d) * (11 + Math.random() * 5); cue.vy = (dy / d) * (11 + Math.random() * 5);
+      pocketed = []; scratch = false; firstHit = null; railHits = 0; shotAnim = 1;
+      playTone(190, 0.08, 0.1, "triangle");
+    }
+
+    function step() {
+      if (moving()) {
+        wasMoving = true;
+        for (const b of balls) {
+          if (b.in) continue;
+          b.x += b.vx; b.y += b.vy; b.vx *= 0.986; b.vy *= 0.986;
+          if (Math.hypot(b.vx, b.vy) < 0.08) { b.vx = 0; b.vy = 0; }
+          let hitRail = false;
+          if (b.x < R + 8) { b.vx = Math.abs(b.vx) * 0.86; b.x = R + 8; hitRail = true; }
+          if (b.x > W - R - 8) { b.vx = -Math.abs(b.vx) * 0.86; b.x = W - R - 8; hitRail = true; }
+          if (b.y < R + 8) { b.vy = Math.abs(b.vy) * 0.86; b.y = R + 8; hitRail = true; }
+          if (b.y > H - R - 8) { b.vy = -Math.abs(b.vy) * 0.86; b.y = H - R - 8; hitRail = true; }
+          if (hitRail && Math.hypot(b.vx, b.vy) > 1.2) { railHits++; playTone(310, 0.04, 0.04, "sine"); }
+          for (const [px, py] of pockets) {
+            if (Math.hypot(b.x - px, b.y - py) < R + 8) {
+              b.in = true; b.vx = 0; b.vy = 0; pocketed.push(b.id);
+              if (!b.id) scratch = true;
+              playTone(520, 0.12, 0.07, "sine");
+            }
+          }
+        }
+        for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+          const a = balls[i], b = balls[j];
+          if (a.in || b.in) continue;
+          const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+          if (d > 0 && d < R * 2) {
+            if (firstHit === null && (!a.id || !b.id)) firstHit = a.id || b.id;
+            const nx = dx / d, ny = dy / d, ov = (R * 2 - d) / 2;
+            a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
+            const dv = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+            if (dv > 0) {
+              a.vx -= dv * nx; a.vy -= dv * ny; b.vx += dv * nx; b.vy += dv * ny;
+              playTone(880, 0.03, 0.04, "square");
+            }
+          }
+        }
+      } else if (wasMoving && !ended) {
+        wasMoving = false;
+        const shooter = turn, nonCue = pocketed.filter(id => id && id !== 8);
+        const shooterGroup = group[shooter];
+        const remOwnBefore = balls.filter(b => !b.in && b.id && b.id !== 8 && shooterGroup && (shooterGroup === "solid" ? b.id < 8 : b.id > 8));
+
+        // Guruhni belgilash (break’da emas yoki break’da ham birinchi guruhga qarab)
+        if (!group.me && !group.ai && nonCue.length && !scratch) {
+          const g = nonCue[0] < 8 ? "solid" : "striped";
+          group[shooter] = g; group[shooter === "me" ? "ai" : "me"] = g === "solid" ? "striped" : "solid";
+        }
+
+        // 8-shar tekshiruvi
+        if (pocketed.includes(8)) {
+          const remAfter = balls.filter(b => !b.in && b.id && b.id !== 8 && (group[shooter] === "solid" ? b.id < 8 : b.id > 8));
+          finish(
+            scratch || remAfter.length > 0 ? (shooter === "me" ? "lose" : "win") : (shooter === "me" ? "win" : "lose"),
+            scratch ? "8-sharni foul bilan tushirdingiz" : (remAfter.length ? "8-shar vaqtidan oldin tushdi" : "8-shar to‘g‘ri tushirildi!")
+          );
+          return;
+        }
+
+        // Foul qoidalari
+        let foul = scratch || firstHit === null;
+        let foulWhy = "Foul!";
+        if (scratch) foulWhy = "Oq shar lunkaga tushdi (Foul)";
+        else if (firstHit === null) foulWhy = "Birorta sharga tegilmadi (Foul)";
+        else if (isBreak && railHits < 4 && !nonCue.length) { foul = true; foulWhy = "Break foul: kamida 4 bort kerak"; }
+        else if (shooterGroup && remOwnBefore.length > 0) {
+          const hitSolid = firstHit < 8;
+          if ((shooterGroup === "solid" && !hitSolid) || (shooterGroup === "striped" && hitSolid)) {
+            foul = true; foulWhy = "Noto‘g‘ri guruhdagi sharga tegildi (Foul)";
+          }
+        }
+        isBreak = false;
+
+        if (scratch) { balls[0].in = false; balls[0].vx = 0; balls[0].vy = 0; balls[0].x = W / 2; balls[0].y = H * 0.75; }
+        const ownPocketed = nonCue.some(id => !group[shooter] || (group[shooter] === "solid" ? id < 8 : id > 8));
+        if (foul || !ownPocketed) { turn = shooter === "me" ? "ai" : "me"; ballInHand = foul && turn === "me"; }
+        timer = 45;
+        hud(foul ? `${foulWhy} — ${turn === "me" ? "Qo‘lda shar (siz)" : "AI navbati"}` : (turn === "me" ? "Sizning navbatingiz" : "AI o‘ylamoqda..."));
+        if (turn === "ai") setTimeout(aiShot, 650);
+      }
+
+      // Chizish
+      const felt = pctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, H * 0.62);
+      felt.addColorStop(0, "#23965d"); felt.addColorStop(0.68, "#13683e"); felt.addColorStop(1, "#0b4327");
+      pctx.fillStyle = felt; pctx.fillRect(0, 0, W, H);
+
+      pctx.fillStyle = "rgba(255,228,150,0.75)";
+      [0.25, 0.5, 0.75].forEach(t => { pctx.beginPath(); pctx.arc(W * t, 5, 2.2, 0, Math.PI * 2); pctx.fill(); pctx.beginPath(); pctx.arc(W * t, H - 5, 2.2, 0, Math.PI * 2); pctx.fill(); });
+      [0.2, 0.35, 0.65, 0.8].forEach(t => { pctx.beginPath(); pctx.arc(5, H * t, 2.2, 0, Math.PI * 2); pctx.fill(); pctx.beginPath(); pctx.arc(W - 5, H * t, 2.2, 0, Math.PI * 2); pctx.fill(); });
+
+      pctx.strokeStyle = "rgba(255,255,255,0.16)";
+      pctx.beginPath(); pctx.moveTo(18, H * 0.72); pctx.lineTo(W - 18, H * 0.72); pctx.stroke();
+
+      for (const [px, py] of pockets) { pctx.fillStyle = "#06110b"; pctx.beginPath(); pctx.arc(px, py, R + 7, 0, Math.PI * 2); pctx.fill(); }
+
+      for (const b of balls) {
+        if (b.in) continue;
+        pctx.save();
+        pctx.beginPath(); pctx.arc(b.x, b.y, R, 0, Math.PI * 2);
+        if (!b.id) pctx.fillStyle = "#f9fbfa";
+        else if (b.id <= 8) pctx.fillStyle = COL[b.id];
+        else { pctx.fillStyle = "#f5f5f5"; pctx.fill(); pctx.fillStyle = COL[b.id]; pctx.fillRect(b.x - R, b.y - R * 0.55, R * 2, R * 1.1); }
+        pctx.fill(); pctx.clip();
+        if (b.id) {
+          pctx.fillStyle = "#fff"; pctx.beginPath(); pctx.arc(b.x, b.y, R * 0.45, 0, Math.PI * 2); pctx.fill();
+          pctx.fillStyle = "#111"; pctx.font = "bold 9px sans-serif"; pctx.textAlign = "center"; pctx.textBaseline = "middle";
+          pctx.fillText(String(b.id), b.x, b.y + 0.5);
+        }
+        const hl = pctx.createRadialGradient(b.x - R * 0.35, b.y - R * 0.35, 1, b.x, b.y, R);
+        hl.addColorStop(0, "rgba(255,255,255,0.55)"); hl.addColorStop(1, "rgba(0,0,0,0.28)");
+        pctx.fillStyle = hl; pctx.fillRect(b.x - R, b.y - R, R * 2, R * 2);
+        pctx.restore();
+      }
+
+      const cue = balls[0];
+      if (aiming && aimPt && !cue.in) {
+        const dx = cue.x - aimPt.x, dy = cue.y - aimPt.y, d = Math.hypot(dx, dy) || 1, nx = dx / d, ny = dy / d;
+        pctx.setLineDash([5, 5]); pctx.strokeStyle = "rgba(255,255,255,0.65)";
+        pctx.beginPath(); pctx.moveTo(cue.x, cue.y); pctx.lineTo(cue.x + nx * 155, cue.y + ny * 155); pctx.stroke();
+        pctx.setLineDash([]);
+        const pull = Math.min(48, d * 0.45) - shotAnim * 42;
+        pctx.strokeStyle = "#d99b52"; pctx.lineWidth = 5;
+        pctx.beginPath();
+        pctx.moveTo(cue.x - nx * (R + 8 + Math.max(0, pull)), cue.y - ny * (R + 8 + Math.max(0, pull)));
+        pctx.lineTo(cue.x - nx * (R + 135 + Math.max(0, pull)), cue.y - ny * (R + 135 + Math.max(0, pull)));
+        pctx.stroke();
+      }
+      if (shotAnim > 0) shotAnim = Math.max(0, shotAnim - 0.14);
+      requestAnimationFrame(step);
+    }
+    rack(); step();
+  </script>
+</body>
+</html>
