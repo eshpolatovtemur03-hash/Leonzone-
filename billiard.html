@@ -8,73 +8,72 @@
   <style>
     :root {
       --gold: #f6c85f;
-      --soft: rgba(246, 200, 95, 0.42);
+      --soft: rgba(246, 200, 95, 0.45);
       --bg: #0a0f0c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      background: radial-gradient(circle at 50% 10%, #1b2c22, var(--bg) 75%);
+      background: radial-gradient(circle at 50% 10%, #1d3126, var(--bg) 75%);
       color: #fff; font-family: system-ui, -apple-system, sans-serif;
     }
     .app { max-width: 460px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; }
     .top {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 12px; border-bottom: 1px solid var(--soft); background: rgba(8,12,10,0.95);
+      padding: 10px 12px; border-bottom: 1px solid var(--soft); background: rgba(8,12,10,0.96);
     }
     .icon-btn {
       width: 36px; height: 36px; border-radius: 10px;
-      border: 1px solid var(--soft); background: rgba(246,200,95,0.12);
+      border: 1px solid var(--soft); background: rgba(246,200,95,0.14);
       color: var(--gold); font-size: 20px; font-weight: 800; cursor: pointer;
     }
-    .title { font-weight: 900; letter-spacing: 0.6px; color: #f4df9d; font-size: 14px; }
+    .title { font-weight: 900; letter-spacing: 0.6px; color: #f7e6a8; font-size: 14px; }
     .bal {
       padding: 5px 11px; border-radius: 999px; border: 1px solid var(--soft);
-      background: rgba(0,0,0,0.45); color: #ffe89e; font-weight: 800; font-size: 13px;
+      background: rgba(0,0,0,0.5); color: #ffecab; font-weight: 800; font-size: 13px;
     }
     .wager {
       flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 16px; padding: 20px;
     }
-    .wager h2 { font-size: 18px; letter-spacing: 0.8px; color: #f5e6b8; text-align: center; }
+    .wager h2 { font-size: 18px; letter-spacing: 0.8px; color: #f8ebb9; text-align: center; }
     .grid { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .wbtn {
       padding: 13px 6px; border-radius: 12px; border: 1px solid var(--soft);
-      background: linear-gradient(180deg, #322512, #181209); color: #ffe082; font-weight: 800; cursor: pointer;
+      background: linear-gradient(180deg, #352712, #181209); color: #ffe38e; font-weight: 800; cursor: pointer;
     }
     .wbtn.active { border-color: var(--gold); box-shadow: 0 0 14px rgba(246,200,95,0.45); }
-    .note { font-size: 12px; color: #c7d4cb; text-align: center; line-height: 1.5; }
+    .note { font-size: 12px; color: #d3dfd7; text-align: center; line-height: 1.5; }
     .gold-btn {
       width: 100%; max-width: 300px; padding: 13px; border: none; border-radius: 14px;
-      font-weight: 900; color: #211402; background: linear-gradient(180deg, #ffe599, #cf8a1d); cursor: pointer;
+      font-weight: 900; color: #211402; background: linear-gradient(180deg, #ffe79e, #d38d1e); cursor: pointer;
     }
     .match { flex: 1; display: none; flex-direction: column; gap: 8px; padding: 8px 10px 10px; min-height: 0; }
     .match.open { display: flex; }
     .hud { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; }
     .pbox {
-      padding: 7px 9px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(18,26,22,0.92); display: flex; justify-content: space-between; align-items: center; font-size: 12px;
+      padding: 7px 9px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(18,26,22,0.94); display: flex; justify-content: space-between; align-items: center; font-size: 12px;
     }
-    .pbox.turn { border-color: var(--gold); box-shadow: 0 0 10px rgba(246,200,95,0.3); }
+    .pbox.turn { border-color: var(--gold); box-shadow: 0 0 10px rgba(246,200,95,0.32); }
     .pot {
       padding: 5px 8px; border-radius: 10px; border: 1px solid var(--soft);
-      background: rgba(246,200,95,0.14); color: var(--gold); font-weight: 900; font-size: 12px;
+      background: rgba(246,200,95,0.16); color: var(--gold); font-weight: 900; font-size: 12px;
     }
     .arena { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 0; }
     #poolCanvas {
-      height: 100%; max-height: 540px; aspect-ratio: 1 / 1.9; max-width: calc(100% - 62px);
-      border-radius: 26px; border: 10px solid #4a2712; outline: 2px solid rgba(246,200,95,0.35);
-      box-shadow: inset 0 0 0 3px #7a4622, inset 0 0 28px rgba(0,0,0,0.72), 0 14px 30px rgba(0,0,0,0.65);
-      background: radial-gradient(circle at 50% 45%, #208c56 0%, #12613a 68%, #0b4227 100%);
+      height: 100%; max-height: 560px; aspect-ratio: 1 / 1.9; max-width: calc(100% - 62px);
+      border-radius: 26px; border: 10px solid #6b3818; outline: 2px solid rgba(246,200,95,0.45);
+      box-shadow: inset 0 0 0 3px #9c5b2d, inset 0 0 22px rgba(0,0,0,0.58), 0 14px 30px rgba(0,0,0,0.65);
       touch-action: none;
     }
     .side {
-      width: 54px; height: 100%; max-height: 540px;
+      width: 54px; height: 100%; max-height: 560px;
       display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 0;
     }
     .spin {
       width: 42px; height: 42px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff, #cfd6d2);
+      background: radial-gradient(circle at 35% 35%, #ffffff, #cfd6d2);
       border: 2px solid var(--soft); position: relative; cursor: pointer;
     }
     .dot {
@@ -82,11 +81,11 @@
       position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
     }
     .slider { writing-mode: vertical-lr; direction: rtl; height: 165px; accent-color: var(--gold); cursor: pointer; }
-    .status { text-align: center; font-size: 12px; color: #f4e5b5; min-height: 18px; }
+    .status { text-align: center; font-size: 12px; color: #f7e9bc; min-height: 18px; }
     .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
     .dark-btn {
       padding: 9px 6px; border-radius: 11px; border: 1px solid var(--soft);
-      background: #18201c; color: #f2e6c2; font-weight: 800; font-size: 12px; cursor: pointer;
+      background: #18201c; color: #f5e9c6; font-weight: 800; font-size: 12px; cursor: pointer;
     }
     .modal {
       position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
@@ -137,14 +136,14 @@
       </div>
 
       <div class="arena">
-        <canvas id="poolCanvas" width="320" height="608"></canvas>
+        <canvas id="poolCanvas"></canvas>
         <div class="side">
           <div>
             <div class="spin" id="spin"><div class="dot" id="dot"></div></div>
             <div style="font-size:10px;color:#d7c79b;text-align:center;margin-top:3px">Spin</div>
           </div>
-          <input type="range" min="15" max="100" value="65" class="slider" id="power" />
-          <div style="font-size:10px;color:#ffe599" id="pwrTxt">65%</div>
+          <input type="range" min="15" max="100" value="75" class="slider" id="power" />
+          <div style="font-size:10px;color:#ffe599" id="pwrTxt">75%</div>
         </div>
       </div>
 
@@ -172,19 +171,77 @@
     const tg = window.Telegram?.WebApp;
     tg?.ready(); tg?.expand();
 
-    // Ovoz (Web Audio API)
-    let soundOn = true, audioCtx = null;
-    function playTone(freq, dur, vol = 0.08, type = "triangle") {
+    // Tiniq "qars-qars" Web Audio sintezi
+    let soundOn = true, audioCtx = null, lastClack = 0;
+    async function ensureAudio() {
+      if (!soundOn) return null;
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") await audioCtx.resume();
+      return audioCtx;
+    }
+    function playClack(intensity = 1, kind = "ball") {
       if (!soundOn) return;
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.type = type; o.frequency.value = freq;
-        g.gain.setValueAtTime(vol, audioCtx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-        o.connect(g); g.connect(audioCtx.destination);
-        o.start(); o.stop(audioCtx.currentTime + dur);
-      } catch {}
+      const nowMs = performance.now();
+      if (nowMs - lastClack < 24) return;
+      lastClack = nowMs;
+      ensureAudio().then(ctx => {
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const amp = Math.min(0.55, Math.max(0.12, intensity * 0.45));
+
+        const dur = kind === "pocket" ? 0.14 : 0.036;
+        const len = Math.floor(ctx.sampleRate * dur);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * (kind === "pocket" ? 0.45 : 0.2)));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buf;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = kind === "pocket" ? "lowpass" : "bandpass";
+        filter.frequency.setValueAtTime(
+          kind === "pocket" ? 420 : (kind === "rail" ? 1150 : 1950 + Math.random() * 700),
+          t
+        );
+        filter.Q.value = kind === "pocket" ? 1.2 : 3.4;
+
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(amp, t);
+        nGain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+        noise.connect(filter); filter.connect(nGain); nGain.connect(ctx.destination);
+        noise.start(t);
+
+        const osc = ctx.createOscillator();
+        const oGain = ctx.createGain();
+        osc.type = kind === "pocket" ? "sine" : "triangle";
+        const fStart = kind === "pocket" ? 260 : (kind === "rail" ? 440 : 880 + Math.random() * 240);
+        const fEnd = kind === "pocket" ? 85 : 170;
+        osc.frequency.setValueAtTime(fStart, t);
+        osc.frequency.exponentialRampToValueAtTime(fEnd, t + dur * 1.15);
+        oGain.gain.setValueAtTime(amp * 0.65, t);
+        oGain.gain.exponentialRampToValueAtTime(0.001, t + dur * 1.2);
+        osc.connect(oGain); oGain.connect(ctx.destination);
+        osc.start(t); osc.stop(t + dur * 1.25);
+      }).catch(() => {});
+    }
+    function playEndJingle(win) {
+      if (!soundOn) return;
+      ensureAudio().then(ctx => {
+        if (!ctx) return;
+        const notes = win ? [523, 659, 784, 1046] : [392, 330, 262];
+        notes.forEach((f, idx) => {
+          const t = ctx.currentTime + idx * 0.08;
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "triangle"; o.frequency.value = f;
+          g.gain.setValueAtTime(0.14, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t); o.stop(t + 0.24);
+        });
+      }).catch(() => {});
     }
 
     let coins = Number(localStorage.getItem("lz_coins") || 441);
@@ -198,12 +255,21 @@
 
     const cv = document.getElementById("poolCanvas");
     const pctx = cv.getContext("2d");
-    const W = cv.width, H = cv.height, R = 10.5;
+    const W = 320, H = 608, R = 10.5;
     const pockets = [[14,14],[W-14,14],[8,H/2],[W-8,H/2],[14,H-14],[W-14,H-14]];
     const COL = {
-      1:"#f1c40f",2:"#2980b9",3:"#e74c3c",4:"#8e44ad",5:"#e67e22",6:"#16a085",7:"#922b21",
-      8:"#121417",9:"#f1c40f",10:"#2980b9",11:"#e74c3c",12:"#8e44ad",13:"#e67e22",14:"#16a085",15:"#922b21"
+      1:"#ffd014",2:"#1e88e5",3:"#e53935",4:"#8e24aa",5:"#fb8c00",6:"#00a878",7:"#7b1fa2",
+      8:"#121518",9:"#ffd014",10:"#1e88e5",11:"#e53935",12:"#8e24aa",13:"#fb8c00",14:"#00a878",15:"#7b1fa2"
     };
+
+    function resizeCanvas() {
+      const rect = cv.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(3, window.devicePixelRatio || 1);
+      cv.width = Math.round(rect.width * dpr);
+      cv.height = Math.round(rect.height * dpr);
+    }
+    window.addEventListener("resize", resizeCanvas);
 
     let stake = 3, turn = "me", ballInHand = false, ended = false, wasMoving = false;
     let isBreak = true, railHits = 0, shotAnim = 0;
@@ -219,10 +285,12 @@
       document.querySelectorAll(".wbtn").forEach(x => x.classList.remove("active"));
       b.classList.add("active");
       stake = Number(b.dataset.s);
+      ensureAudio();
     }));
 
     const spinEl = document.getElementById("spin"), dotEl = document.getElementById("dot");
     spinEl.addEventListener("pointerdown", e => {
+      ensureAudio();
       const r = spinEl.getBoundingClientRect();
       spin.x = Math.max(-0.7, Math.min(0.7, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
       spin.y = Math.max(-0.7, Math.min(0.7, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
@@ -232,7 +300,9 @@
       spin = { x: 0, y: 0 }; dotEl.style.left = "50%"; dotEl.style.top = "50%";
     });
     document.getElementById("muteBtn").addEventListener("click", e => {
-      soundOn = !soundOn; e.currentTarget.textContent = soundOn ? "🔊 Ovoz" : "🔇 Jim";
+      soundOn = !soundOn;
+      e.currentTarget.textContent = soundOn ? "🔊 Ovoz" : "🔇 Jim";
+      if (soundOn) playClack(0.7, "ball");
     });
 
     function rack() {
@@ -279,7 +349,7 @@
     function finish(res, reason) {
       if (ended) return;
       ended = true; clearInterval(timerId);
-      playTone(res === "win" ? 660 : 220, 0.35, 0.1, res === "win" ? "sine" : "sawtooth");
+      playEndJingle(res === "win");
       tg?.HapticFeedback?.notificationOccurred(res === "win" ? "success" : "warning");
       document.getElementById("resSub").textContent = reason;
       const icon = document.getElementById("resIcon"), title = document.getElementById("resTitle"), reward = document.getElementById("resReward");
@@ -293,12 +363,14 @@
     }
 
     function startMatch() {
+      ensureAudio();
       if (coins < stake) { alert("Balansda yetarli L yo‘q!"); return; }
       setCoins(coins - stake);
       document.getElementById("wagerView").style.display = "none";
       document.getElementById("matchView").classList.add("open");
       document.getElementById("modal").classList.remove("open");
       rack(); startTimer();
+      requestAnimationFrame(resizeCanvas);
     }
 
     document.getElementById("startBtn").addEventListener("click", startMatch);
@@ -314,6 +386,7 @@
     const moving = () => balls.some(b => !b.in && (Math.abs(b.vx) > 0.08 || Math.abs(b.vy) > 0.08));
 
     cv.addEventListener("pointerdown", e => {
+      ensureAudio();
       if (turn !== "me" || moving() || ended) return;
       const pt = getPt(e), cue = balls[0];
       if (ballInHand) {
@@ -328,12 +401,14 @@
     cv.addEventListener("pointerup", () => {
       if (!aiming || !aimPt) return;
       const cue = balls[0], dx = cue.x - aimPt.x, dy = cue.y - aimPt.y, d = Math.hypot(dx, dy) || 1;
-      const spd = (Number(power.value) / 100) * 17;
-      cue.vx = (dx / d) * spd + spin.x * 2.2; cue.vy = (dy / d) * spd + spin.y * 2.2;
+      const pRatio = Number(power.value) / 100;
+      const spd = pRatio * 28;
+      cue.vx = (dx / d) * spd + spin.x * 3.2;
+      cue.vy = (dy / d) * spd + spin.y * 3.2;
       pocketed = []; scratch = false; firstHit = null; railHits = 0; shotAnim = 1;
       aiming = false; aimPt = null;
-      playTone(190, 0.08, 0.12, "triangle");
-      tg?.HapticFeedback?.impactOccurred("medium");
+      playClack(Math.max(0.55, pRatio), "rail");
+      tg?.HapticFeedback?.impactOccurred("heavy");
     });
 
     function aiShot() {
@@ -344,29 +419,33 @@
       const targets = balls.filter(b => !b.in && b.id && b.id !== 8 && (!g || (g === "solid" ? b.id < 8 : b.id > 8)));
       const t = targets[Math.floor(Math.random() * targets.length)] || balls.find(b => b.id === 8);
       const dx = t.x - cue.x, dy = t.y - cue.y, d = Math.hypot(dx, dy) || 1;
-      cue.vx = (dx / d) * (11 + Math.random() * 5); cue.vy = (dy / d) * (11 + Math.random() * 5);
+      const spd = 16 + Math.random() * 9;
+      cue.vx = (dx / d) * spd; cue.vy = (dy / d) * spd;
       pocketed = []; scratch = false; firstHit = null; railHits = 0; shotAnim = 1;
-      playTone(190, 0.08, 0.1, "triangle");
+      playClack(0.7, "rail");
     }
 
     function step() {
+      if (!cv.width || !cv.height) resizeCanvas();
+
       if (moving()) {
         wasMoving = true;
         for (const b of balls) {
           if (b.in) continue;
-          b.x += b.vx; b.y += b.vy; b.vx *= 0.986; b.vy *= 0.986;
+          b.x += b.vx; b.y += b.vy; b.vx *= 0.99; b.vy *= 0.99;
           if (Math.hypot(b.vx, b.vy) < 0.08) { b.vx = 0; b.vy = 0; }
           let hitRail = false;
-          if (b.x < R + 8) { b.vx = Math.abs(b.vx) * 0.86; b.x = R + 8; hitRail = true; }
-          if (b.x > W - R - 8) { b.vx = -Math.abs(b.vx) * 0.86; b.x = W - R - 8; hitRail = true; }
-          if (b.y < R + 8) { b.vy = Math.abs(b.vy) * 0.86; b.y = R + 8; hitRail = true; }
-          if (b.y > H - R - 8) { b.vy = -Math.abs(b.vy) * 0.86; b.y = H - R - 8; hitRail = true; }
-          if (hitRail && Math.hypot(b.vx, b.vy) > 1.2) { railHits++; playTone(310, 0.04, 0.04, "sine"); }
+          const prevSpd = Math.hypot(b.vx, b.vy);
+          if (b.x < R + 8) { b.vx = Math.abs(b.vx) * 0.9; b.x = R + 8; hitRail = true; }
+          if (b.x > W - R - 8) { b.vx = -Math.abs(b.vx) * 0.9; b.x = W - R - 8; hitRail = true; }
+          if (b.y < R + 8) { b.vy = Math.abs(b.vy) * 0.9; b.y = R + 8; hitRail = true; }
+          if (b.y > H - R - 8) { b.vy = -Math.abs(b.vy) * 0.9; b.y = H - R - 8; hitRail = true; }
+          if (hitRail && prevSpd > 1.2) { railHits++; playClack(Math.min(0.85, prevSpd / 16), "rail"); }
           for (const [px, py] of pockets) {
             if (Math.hypot(b.x - px, b.y - py) < R + 8) {
               b.in = true; b.vx = 0; b.vy = 0; pocketed.push(b.id);
               if (!b.id) scratch = true;
-              playTone(520, 0.12, 0.07, "sine");
+              playClack(0.95, "pocket");
             }
           }
         }
@@ -381,7 +460,7 @@
             const dv = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
             if (dv > 0) {
               a.vx -= dv * nx; a.vy -= dv * ny; b.vx += dv * nx; b.vy += dv * ny;
-              playTone(880, 0.03, 0.04, "square");
+              playClack(Math.min(1.2, dv / 9), "ball");
             }
           }
         }
@@ -391,13 +470,11 @@
         const shooterGroup = group[shooter];
         const remOwnBefore = balls.filter(b => !b.in && b.id && b.id !== 8 && shooterGroup && (shooterGroup === "solid" ? b.id < 8 : b.id > 8));
 
-        // Guruhni belgilash (break’da emas yoki break’da ham birinchi guruhga qarab)
         if (!group.me && !group.ai && nonCue.length && !scratch) {
           const g = nonCue[0] < 8 ? "solid" : "striped";
           group[shooter] = g; group[shooter === "me" ? "ai" : "me"] = g === "solid" ? "striped" : "solid";
         }
 
-        // 8-shar tekshiruvi
         if (pocketed.includes(8)) {
           const remAfter = balls.filter(b => !b.in && b.id && b.id !== 8 && (group[shooter] === "solid" ? b.id < 8 : b.id > 8));
           finish(
@@ -407,7 +484,6 @@
           return;
         }
 
-        // Foul qoidalari
         let foul = scratch || firstHit === null;
         let foulWhy = "Foul!";
         if (scratch) foulWhy = "Oq shar lunkaga tushdi (Foul)";
@@ -429,56 +505,88 @@
         if (turn === "ai") setTimeout(aiShot, 650);
       }
 
-      // Chizish
-      const felt = pctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, H * 0.62);
-      felt.addColorStop(0, "#23965d"); felt.addColorStop(0.68, "#13683e"); felt.addColorStop(1, "#0b4327");
+      // Tiniq chizish
+      const sx = (cv.width || W) / W, sy = (cv.height || H) / H;
+      pctx.save();
+      pctx.scale(sx, sy);
+
+      const felt = pctx.createRadialGradient(W * 0.5, H * 0.45, 16, W * 0.5, H * 0.5, H * 0.72);
+      felt.addColorStop(0, "#2ec476"); felt.addColorStop(0.55, "#198c52"); felt.addColorStop(1, "#0e5c35");
       pctx.fillStyle = felt; pctx.fillRect(0, 0, W, H);
 
-      pctx.fillStyle = "rgba(255,228,150,0.75)";
-      [0.25, 0.5, 0.75].forEach(t => { pctx.beginPath(); pctx.arc(W * t, 5, 2.2, 0, Math.PI * 2); pctx.fill(); pctx.beginPath(); pctx.arc(W * t, H - 5, 2.2, 0, Math.PI * 2); pctx.fill(); });
-      [0.2, 0.35, 0.65, 0.8].forEach(t => { pctx.beginPath(); pctx.arc(5, H * t, 2.2, 0, Math.PI * 2); pctx.fill(); pctx.beginPath(); pctx.arc(W - 5, H * t, 2.2, 0, Math.PI * 2); pctx.fill(); });
+      pctx.fillStyle = "rgba(255, 236, 170, 0.85)";
+      [0.25, 0.5, 0.75].forEach(t => {
+        pctx.beginPath(); pctx.arc(W * t, 5, 2.2, 0, Math.PI * 2); pctx.fill();
+        pctx.beginPath(); pctx.arc(W * t, H - 5, 2.2, 0, Math.PI * 2); pctx.fill();
+      });
+      [0.2, 0.35, 0.65, 0.8].forEach(t => {
+        pctx.beginPath(); pctx.arc(5, H * t, 2.2, 0, Math.PI * 2); pctx.fill();
+        pctx.beginPath(); pctx.arc(W - 5, H * t, 2.2, 0, Math.PI * 2); pctx.fill();
+      });
 
-      pctx.strokeStyle = "rgba(255,255,255,0.16)";
-      pctx.beginPath(); pctx.moveTo(18, H * 0.72); pctx.lineTo(W - 18, H * 0.72); pctx.stroke();
+      pctx.strokeStyle = "rgba(255, 245, 200, 0.22)";
+      pctx.lineWidth = 1.2;
+      pctx.strokeRect(10, 10, W - 20, H - 20);
+      pctx.beginPath(); pctx.moveTo(16, H * 0.72); pctx.lineTo(W - 16, H * 0.72); pctx.stroke();
 
-      for (const [px, py] of pockets) { pctx.fillStyle = "#06110b"; pctx.beginPath(); pctx.arc(px, py, R + 7, 0, Math.PI * 2); pctx.fill(); }
+      for (const [px, py] of pockets) {
+        pctx.fillStyle = "#040b07";
+        pctx.beginPath(); pctx.arc(px, py, R + 7.5, 0, Math.PI * 2); pctx.fill();
+        pctx.strokeStyle = "rgba(246, 200, 95, 0.35)"; pctx.lineWidth = 1.2; pctx.stroke();
+      }
 
       for (const b of balls) {
         if (b.in) continue;
+        pctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+        pctx.beginPath(); pctx.arc(b.x + 1.8, b.y + 2.6, R, 0, Math.PI * 2); pctx.fill();
+
         pctx.save();
-        pctx.beginPath(); pctx.arc(b.x, b.y, R, 0, Math.PI * 2);
-        if (!b.id) pctx.fillStyle = "#f9fbfa";
-        else if (b.id <= 8) pctx.fillStyle = COL[b.id];
-        else { pctx.fillStyle = "#f5f5f5"; pctx.fill(); pctx.fillStyle = COL[b.id]; pctx.fillRect(b.x - R, b.y - R * 0.55, R * 2, R * 1.1); }
-        pctx.fill(); pctx.clip();
-        if (b.id) {
-          pctx.fillStyle = "#fff"; pctx.beginPath(); pctx.arc(b.x, b.y, R * 0.45, 0, Math.PI * 2); pctx.fill();
-          pctx.fillStyle = "#111"; pctx.font = "bold 9px sans-serif"; pctx.textAlign = "center"; pctx.textBaseline = "middle";
-          pctx.fillText(String(b.id), b.x, b.y + 0.5);
+        pctx.beginPath(); pctx.arc(b.x, b.y, R, 0, Math.PI * 2); pctx.clip();
+        if (!b.id) {
+          pctx.fillStyle = "#ffffff"; pctx.fillRect(b.x - R, b.y - R, R * 2, R * 2);
+        } else if (b.id <= 8) {
+          pctx.fillStyle = COL[b.id]; pctx.fillRect(b.x - R, b.y - R, R * 2, R * 2);
+        } else {
+          pctx.fillStyle = "#f7f9f8"; pctx.fillRect(b.x - R, b.y - R, R * 2, R * 2);
+          pctx.fillStyle = COL[b.id]; pctx.fillRect(b.x - R, b.y - R * 0.56, R * 2, R * 1.12);
         }
-        const hl = pctx.createRadialGradient(b.x - R * 0.35, b.y - R * 0.35, 1, b.x, b.y, R);
-        hl.addColorStop(0, "rgba(255,255,255,0.55)"); hl.addColorStop(1, "rgba(0,0,0,0.28)");
+        if (b.id) {
+          pctx.fillStyle = "#ffffff"; pctx.beginPath(); pctx.arc(b.x, b.y, R * 0.46, 0, Math.PI * 2); pctx.fill();
+          pctx.fillStyle = "#0f1412"; pctx.font = "900 9.5px system-ui, sans-serif";
+          pctx.textAlign = "center"; pctx.textBaseline = "middle";
+          pctx.fillText(String(b.id), b.x, b.y + 0.4);
+        }
+        const hl = pctx.createRadialGradient(b.x - R * 0.38, b.y - R * 0.38, 0.8, b.x - R * 0.2, b.y - R * 0.2, R * 1.15);
+        hl.addColorStop(0, "rgba(255, 255, 255, 0.72)");
+        hl.addColorStop(0.45, "rgba(255, 255, 255, 0.12)");
+        hl.addColorStop(1, "rgba(0, 0, 0, 0.22)");
         pctx.fillStyle = hl; pctx.fillRect(b.x - R, b.y - R, R * 2, R * 2);
         pctx.restore();
+
+        pctx.strokeStyle = b.id === 8 ? "rgba(255,255,255,0.22)" : "rgba(0,0,0,0.35)";
+        pctx.lineWidth = 0.9;
+        pctx.beginPath(); pctx.arc(b.x, b.y, R - 0.4, 0, Math.PI * 2); pctx.stroke();
       }
 
       const cue = balls[0];
       if (aiming && aimPt && !cue.in) {
         const dx = cue.x - aimPt.x, dy = cue.y - aimPt.y, d = Math.hypot(dx, dy) || 1, nx = dx / d, ny = dy / d;
-        pctx.setLineDash([5, 5]); pctx.strokeStyle = "rgba(255,255,255,0.65)";
-        pctx.beginPath(); pctx.moveTo(cue.x, cue.y); pctx.lineTo(cue.x + nx * 155, cue.y + ny * 155); pctx.stroke();
+        pctx.setLineDash([5, 5]); pctx.strokeStyle = "rgba(255,255,255,0.78)";
+        pctx.beginPath(); pctx.moveTo(cue.x, cue.y); pctx.lineTo(cue.x + nx * 165, cue.y + ny * 165); pctx.stroke();
         pctx.setLineDash([]);
-        const pull = Math.min(48, d * 0.45) - shotAnim * 42;
-        pctx.strokeStyle = "#d99b52"; pctx.lineWidth = 5;
+        const pull = Math.min(44, d * 0.4) - shotAnim * 38;
+        pctx.strokeStyle = "#e3a857"; pctx.lineWidth = 5.5; pctx.lineCap = "round";
         pctx.beginPath();
         pctx.moveTo(cue.x - nx * (R + 8 + Math.max(0, pull)), cue.y - ny * (R + 8 + Math.max(0, pull)));
         pctx.lineTo(cue.x - nx * (R + 135 + Math.max(0, pull)), cue.y - ny * (R + 135 + Math.max(0, pull)));
         pctx.stroke();
       }
       if (shotAnim > 0) shotAnim = Math.max(0, shotAnim - 0.14);
+
+      pctx.restore();
       requestAnimationFrame(step);
     }
-    rack(); step();
+    rack(); resizeCanvas(); step();
   </script>
 </body>
 </html>
