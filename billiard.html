@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Leonzone — 8-Ball Bilyard</title>
+  <title>Leonzone — 8-Ball Бильярд</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
       --gold: #f6c85f;
       --soft: rgba(246, 200, 95, 0.45);
-      --bg: #0c1016;
+      --bg: #0b1016;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, #243147, var(--bg) 75%);
+      background: radial-gradient(circle at 50% 0%, #223044, var(--bg) 75%);
       color: #fff; font-family: system-ui, -apple-system, sans-serif;
     }
     .app { max-width: 460px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; }
@@ -72,12 +72,12 @@
     #poolCanvas {
       height: 100%; max-height: 575px; aspect-ratio: 1 / 1.9; max-width: calc(100% - 56px);
       border-radius: 26px;
-      border: 9px solid #8d96a5;
-      outline: 2px solid rgba(255,255,255,0.22);
+      border: 12px solid #d46a1e;
+      outline: 2px solid rgba(255, 224, 150, 0.45);
       box-shadow:
-        inset 0 0 0 6px #6b3c1e,
+        inset 0 0 0 4px #4d220b,
         inset 0 0 24px rgba(0,0,0,0.65),
-        0 14px 30px rgba(0,0,0,0.7);
+        0 14px 30px rgba(0,0,0,0.72);
       touch-action: none;
     }
     .side {
@@ -116,12 +116,12 @@
   <div class="app">
     <div class="top">
       <button class="icon-btn" id="backBtn">&lsaquo;</button>
-      <div class="title">🎱 8-BALL BILYARD</div>
+      <div class="title">🎱 8-BALL БИЛЬЯРД</div>
       <div class="bal"><span id="balVal">441</span> L</div>
     </div>
 
     <div class="wager" id="wagerView">
-      <h2>NECHTA TANGA TIKASIZ?</h2>
+      <h2>СКОЛЬКО МОНЕТ СТАВИТЕ?</h2>
       <div class="grid">
         <button class="wbtn active" data-s="3">3 L</button>
         <button class="wbtn" data-s="20">20 L</button>
@@ -129,22 +129,22 @@
         <button class="wbtn" data-s="300">300 L</button>
       </div>
       <div class="note">
-        G‘olib <strong>×1.8</strong> oladi. Birinchi zarbada (break) kamida 4 shar bortga tegishi kerak.<br />
-        8-sharni foul bilan tushirsangiz — yutqazasiz.
+        Победитель получает <strong>×1.8</strong>. На разбитии минимум 4 шара должны коснуться бортов.<br />
+        Падение 8-го шара с фолом — поражение.
       </div>
-      <button class="gold-btn" id="startBtn">O‘YINNI BOSHLASH</button>
+      <button class="gold-btn" id="startBtn">НАЧАТЬ ИГРУ</button>
     </div>
 
     <div class="match" id="matchView">
       <div class="hud">
         <div class="pbox turn" id="meBox">
-          <div class="prow"><b>Siz</b><b id="tMe">0:45</b></div>
-          <div class="prow"><span id="meGrp" style="font-size:10px;color:#aebbb2">Ochiq</span><div class="dots" id="meDots"></div></div>
+          <div class="prow"><b>Вы</b><b id="tMe">0:45</b></div>
+          <div class="prow"><span id="meGrp" style="font-size:10px;color:#aebbb2">Открыто</span><div class="dots" id="meDots"></div></div>
         </div>
         <div class="pot" id="potVal">+5 L</div>
         <div class="pbox" id="aiBox">
-          <div class="prow"><b>AI</b><b id="tAi">0:45</b></div>
-          <div class="prow"><span id="aiGrp" style="font-size:10px;color:#aebbb2">Ochiq</span><div class="dots" id="aiDots"></div></div>
+          <div class="prow"><b>ИИ</b><b id="tAi">0:45</b></div>
+          <div class="prow"><span id="aiGrp" style="font-size:10px;color:#aebbb2">Открыто</span><div class="dots" id="aiDots"></div></div>
         </div>
       </div>
 
@@ -153,18 +153,18 @@
         <div class="side">
           <div>
             <div class="spin" id="spin"><div class="dot" id="dot"></div></div>
-            <div style="font-size:10px;color:#d7c79b;text-align:center;margin-top:3px">Spin</div>
+            <div style="font-size:10px;color:#d7c79b;text-align:center;margin-top:3px">Винт</div>
           </div>
           <input type="range" min="15" max="100" value="78" class="slider" id="power" />
           <div style="font-size:10px;color:#ffe599" id="pwrTxt">78%</div>
         </div>
       </div>
 
-      <div class="status" id="status">Break zarbasi: oq sharni nishonga oling</div>
+      <div class="status" id="status">Разбитие: прицельтесь по битком</div>
       <div class="row">
-        <button class="dark-btn" id="resetSpin">Markaz</button>
-        <button class="dark-btn" id="muteBtn">🔊 Ovoz</button>
-        <button class="dark-btn" id="surrenderBtn">🏳 Taslim</button>
+        <button class="dark-btn" id="resetSpin">Центр</button>
+        <button class="dark-btn" id="muteBtn">🔊 Звук</button>
+        <button class="dark-btn" id="surrenderBtn">🏳 Сдаться</button>
       </div>
     </div>
   </div>
@@ -172,11 +172,11 @@
   <div class="modal" id="modal">
     <div class="card">
       <div id="resIcon" style="font-size:46px">🏆</div>
-      <h2 id="resTitle" style="color:#ffe394">G‘ALABA</h2>
+      <h2 id="resTitle" style="color:#ffe394">ПОБЕДА</h2>
       <div id="resSub" style="font-size:13px;color:#d3dcd6"></div>
       <div id="resReward" style="font-size:19px;font-weight:900;color:#38f2a6"></div>
-      <button class="gold-btn" id="againBtn">↻ Yana o‘ynash</button>
-      <button class="dark-btn" id="menuBtn">MENYU</button>
+      <button class="gold-btn" id="againBtn">↻ Играть снова</button>
+      <button class="dark-btn" id="menuBtn">МЕНЮ</button>
     </div>
   </div>
 
@@ -184,7 +184,6 @@
     const tg = window.Telegram?.WebApp;
     tg?.ready(); tg?.expand();
 
-    // Videodagidek keskin fenolik "clack" + bort + lunka ovozi
     let soundOn = true, audioCtx = null, lastClack = 0;
     async function ensureAudio() {
       if (!soundOn) return null;
@@ -236,14 +235,10 @@
         const isCue = kind === "cue";
         const isRail = kind === "rail";
 
-        // Keskin zarba transienti
         const imp = burst(isCue ? 0.015 : (isRail ? 0.025 : 0.01), isRail ? 1.7 : 4.2);
         const bp = ctx.createBiquadFilter();
         bp.type = "bandpass";
-        bp.frequency.setValueAtTime(
-          isCue ? 2250 : (isRail ? 820 : 3100 + Math.random() * 850),
-          t
-        );
+        bp.frequency.setValueAtTime(isCue ? 2250 : (isRail ? 820 : 3100 + Math.random() * 850), t);
         bp.Q.value = isRail ? 1.4 : 5.2;
         const ig = ctx.createGain();
         ig.gain.setValueAtTime(0.001, t);
@@ -252,7 +247,6 @@
         imp.connect(bp); bp.connect(ig); ig.connect(ctx.destination);
         imp.start(t);
 
-        // Fenolik ikki chastotali "ping"
         const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), og = ctx.createGain();
         o1.type = "triangle"; o2.type = "sine";
         const f1 = isCue ? 680 : (isRail ? 210 : 1550 + Math.random() * 340);
@@ -337,7 +331,7 @@
     });
     document.getElementById("resetSpin").addEventListener("click", () => { spin = { x: 0, y: 0 }; dotEl.style.left = "50%"; dotEl.style.top = "50%"; });
     document.getElementById("muteBtn").addEventListener("click", e => {
-      soundOn = !soundOn; e.currentTarget.textContent = soundOn ? "🔊 Ovoz" : "🔇 Jim";
+      soundOn = !soundOn; e.currentTarget.textContent = soundOn ? "🔊 Звук" : "🔇 Без звука";
       if (soundOn) playClack(0.9, "ball");
     });
 
@@ -367,14 +361,14 @@
       group = { me: null, ai: null };
       turn = "me"; ballInHand = false; ended = false; wasMoving = false;
       isBreak = true; railHits = 0; shotAnim = 0; shake = 0;
-      hud("Break zarbasi: oq sharni nishonga oling");
+      hud("Разбитие: прицельтесь по битком");
     }
 
     function hud(msg) {
       document.getElementById("meBox").classList.toggle("turn", turn === "me");
       document.getElementById("aiBox").classList.toggle("turn", turn === "ai");
-      document.getElementById("meGrp").textContent = group.me ? (group.me === "solid" ? "Yaxlit" : "Yo‘l-yo‘l") : "Ochiq";
-      document.getElementById("aiGrp").textContent = group.ai ? (group.ai === "solid" ? "Yaxlit" : "Yo‘l-yo‘l") : "Ochiq";
+      document.getElementById("meGrp").textContent = group.me ? (group.me === "solid" ? "Сплошные" : "Полосатые") : "Открыто";
+      document.getElementById("aiGrp").textContent = group.ai ? (group.ai === "solid" ? "Сплошные" : "Полосатые") : "Открыто";
       renderDots("meDots", group.me); renderDots("aiDots", group.ai);
       document.getElementById("potVal").textContent = `+${Math.round(stake * 1.8)} L`;
       document.getElementById("status").textContent = msg;
@@ -390,7 +384,7 @@
         document.getElementById("tAi").textContent = turn === "ai" ? t : "0:45";
         if (timer <= 0) {
           turn = turn === "me" ? "ai" : "me"; ballInHand = turn === "me"; timer = 45;
-          hud(turn === "ai" ? "Vaqt tugadi — AI navbati" : "Vaqt tugadi — Qo‘lda shar (siz)");
+          hud(turn === "ai" ? "Время вышло — ход ИИ" : "Время вышло — биток в руке");
           if (turn === "ai") setTimeout(aiShot, 650);
         }
       }, 1000);
@@ -405,16 +399,16 @@
       const icon = document.getElementById("resIcon"), title = document.getElementById("resTitle"), reward = document.getElementById("resReward");
       if (res === "win") {
         const w = Math.round(stake * 1.8); setCoins(coins + w);
-        icon.textContent = "🏆"; title.textContent = "G‘ALABA"; reward.style.color = "#38f2a6"; reward.textContent = `+${w} L YUTDINGIZ`;
+        icon.textContent = "🏆"; title.textContent = "ПОБЕДА"; reward.style.color = "#38f2a6"; reward.textContent = `+${w} L ВЫИГРЫШ`;
       } else {
-        icon.textContent = "💔"; title.textContent = "MAG‘LUBIYAT"; reward.style.color = "#ff7675"; reward.textContent = `-${stake} L`;
+        icon.textContent = "💔"; title.textContent = "ПОРАЖЕНИЕ"; reward.style.color = "#ff7675"; reward.textContent = `-${stake} L`;
       }
       document.getElementById("modal").classList.add("open");
     }
 
     function startMatch() {
       ensureAudio();
-      if (coins < stake) { alert("Balansda yetarli L yo‘q!"); return; }
+      if (coins < stake) { alert("Недостаточно монет L!"); return; }
       setCoins(coins - stake);
       document.getElementById("wagerView").style.display = "none";
       document.getElementById("matchView").classList.add("open");
@@ -426,7 +420,7 @@
     document.getElementById("againBtn").addEventListener("click", startMatch);
     document.getElementById("menuBtn").addEventListener("click", () => { location.href = "./index.html"; });
     document.getElementById("backBtn").addEventListener("click", () => { location.href = "./index.html"; });
-    document.getElementById("surrenderBtn").addEventListener("click", () => finish("lose", "Siz o‘yindan taslim bo‘ldingiz"));
+    document.getElementById("surrenderBtn").addEventListener("click", () => finish("lose", "Вы сдались"));
 
     const getPt = e => {
       const r = cv.getBoundingClientRect();
@@ -442,7 +436,7 @@
         cue.in = false;
         cue.x = Math.max(R + 12, Math.min(W - R - 12, pt.x));
         cue.y = Math.max(isBreak ? H * 0.72 : H * 0.55, Math.min(H - R - 12, pt.y));
-        ballInHand = false; hud("Endi nishonga oling"); return;
+        ballInHand = false; hud("Прицельтесь по битком"); return;
       }
       aiming = true; aimPt = pt;
     });
@@ -494,6 +488,64 @@
       return best;
     }
 
+    // Декоративный орнаментальный борт в стиле референса
+    function drawOrnamentalRails() {
+      const railW = 14;
+      const drawStrip = (x, y, w, h, vertical) => {
+        const grad = vertical
+          ? pctx.createLinearGradient(x, 0, x + w, 0)
+          : pctx.createLinearGradient(0, y, 0, y + h);
+        grad.addColorStop(0, "#7a240e");
+        grad.addColorStop(0.25, "#e06d1d");
+        grad.addColorStop(0.55, "#f3a83b");
+        grad.addColorStop(0.85, "#c55213");
+        grad.addColorStop(1, "#5c1b09");
+        pctx.fillStyle = grad;
+        pctx.fillRect(x, y, w, h);
+
+        // Тёмный узорный медальон-ритм
+        pctx.save();
+        pctx.strokeStyle = "rgba(255, 232, 168, 0.78)";
+        pctx.fillStyle = "#4d170b";
+        pctx.lineWidth = 1.1;
+
+        if (!vertical) {
+          for (let px = x + 18; px < x + w - 18; px += 22) {
+            pctx.beginPath();
+            pctx.arc(px, y + h / 2, 4.2, 0, Math.PI * 2);
+            pctx.fill(); pctx.stroke();
+            pctx.beginPath();
+            pctx.arc(px, y + h / 2, 1.5, 0, Math.PI * 2);
+            pctx.fillStyle = "#ffd97d";
+            pctx.fill();
+            pctx.fillStyle = "#4d170b";
+          }
+        } else {
+          for (let py = y + 22; py < y + h - 22; py += 22) {
+            pctx.beginPath();
+            pctx.arc(x + w / 2, py, 4.2, 0, Math.PI * 2);
+            pctx.fill(); pctx.stroke();
+            pctx.beginPath();
+            pctx.arc(x + w / 2, py, 1.5, 0, Math.PI * 2);
+            pctx.fillStyle = "#ffd97d";
+            pctx.fill();
+            pctx.fillStyle = "#4d170b";
+          }
+        }
+        pctx.restore();
+      };
+
+      drawStrip(0, 0, W, railW, false);
+      drawStrip(0, H - railW, W, railW, false);
+      drawStrip(0, 0, railW, H, true);
+      drawStrip(W - railW, 0, railW, H, true);
+
+      // Внутренняя подушка борта
+      pctx.strokeStyle = "#167346";
+      pctx.lineWidth = 4;
+      pctx.strokeRect(railW + 1, railW + 1, W - (railW + 1) * 2, H - (railW + 1) * 2);
+    }
+
     function step() {
       if (!cv.width || !cv.height) resizeCanvas();
 
@@ -507,7 +559,6 @@
             b.x += b.vx * dt; b.y += b.vy * dt;
             b.ang += Math.hypot(b.vx, b.vy) * dt * 0.08;
 
-            // Spin (follow/draw va side) ta’siri
             if (!b.id && (Math.abs(shotSpin.x) > 0.02 || Math.abs(shotSpin.y) > 0.02)) {
               const spd = Math.hypot(b.vx, b.vy);
               if (spd > 0.4) {
@@ -521,10 +572,10 @@
 
             let hitRail = false;
             const prevSpd = Math.hypot(b.vx, b.vy);
-            if (b.x < R + 8) { b.vx = Math.abs(b.vx) * 0.92; b.x = R + 8; hitRail = true; }
-            if (b.x > W - R - 8) { b.vx = -Math.abs(b.vx) * 0.92; b.x = W - R - 8; hitRail = true; }
-            if (b.y < R + 8) { b.vy = Math.abs(b.vy) * 0.92; b.y = R + 8; hitRail = true; }
-            if (b.y > H - R - 8) { b.vy = -Math.abs(b.vy) * 0.92; b.y = H - R - 8; hitRail = true; }
+            if (b.x < R + 12) { b.vx = Math.abs(b.vx) * 0.92; b.x = R + 12; hitRail = true; }
+            if (b.x > W - R - 12) { b.vx = -Math.abs(b.vx) * 0.92; b.x = W - R - 12; hitRail = true; }
+            if (b.y < R + 12) { b.vy = Math.abs(b.vy) * 0.92; b.y = R + 12; hitRail = true; }
+            if (b.y > H - R - 12) { b.vy = -Math.abs(b.vy) * 0.92; b.y = H - R - 12; hitRail = true; }
             if (hitRail && prevSpd > 1.1) { railHits++; playClack(Math.min(0.95, prevSpd / 15), "rail"); }
 
             for (const [px, py] of pockets) {
@@ -554,7 +605,6 @@
           }
         }
 
-        // Realistik rolling friction (tez boshlanish, silliq to‘xtash)
         for (const b of balls) {
           if (b.in) continue;
           const spd = Math.hypot(b.vx, b.vy);
@@ -578,19 +628,19 @@
           const remAfter = balls.filter(b => !b.in && b.id && b.id !== 8 && (group[shooter] === "solid" ? b.id < 8 : b.id > 8));
           finish(
             scratch || remAfter.length > 0 ? (shooter === "me" ? "lose" : "win") : (shooter === "me" ? "win" : "lose"),
-            scratch ? "8-sharni foul bilan tushirdingiz" : (remAfter.length ? "8-shar vaqtidan oldin tushdi" : "8-shar to‘g‘ri tushirildi!")
+            scratch ? "8-й шар упал с фолом" : (remAfter.length ? "8-й шар упал раньше времени" : "8-й шар забит чисто!")
           );
           return;
         }
 
-        let foul = scratch || firstHit === null, foulWhy = "Foul!";
-        if (scratch) foulWhy = "Oq shar lunkaga tushdi (Foul)";
-        else if (firstHit === null) foulWhy = "Birorta sharga tegilmadi (Foul)";
-        else if (isBreak && railHits < 4 && !nonCue.length) { foul = true; foulWhy = "Break foul: kamida 4 bort kerak"; }
+        let foul = scratch || firstHit === null, foulWhy = "Фол!";
+        if (scratch) foulWhy = "Упал биток (Фол)";
+        else if (firstHit === null) foulWhy = "Нет касания шара (Фол)";
+        else if (isBreak && railHits < 4 && !nonCue.length) { foul = true; foulWhy = "Фол разбития: нужно 4 борта"; }
         else if (shooterGroup && remOwnBefore.length > 0) {
           const hitSolid = firstHit < 8;
           if ((shooterGroup === "solid" && !hitSolid) || (shooterGroup === "striped" && hitSolid)) {
-            foul = true; foulWhy = "Noto‘g‘ri guruhdagi sharga tegildi (Foul)";
+            foul = true; foulWhy = "Касание чужой группы (Фол)";
           }
         }
         isBreak = false;
@@ -599,7 +649,7 @@
         const ownPocketed = nonCue.some(id => !group[shooter] || (group[shooter] === "solid" ? id < 8 : id > 8));
         if (foul || !ownPocketed) { turn = shooter === "me" ? "ai" : "me"; ballInHand = foul && turn === "me"; }
         timer = 45;
-        hud(foul ? `${foulWhy} — ${turn === "me" ? "Qo‘lda shar (siz)" : "AI navbati"}` : (turn === "me" ? "Sizning navbatingiz" : "AI o‘ylamoqda..."));
+        hud(foul ? `${foulWhy} — ${turn === "me" ? "биток в руке" : "ход ИИ"}` : (turn === "me" ? "Ваш ход" : "ИИ целится..."));
         if (turn === "ai") setTimeout(aiShot, 650);
       }
 
@@ -611,28 +661,20 @@
       }
 
       const felt = pctx.createRadialGradient(W * 0.5, H * 0.45, 16, W * 0.5, H * 0.5, H * 0.72);
-      felt.addColorStop(0, "#2ec476"); felt.addColorStop(0.55, "#198c52"); felt.addColorStop(1, "#0e5c35");
+      felt.addColorStop(0, "#33d17e"); felt.addColorStop(0.55, "#199457"); felt.addColorStop(1, "#0d6037");
       pctx.fillStyle = felt; pctx.fillRect(0, 0, W, H);
 
-      pctx.fillStyle = "rgba(255, 240, 190, 0.9)";
-      [0.25, 0.5, 0.75].forEach(t => {
-        pctx.beginPath(); pctx.arc(W * t, 5, 2.2, 0, Math.PI * 2); pctx.fill();
-        pctx.beginPath(); pctx.arc(W * t, H - 5, 2.2, 0, Math.PI * 2); pctx.fill();
-      });
-      [0.2, 0.35, 0.65, 0.8].forEach(t => {
-        pctx.beginPath(); pctx.arc(5, H * t, 2.2, 0, Math.PI * 2); pctx.fill();
-        pctx.beginPath(); pctx.arc(W - 5, H * t, 2.2, 0, Math.PI * 2); pctx.fill();
-      });
-
       pctx.strokeStyle = "rgba(255, 245, 200, 0.22)"; pctx.lineWidth = 1.2;
-      pctx.strokeRect(10, 10, W - 20, H - 20);
-      pctx.beginPath(); pctx.moveTo(16, H * 0.72); pctx.lineTo(W - 16, H * 0.72); pctx.stroke();
+      pctx.strokeRect(18, 18, W - 36, H - 36);
+      pctx.beginPath(); pctx.moveTo(20, H * 0.72); pctx.lineTo(W - 20, H * 0.72); pctx.stroke();
+
+      drawOrnamentalRails();
 
       for (const [px, py] of pockets) {
-        pctx.fillStyle = "#9aa4b2";
-        pctx.beginPath(); pctx.arc(px, py, R + 9.2, 0, Math.PI * 2); pctx.fill();
+        pctx.fillStyle = "#c9d2de";
+        pctx.beginPath(); pctx.arc(px, py, R + 9.4, 0, Math.PI * 2); pctx.fill();
         pctx.fillStyle = "#040b07";
-        pctx.beginPath(); pctx.arc(px, py, R + 7.2, 0, Math.PI * 2); pctx.fill();
+        pctx.beginPath(); pctx.arc(px, py, R + 7.1, 0, Math.PI * 2); pctx.fill();
       }
 
       const cue = balls[0];
