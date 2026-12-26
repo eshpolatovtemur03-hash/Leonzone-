@@ -308,8 +308,9 @@
 
     const cv = document.getElementById("poolCanvas");
     const pctx = cv.getContext("2d");
-    const W = 320, H = 608, R = 10.5, SUBSTEPS = 6;
-    const pockets = [[18,18],[W-18,18],[12,H/2],[W-12,H/2],[18,H-18],[W-18,H-18]];
+    // Gramoradagidek ixcham shar o'lchami (stol kattaroq va uzunroq ko'rinadi)
+    const W = 320, H = 608, R = 7.6, SUBSTEPS = 6;
+    const pockets = [[18,18],[W-18,18],[13,H/2],[W-13,H/2],[18,H-18],[W-18,H-18]];
     const COL = {
       1:"#ffd014",2:"#1e88e5",3:"#e53935",4:"#8e24aa",5:"#fb8c00",6:"#00a878",7:"#7b1fa2",
       8:"#121518",9:"#ffd014",10:"#1e88e5",11:"#e53935",12:"#8e24aa",13:"#fb8c00",14:"#00a878",15:"#7b1fa2"
@@ -372,9 +373,9 @@
       const order = [1,9,2,10,8,3,11,4,12,5,13,6,14,7,15];
       let k = 0;
       for (let r = 0; r < 5; r++) {
-        const y = H * 0.28 - r * R * 1.76;
-        const sx = W / 2 - r * R * 1.05;
-        for (let c = 0; c <= r; c++) balls.push({ id: order[k++], x: sx + c * R * 2.1, y, vx: 0, vy: 0, ang: 0, in: false });
+        const y = H * 0.28 - r * R * 1.78;
+        const sx = W / 2 - r * R * 1.04;
+        for (let c = 0; c <= r; c++) balls.push({ id: order[k++], x: sx + c * R * 2.08, y, vx: 0, vy: 0, ang: 0, in: false });
       }
       group = { me: null, ai: null };
       turn = "me"; ballInHand = false; ended = false; wasMoving = false;
@@ -506,7 +507,6 @@
       return best;
     }
 
-    // Ko'k naqshli bort + to'q yashil cushion + Gramora uslubidagi qirrali lunka jaglari
     function drawTableFrameAndPockets() {
       const railOuter = 17;
       const cushionW = 5.5;
@@ -529,14 +529,14 @@
         pctx.lineWidth = 1.05;
         if (!vertical) {
           for (let px = x + 36; px < x + w - 36; px += 22) {
-            pctx.beginPath(); pctx.arc(px, y + h * 0.45, 4.0, 0, Math.PI * 2); pctx.fill(); pctx.stroke();
-            pctx.beginPath(); pctx.arc(px, y + h * 0.45, 1.4, 0, Math.PI * 2); pctx.fillStyle = "#a8dcff"; pctx.fill();
+            pctx.beginPath(); pctx.arc(px, y + h * 0.45, 3.8, 0, Math.PI * 2); pctx.fill(); pctx.stroke();
+            pctx.beginPath(); pctx.arc(px, y + h * 0.45, 1.3, 0, Math.PI * 2); pctx.fillStyle = "#a8dcff"; pctx.fill();
             pctx.fillStyle = "#081d3b";
           }
         } else {
           for (let py = y + 40; py < y + h - 40; py += 22) {
-            pctx.beginPath(); pctx.arc(x + w * 0.45, py, 4.0, 0, Math.PI * 2); pctx.fill(); pctx.stroke();
-            pctx.beginPath(); pctx.arc(x + w * 0.45, py, 1.4, 0, Math.PI * 2); pctx.fillStyle = "#a8dcff"; pctx.fill();
+            pctx.beginPath(); pctx.arc(x + w * 0.45, py, 3.8, 0, Math.PI * 2); pctx.fill(); pctx.stroke();
+            pctx.beginPath(); pctx.arc(x + w * 0.45, py, 1.3, 0, Math.PI * 2); pctx.fillStyle = "#a8dcff"; pctx.fill();
             pctx.fillStyle = "#081d3b";
           }
         }
@@ -562,16 +562,15 @@
       };
 
       const inset = railOuter + 1;
-      drawCushionSegment(36, inset, W / 2 - 28, inset);
-      drawCushionSegment(W / 2 + 28, inset, W - 36, inset);
-      drawCushionSegment(36, H - inset, W / 2 - 28, H - inset);
-      drawCushionSegment(W / 2 + 28, H - inset, W - 36, H - inset);
-      drawCushionSegment(inset, 36, inset, H / 2 - 28);
-      drawCushionSegment(inset, H / 2 + 28, inset, H - 36);
-      drawCushionSegment(W - inset, 36, W - inset, H / 2 - 28);
-      drawCushionSegment(W - inset, H / 2 + 28, W - inset, H - 36);
+      drawCushionSegment(36, inset, W / 2 - 26, inset);
+      drawCushionSegment(W / 2 + 26, inset, W - 36, inset);
+      drawCushionSegment(36, H - inset, W / 2 - 26, H - inset);
+      drawCushionSegment(W / 2 + 26, H - inset, W - 36, H - inset);
+      drawCushionSegment(inset, 36, inset, H / 2 - 26);
+      drawCushionSegment(inset, H / 2 + 26, inset, H - 36);
+      drawCushionSegment(W - inset, 36, W - inset, H / 2 - 26);
+      drawCushionSegment(W - inset, H / 2 + 26, W - inset, H - 36);
 
-      // Qirrali metall/kulrang lunka jaglari (Gramora shakli)
       const drawBevelPlate = (pts) => {
         pctx.save();
         pctx.beginPath();
@@ -590,27 +589,26 @@
         pctx.restore();
       };
 
-      // 4 burchak qirralari
       drawBevelPlate([[0,0],[35,0],[35,14],[14,35],[0,35]]);
       drawBevelPlate([[W,0],[W-35,0],[W-35,14],[W-14,35],[W,35]]);
       drawBevelPlate([[0,H],[35,H],[35,H-14],[14,H-35],[0,H-35]]);
       drawBevelPlate([[W,H],[W-35,H],[W-35,H-14],[W-14,H-35],[W,H-35]]);
 
-      // 2 yon lunka qirralari (chap va o'ng)
-      drawBevelPlate([[0,H/2-30],[17,H/2-24],[17,H/2-15],[0,H/2-18]]);
-      drawBevelPlate([[0,H/2+30],[17,H/2+24],[17,H/2+15],[0,H/2+18]]);
-      drawBevelPlate([[W,H/2-30],[W-17,H/2-24],[W-17,H/2-15],[W,H/2-18]]);
-      drawBevelPlate([[W,H/2+30],[W-17,H/2+24],[W-17,H/2+15],[W,H/2+18]]);
+      drawBevelPlate([[0,H/2-28],[17,H/2-22],[17,H/2-14],[0,H/2-17]]);
+      drawBevelPlate([[0,H/2+28],[17,H/2+22],[17,H/2+14],[0,H/2+17]]);
+      drawBevelPlate([[W,H/2-28],[W-17,H/2-22],[W-17,H/2-14],[W,H/2-17]]);
+      drawBevelPlate([[W,H/2+28],[W-17,H/2+22],[W-17,H/2+14],[W,H/2+17]]);
 
+      const holeR = R + 6.3;
       for (const [px, py] of pockets) {
         pctx.fillStyle = "#2b323b";
-        pctx.beginPath(); pctx.arc(px, py, R + 9.2, 0, Math.PI * 2); pctx.fill();
-        const hole = pctx.createRadialGradient(px - 2, py - 2, 1, px, py, R + 7.2);
+        pctx.beginPath(); pctx.arc(px, py, holeR + 1.7, 0, Math.PI * 2); pctx.fill();
+        const hole = pctx.createRadialGradient(px - 1.5, py - 1.5, 1, px, py, holeR);
         hole.addColorStop(0, "#121619");
         hole.addColorStop(0.75, "#050809");
         hole.addColorStop(1, "#000000");
         pctx.fillStyle = hole;
-        pctx.beginPath(); pctx.arc(px, py, R + 7.2, 0, Math.PI * 2); pctx.fill();
+        pctx.beginPath(); pctx.arc(px, py, holeR, 0, Math.PI * 2); pctx.fill();
       }
     }
 
@@ -625,7 +623,7 @@
           for (const b of balls) {
             if (b.in) continue;
             b.x += b.vx * dt; b.y += b.vy * dt;
-            b.ang += Math.hypot(b.vx, b.vy) * dt * 0.07;
+            b.ang += Math.hypot(b.vx, b.vy) * dt * 0.08;
 
             if (!b.id && (Math.abs(shotSpin.x) > 0.02 || Math.abs(shotSpin.y) > 0.02)) {
               const spd = Math.hypot(b.vx, b.vy);
@@ -647,7 +645,7 @@
             if (hitRail && prevSpd > 1.5) { railHits++; playClack(Math.min(0.75, prevSpd / 14), "rail"); }
 
             for (const [px, py] of pockets) {
-              if (Math.hypot(b.x - px, b.y - py) < R + 7.6) {
+              if (Math.hypot(b.x - px, b.y - py) < R + 6.4) {
                 b.in = true; b.vx = 0; b.vy = 0; pocketed.push(b.id);
                 if (!b.id) scratch = true;
                 playClack(0.78, "pocket");
@@ -728,7 +726,6 @@
         shake *= 0.76;
       }
 
-      // Gramoradagidek to'q yashil movut
       const felt = pctx.createRadialGradient(W * 0.5, H * 0.45, 14, W * 0.5, H * 0.5, H * 0.72);
       felt.addColorStop(0, "#167a47"); felt.addColorStop(0.55, "#0c5430"); felt.addColorStop(1, "#06331c");
       pctx.fillStyle = felt; pctx.fillRect(0, 0, W, H);
@@ -745,32 +742,32 @@
         const hit = findGhostHit(cue, nx, ny);
         const endDist = hit ? hit.t : 175;
 
-        pctx.strokeStyle = "rgba(255,255,255,0.65)"; pctx.lineWidth = 1.6;
+        pctx.strokeStyle = "rgba(255,255,255,0.65)"; pctx.lineWidth = 1.5;
         pctx.beginPath(); pctx.moveTo(cue.x, cue.y); pctx.lineTo(cue.x + nx * endDist, cue.y + ny * endDist); pctx.stroke();
 
         const ang = Math.atan2(ny, nx);
-        for (let dist = 28; dist < endDist - 6; dist += 20) {
+        for (let dist = 24; dist < endDist - 6; dist += 18) {
           const cx = cue.x + nx * dist, cy = cue.y + ny * dist;
           pctx.save(); pctx.translate(cx, cy); pctx.rotate(ang);
-          pctx.strokeStyle = "rgba(255,255,255,0.88)"; pctx.lineWidth = 1.6;
-          pctx.beginPath(); pctx.moveTo(-4, -3.5); pctx.lineTo(2, 0); pctx.lineTo(-4, 3.5); pctx.stroke();
+          pctx.strokeStyle = "rgba(255,255,255,0.88)"; pctx.lineWidth = 1.5;
+          pctx.beginPath(); pctx.moveTo(-3.5, -3); pctx.lineTo(2, 0); pctx.lineTo(-3.5, 3); pctx.stroke();
           pctx.restore();
         }
 
         if (hit) {
-          pctx.strokeStyle = "rgba(255,255,255,0.9)"; pctx.lineWidth = 1.6;
+          pctx.strokeStyle = "rgba(255,255,255,0.9)"; pctx.lineWidth = 1.5;
           pctx.beginPath(); pctx.arc(hit.gx, hit.gy, R, 0, Math.PI * 2); pctx.stroke();
           const tx = hit.ball.x - hit.gx, ty = hit.ball.y - hit.gy, td = Math.hypot(tx, ty) || 1;
           pctx.setLineDash([4, 4]); pctx.strokeStyle = "rgba(246,200,95,0.85)";
-          pctx.beginPath(); pctx.moveTo(hit.ball.x, hit.ball.y); pctx.lineTo(hit.ball.x + (tx / td) * 70, hit.ball.y + (ty / td) * 70); pctx.stroke();
+          pctx.beginPath(); pctx.moveTo(hit.ball.x, hit.ball.y); pctx.lineTo(hit.ball.x + (tx / td) * 65, hit.ball.y + (ty / td) * 65); pctx.stroke();
           pctx.setLineDash([]);
         }
 
-        const pull = Math.min(44, d * 0.4) - shotAnim * 38;
-        const p0 = R + 8 + Math.max(0, pull), p1 = p0 + 135;
+        const pull = Math.min(40, d * 0.36) - shotAnim * 34;
+        const p0 = R + 7 + Math.max(0, pull), p1 = p0 + 125;
         const grad = pctx.createLinearGradient(cue.x - nx * p0, cue.y - ny * p0, cue.x - nx * p1, cue.y - ny * p1);
         grad.addColorStop(0, "#f5ead6"); grad.addColorStop(0.12, "#7c3f1c"); grad.addColorStop(0.75, "#4a2410"); grad.addColorStop(1, "#181a1f");
-        pctx.strokeStyle = grad; pctx.lineWidth = 6; pctx.lineCap = "round";
+        pctx.strokeStyle = grad; pctx.lineWidth = 5; pctx.lineCap = "round";
         pctx.beginPath(); pctx.moveTo(cue.x - nx * p0, cue.y - ny * p0); pctx.lineTo(cue.x - nx * p1, cue.y - ny * p1); pctx.stroke();
       }
       if (shotAnim > 0) shotAnim = Math.max(0, shotAnim - 0.14);
@@ -778,7 +775,7 @@
       for (const b of balls) {
         if (b.in) continue;
         pctx.fillStyle = "rgba(0,0,0,0.35)";
-        pctx.beginPath(); pctx.arc(b.x + 1.8, b.y + 2.6, R, 0, Math.PI * 2); pctx.fill();
+        pctx.beginPath(); pctx.arc(b.x + 1.4, b.y + 2.1, R, 0, Math.PI * 2); pctx.fill();
 
         pctx.save();
         pctx.beginPath(); pctx.arc(b.x, b.y, R, 0, Math.PI * 2); pctx.clip();
@@ -794,17 +791,17 @@
         }
         if (b.id) {
           pctx.fillStyle = "#ffffff"; pctx.beginPath(); pctx.arc(b.x, b.y, R * 0.46, 0, Math.PI * 2); pctx.fill();
-          pctx.fillStyle = "#0f1412"; pctx.font = "900 9.5px system-ui, sans-serif";
+          pctx.fillStyle = "#0f1412"; pctx.font = "900 7.4px system-ui, sans-serif";
           pctx.textAlign = "center"; pctx.textBaseline = "middle";
-          pctx.fillText(String(b.id), b.x, b.y + 0.4);
+          pctx.fillText(String(b.id), b.x, b.y + 0.3);
         }
-        const hl = pctx.createRadialGradient(b.x - R * 0.38, b.y - R * 0.38, 0.8, b.x - R * 0.2, b.y - R * 0.2, R * 1.15);
+        const hl = pctx.createRadialGradient(b.x - R * 0.38, b.y - R * 0.38, 0.6, b.x - R * 0.2, b.y - R * 0.2, R * 1.15);
         hl.addColorStop(0, "rgba(255, 255, 255, 0.72)"); hl.addColorStop(0.45, "rgba(255, 255, 255, 0.12)"); hl.addColorStop(1, "rgba(0, 0, 0, 0.22)");
         pctx.fillStyle = hl; pctx.fillRect(b.x - R, b.y - R, R * 2, R * 2);
         pctx.restore();
 
         pctx.strokeStyle = b.id === 8 ? "rgba(255,255,255,0.22)" : "rgba(0,0,0,0.35)";
-        pctx.lineWidth = 0.9; pctx.beginPath(); pctx.arc(b.x, b.y, R - 0.4, 0, Math.PI * 2); pctx.stroke();
+        pctx.lineWidth = 0.8; pctx.beginPath(); pctx.arc(b.x, b.y, R - 0.35, 0, Math.PI * 2); pctx.stroke();
       }
 
       pctx.restore();
