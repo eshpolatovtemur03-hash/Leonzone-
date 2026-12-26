@@ -184,7 +184,6 @@
     const tg = window.Telegram?.WebApp;
     tg?.ready(); tg?.expand();
 
-    // Limiter + polyphony cheklovi bilan toza fenolik bilyard ovozi
     let soundOn = true, audioCtx = null, masterBus = null, lastClack = 0, activeVoices = 0;
     const MAX_VOICES = 6;
 
@@ -310,7 +309,7 @@
     const cv = document.getElementById("poolCanvas");
     const pctx = cv.getContext("2d");
     const W = 320, H = 608, R = 10.5, SUBSTEPS = 6;
-    const pockets = [[16,16],[W-16,16],[10,H/2],[W-10,H/2],[16,H-16],[W-16,H-16]];
+    const pockets = [[18,18],[W-18,18],[12,H/2],[W-12,H/2],[18,H-18],[W-18,H-18]];
     const COL = {
       1:"#ffd014",2:"#1e88e5",3:"#e53935",4:"#8e24aa",5:"#fb8c00",6:"#00a878",7:"#7b1fa2",
       8:"#121518",9:"#ffd014",10:"#1e88e5",11:"#e53935",12:"#8e24aa",13:"#fb8c00",14:"#00a878",15:"#7b1fa2"
@@ -507,12 +506,11 @@
       return best;
     }
 
-    // Ko'k naqshli bort + ichki yashil cushion + lunka qirralari (jaw/knuckles)
+    // Ko'k naqshli bort + to'q yashil cushion + Gramora uslubidagi qirrali lunka jaglari
     function drawTableFrameAndPockets() {
       const railOuter = 17;
-      const cushionW = 5;
+      const cushionW = 5.5;
 
-      // 1. Tashqi ko'k naqshli ramka (to'liq 4 tomon)
       const drawBlueRail = (x, y, w, h, vertical) => {
         const grad = vertical
           ? pctx.createLinearGradient(x, 0, x + w, 0)
@@ -530,14 +528,14 @@
         pctx.fillStyle = "#081d3b";
         pctx.lineWidth = 1.05;
         if (!vertical) {
-          for (let px = x + 26; px < x + w - 26; px += 22) {
-            pctx.beginPath(); pctx.arc(px, y + h * 0.45, 4.1, 0, Math.PI * 2); pctx.fill(); pctx.stroke();
+          for (let px = x + 36; px < x + w - 36; px += 22) {
+            pctx.beginPath(); pctx.arc(px, y + h * 0.45, 4.0, 0, Math.PI * 2); pctx.fill(); pctx.stroke();
             pctx.beginPath(); pctx.arc(px, y + h * 0.45, 1.4, 0, Math.PI * 2); pctx.fillStyle = "#a8dcff"; pctx.fill();
             pctx.fillStyle = "#081d3b";
           }
         } else {
-          for (let py = y + 32; py < y + h - 32; py += 22) {
-            pctx.beginPath(); pctx.arc(x + w * 0.45, py, 4.1, 0, Math.PI * 2); pctx.fill(); pctx.stroke();
+          for (let py = y + 40; py < y + h - 40; py += 22) {
+            pctx.beginPath(); pctx.arc(x + w * 0.45, py, 4.0, 0, Math.PI * 2); pctx.fill(); pctx.stroke();
             pctx.beginPath(); pctx.arc(x + w * 0.45, py, 1.4, 0, Math.PI * 2); pctx.fillStyle = "#a8dcff"; pctx.fill();
             pctx.fillStyle = "#081d3b";
           }
@@ -550,68 +548,69 @@
       drawBlueRail(0, 0, railOuter, H, true);
       drawBlueRail(W - railOuter, 0, railOuter, H, true);
 
-      // 2. Ichki yashil cushion (lunkalar orasida uzilgan segmentlar)
       const drawCushionSegment = (x1, y1, x2, y2) => {
         pctx.save();
         pctx.lineCap = "round";
-        pctx.strokeStyle = "#0a3f24";
-        pctx.lineWidth = cushionW + 2.5;
+        pctx.strokeStyle = "#042414";
+        pctx.lineWidth = cushionW + 2.4;
         pctx.beginPath(); pctx.moveTo(x1, y1); pctx.lineTo(x2, y2); pctx.stroke();
 
-        pctx.strokeStyle = "#22a866";
+        pctx.strokeStyle = "#126b3e";
         pctx.lineWidth = cushionW;
         pctx.beginPath(); pctx.moveTo(x1, y1); pctx.lineTo(x2, y2); pctx.stroke();
         pctx.restore();
       };
 
       const inset = railOuter + 1;
-      // Yuqori bort (chap-o'rta va o'rta-o'ng)
-      drawCushionSegment(34, inset, W / 2 - 26, inset);
-      drawCushionSegment(W / 2 + 26, inset, W - 34, inset);
-      // Pastki bort
-      drawCushionSegment(34, H - inset, W / 2 - 26, H - inset);
-      drawCushionSegment(W / 2 + 26, H - inset, W - 34, H - inset);
-      // Chap bort
-      drawCushionSegment(inset, 34, inset, H / 2 - 26);
-      drawCushionSegment(inset, H / 2 + 26, inset, H - 34);
-      // O'ng bort
-      drawCushionSegment(W - inset, 34, W - inset, H / 2 - 26);
-      drawCushionSegment(W - inset, H / 2 + 26, W - inset, H - 34);
+      drawCushionSegment(36, inset, W / 2 - 28, inset);
+      drawCushionSegment(W / 2 + 28, inset, W - 36, inset);
+      drawCushionSegment(36, H - inset, W / 2 - 28, H - inset);
+      drawCushionSegment(W / 2 + 28, H - inset, W - 36, H - inset);
+      drawCushionSegment(inset, 36, inset, H / 2 - 28);
+      drawCushionSegment(inset, H / 2 + 28, inset, H - 36);
+      drawCushionSegment(W - inset, 36, W - inset, H / 2 - 28);
+      drawCushionSegment(W - inset, H / 2 + 28, W - inset, H - 36);
 
-      // 3. Lunkalar va yon qirralari (jaw/knuckle)
-      const drawJaw = (x, y, ang) => {
+      // Qirrali metall/kulrang lunka jaglari (Gramora shakli)
+      const drawBevelPlate = (pts) => {
         pctx.save();
-        pctx.translate(x, y);
-        pctx.rotate(ang);
-        pctx.fillStyle = "#0b1420";
-        pctx.strokeStyle = "#9ab0c7";
-        pctx.lineWidth = 1.2;
         pctx.beginPath();
-        pctx.roundRect(-8, -4.2, 16, 8.4, 3);
-        pctx.fill(); pctx.stroke();
+        pctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) pctx.lineTo(pts[i][0], pts[i][1]);
+        pctx.closePath();
+        const g = pctx.createLinearGradient(pts[0][0], pts[0][1], pts[2][0], pts[2][1]);
+        g.addColorStop(0, "#5c6773");
+        g.addColorStop(0.5, "#363e47");
+        g.addColorStop(1, "#181d22");
+        pctx.fillStyle = g;
+        pctx.fill();
+        pctx.strokeStyle = "rgba(215, 228, 240, 0.55)";
+        pctx.lineWidth = 1.1;
+        pctx.stroke();
         pctx.restore();
       };
 
-      // Burchak qirralari
-      drawJaw(25, 18, 0.78);
-      drawJaw(18, 25, 0.78);
-      drawJaw(W - 25, 18, -0.78);
-      drawJaw(W - 18, 25, -0.78);
-      drawJaw(25, H - 18, -0.78);
-      drawJaw(18, H - 25, -0.78);
-      drawJaw(W - 25, H - 18, 0.78);
-      drawJaw(W - 18, H - 25, 0.78);
-      // Yon lunka qirralari
-      drawJaw(14, H / 2 - 22, 1.57);
-      drawJaw(14, H / 2 + 22, 1.57);
-      drawJaw(W - 14, H / 2 - 22, 1.57);
-      drawJaw(W - 14, H / 2 + 22, 1.57);
+      // 4 burchak qirralari
+      drawBevelPlate([[0,0],[35,0],[35,14],[14,35],[0,35]]);
+      drawBevelPlate([[W,0],[W-35,0],[W-35,14],[W-14,35],[W,35]]);
+      drawBevelPlate([[0,H],[35,H],[35,H-14],[14,H-35],[0,H-35]]);
+      drawBevelPlate([[W,H],[W-35,H],[W-35,H-14],[W-14,H-35],[W,H-35]]);
+
+      // 2 yon lunka qirralari (chap va o'ng)
+      drawBevelPlate([[0,H/2-30],[17,H/2-24],[17,H/2-15],[0,H/2-18]]);
+      drawBevelPlate([[0,H/2+30],[17,H/2+24],[17,H/2+15],[0,H/2+18]]);
+      drawBevelPlate([[W,H/2-30],[W-17,H/2-24],[W-17,H/2-15],[W,H/2-18]]);
+      drawBevelPlate([[W,H/2+30],[W-17,H/2+24],[W-17,H/2+15],[W,H/2+18]]);
 
       for (const [px, py] of pockets) {
-        pctx.fillStyle = "#7f95ad";
-        pctx.beginPath(); pctx.arc(px, py, R + 8.8, 0, Math.PI * 2); pctx.fill();
-        pctx.fillStyle = "#040a07";
-        pctx.beginPath(); pctx.arc(px, py, R + 6.7, 0, Math.PI * 2); pctx.fill();
+        pctx.fillStyle = "#2b323b";
+        pctx.beginPath(); pctx.arc(px, py, R + 9.2, 0, Math.PI * 2); pctx.fill();
+        const hole = pctx.createRadialGradient(px - 2, py - 2, 1, px, py, R + 7.2);
+        hole.addColorStop(0, "#121619");
+        hole.addColorStop(0.75, "#050809");
+        hole.addColorStop(1, "#000000");
+        pctx.fillStyle = hole;
+        pctx.beginPath(); pctx.arc(px, py, R + 7.2, 0, Math.PI * 2); pctx.fill();
       }
     }
 
@@ -641,10 +640,10 @@
 
             let hitRail = false;
             const prevSpd = Math.hypot(b.vx, b.vy);
-            if (b.x < R + 16) { b.vx = Math.abs(b.vx) * 0.82; b.x = R + 16; hitRail = true; }
-            if (b.x > W - R - 16) { b.vx = -Math.abs(b.vx) * 0.82; b.x = W - R - 16; hitRail = true; }
-            if (b.y < R + 16) { b.vy = Math.abs(b.vy) * 0.82; b.y = R + 16; hitRail = true; }
-            if (b.y > H - R - 16) { b.vy = -Math.abs(b.vy) * 0.82; b.y = H - R - 16; hitRail = true; }
+            if (b.x < R + 17) { b.vx = Math.abs(b.vx) * 0.82; b.x = R + 17; hitRail = true; }
+            if (b.x > W - R - 17) { b.vx = -Math.abs(b.vx) * 0.82; b.x = W - R - 17; hitRail = true; }
+            if (b.y < R + 17) { b.vy = Math.abs(b.vy) * 0.82; b.y = R + 17; hitRail = true; }
+            if (b.y > H - R - 17) { b.vy = -Math.abs(b.vy) * 0.82; b.y = H - R - 17; hitRail = true; }
             if (hitRail && prevSpd > 1.5) { railHits++; playClack(Math.min(0.75, prevSpd / 14), "rail"); }
 
             for (const [px, py] of pockets) {
@@ -729,11 +728,12 @@
         shake *= 0.76;
       }
 
-      const felt = pctx.createRadialGradient(W * 0.5, H * 0.45, 16, W * 0.5, H * 0.5, H * 0.72);
-      felt.addColorStop(0, "#33d17e"); felt.addColorStop(0.55, "#199457"); felt.addColorStop(1, "#0d6037");
+      // Gramoradagidek to'q yashil movut
+      const felt = pctx.createRadialGradient(W * 0.5, H * 0.45, 14, W * 0.5, H * 0.5, H * 0.72);
+      felt.addColorStop(0, "#167a47"); felt.addColorStop(0.55, "#0c5430"); felt.addColorStop(1, "#06331c");
       pctx.fillStyle = felt; pctx.fillRect(0, 0, W, H);
 
-      pctx.strokeStyle = "rgba(255, 245, 200, 0.22)"; pctx.lineWidth = 1.2;
+      pctx.strokeStyle = "rgba(255, 245, 200, 0.16)"; pctx.lineWidth = 1.1;
       pctx.strokeRect(24, 24, W - 48, H - 48);
       pctx.beginPath(); pctx.moveTo(26, H * 0.72); pctx.lineTo(W - 26, H * 0.72); pctx.stroke();
 
